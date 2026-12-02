@@ -1,0 +1,34 @@
+[
+  {
+    "id": "volkswagen-id3-2021-gris",
+    "publie": true,
+    "type": "stock",
+    "nouveaute": true,
+    "date_ajout": "2026-12-03",
+    "marque": "Volkswagen",
+    "modele": "ID.3",
+    "version": null,
+    "annee": 2021,
+    "mise_en_circulation": null,
+    "km": 46000,
+    "energie": "Électrique",
+    "boite": "Automatique",
+    "puissance_ch": null,
+    "puissance_fiscale": null,
+    "couleur": "Gris",
+    "carrosserie": "Compacte",
+    "portes": 5,
+    "places": 5,
+    "critair": "Vert (électrique)",
+    "prix": null,
+    "photos": [],
+    "description": "Volkswagen ID.3 de 2021, 46 000 km, coloris gris. 100 % électrique, boîte automatique.",
+    "historique": {
+      "controle_technique": null,
+      "entretien": null,
+      "proprietaires": null,
+      "histovec": "Disponible sur demande"
+    },
+    "equipements": []
+  }
+]

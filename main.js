@@ -1,0 +1,292 @@
+/* ==========================================================================
+   CANACARS — JavaScript commun
+   1. Menu mobile
+   2. Données véhicules (data/vehicules.json)
+   3. Mise en forme
+   4. Carte véhicule
+   5. Accueil : derniers véhicules + recherche rapide
+   6. Page stock : filtres et tri
+   7. Fiche véhicule
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- 1. MENU MOBILE ---------- */
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('main-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- 2. DONNÉES ---------- */
+  function loadVehicles() {
+    return fetch('data/vehicules.json', { cache: 'no-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (list) {
+        return list.filter(function (v) { return v.publie; })
+          .sort(function (a, b) { return (b.date_ajout || '').localeCompare(a.date_ajout || ''); });
+      });
+  }
+
+  /* ---------- 3. MISE EN FORME ---------- */
+  function fmtNumber(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function fmtPrice(v) { return v.prix ? fmtNumber(v.prix) + ' €' : 'Prix sur demande'; }
+  function fmtKm(v) { return v.km != null ? fmtNumber(v.km) + ' km' : null; }
+  function title(v) { return v.marque + ' ' + v.modele; }
+  function meta(v) {
+    return [v.annee, fmtKm(v), v.energie, v.boite === 'Automatique' ? 'Auto' : v.boite]
+      .filter(Boolean).join(' · ');
+  }
+  function el(tag, attrs, children) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k];
+      else if (k === 'class') e.className = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function badgeFor(v) {
+    if (v.type === 'depot-vente') return el('span', { class: 'badge badge-red', text: 'Dépôt-vente' });
+    if (v.nouveaute) return el('span', { class: 'badge badge-red', text: 'Nouveauté' });
+    return el('span', { class: 'badge', text: 'Garantie 6 mois' });
+  }
+  function photoOrPlaceholder(v, i) {
+    var src = v.photos && v.photos[i || 0];
+    if (src) return el('img', { src: src, alt: title(v) + (i ? ' – photo ' + (i + 1) : ''), loading: 'lazy' });
+    return el('img', { src: 'images/placeholder-voiture.svg', alt: '', class: 'placeholder-car' });
+  }
+
+  /* ---------- 4. CARTE VÉHICULE ---------- */
+  function card(v) {
+    return el('a', { class: 'car-card', href: 'vehicule.html?id=' + encodeURIComponent(v.id) }, [
+      el('span', { class: 'car-photo' }, [photoOrPlaceholder(v, 0), badgeFor(v)]),
+      el('span', { class: 'car-info' }, [
+        el('span', {}, [
+          el('span', { class: 'car-name', text: title(v) }),
+          el('span', { class: 'car-meta', text: meta(v) })
+        ]),
+        el('span', { class: 'car-price', text: fmtPrice(v) })
+      ])
+    ]);
+  }
+  function renderGrid(container, list) {
+    container.innerHTML = '';
+    if (!list.length) {
+      container.appendChild(el('p', { class: 'empty-state', text: 'Aucun véhicule ne correspond à votre recherche pour le moment. Contactez-nous : nous recevons de nouveaux véhicules chaque semaine.' }));
+      return;
+    }
+    list.forEach(function (v) { container.appendChild(card(v)); });
+  }
+  /* ---------- 5. ACCUEIL ---------- */
+  var latest = document.getElementById('latest-cars');
+  if (latest) {
+    loadVehicles().then(function (list) {
+      renderGrid(latest, list.slice(0, 6));
+      var brandSelect = document.getElementById('qs-marque');
+      if (brandSelect) fillBrands(brandSelect, list);
+    }).catch(function () { latest.textContent = ''; });
+  }
+  var quick = document.getElementById('quick-search');
+  if (quick) {
+    quick.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var p = new URLSearchParams();
+      ['marque', 'budget', 'carrosserie'].forEach(function (k) {
+        var val = quick.elements[k].value;
+        if (val) p.set(k, val);
+      });
+      window.location.href = 'vehicules.html' + (p.toString() ? '?' + p.toString() : '');
+    });
+  }
+  function fillBrands(select, list) {
+    var brands = Array.from(new Set(list.map(function (v) { return v.marque; }))).sort();
+    brands.forEach(function (b) { select.appendChild(el('option', { value: b, text: b })); });
+  }
+
+  /* ---------- 6. PAGE STOCK ---------- */
+  var stock = document.getElementById('stock-grid');
+  if (stock) {
+    var form = document.getElementById('filters');
+    var countEls = document.querySelectorAll('[data-count]');
+    var sortSel = document.getElementById('sort');
+    var all = [];
+    var params = new URLSearchParams(window.location.search);
+
+    loadVehicles().then(function (list) {
+      all = list;
+      fillBrands(form.elements.marque, list);
+      if (params.get('marque')) form.elements.marque.value = params.get('marque');
+      if (params.get('budget')) form.elements.prixmax.value = params.get('budget');
+      if (params.get('carrosserie')) {
+        var chip = form.querySelector('[data-body="' + params.get('carrosserie') + '"]');
+        if (chip) chip.setAttribute('aria-pressed', 'true');
+      }
+      apply();
+    });
+
+    form.addEventListener('input', apply);
+    form.addEventListener('change', apply);
+    sortSel.addEventListener('change', apply);
+    form.querySelectorAll('[data-body]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        apply();
+      });
+    });
+    form.addEventListener('reset', function () {
+      form.querySelectorAll('[data-body]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      setTimeout(apply, 0);
+    });
+
+    function checked(name) {
+      return Array.from(form.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; });
+    }
+    function apply() {
+      var f = form.elements;
+      var min = parseInt(f.prixmin.value.replace(/\D/g, ''), 10) || 0;
+      var max = parseInt(f.prixmax.value.replace(/\D/g, ''), 10) || Infinity;
+      var kmMax = parseInt(f.kmmax.value, 10) || Infinity;
+      var bodies = Array.from(form.querySelectorAll('[data-body][aria-pressed="true"]')).map(function (b) { return b.getAttribute('data-body'); });
+      var energies = checked('energie');
+      var boites = checked('boite');
+      var types = checked('type');
+      var list = all.filter(function (v) {
+        if (f.marque.value && v.marque !== f.marque.value) return false;
+        if (v.prix && (v.prix < min || v.prix > max)) return false;
+        if (!v.prix && (min > 0 || max !== Infinity)) return false;
+        if (v.km != null && v.km > kmMax) return false;
+        if (bodies.length && bodies.indexOf(v.carrosserie) === -1) return false;
+        if (energies.length && energies.indexOf(v.energie) === -1) return false;
+        if (boites.length && boites.indexOf(v.boite) === -1) return false;
+        if (types.length && types.indexOf(v.type) === -1) return false;
+        return true;
+      });
+      var s = sortSel.value;
+      list = list.slice().sort(function (a, b) {
+        if (s === 'prix-asc') return (a.prix || Infinity) - (b.prix || Infinity);
+        if (s === 'prix-desc') return (b.prix || 0) - (a.prix || 0);
+        if (s === 'km') return (a.km || 0) - (b.km || 0);
+        return (b.date_ajout || '').localeCompare(a.date_ajout || '');
+      });
+      countEls.forEach(function (c) { c.textContent = list.length; });
+      renderGrid(stock, list);
+    }
+  }
+
+  /* ---------- 7. FICHE VÉHICULE ---------- */
+  var product = document.getElementById('product');
+  if (product) {
+    var id = new URLSearchParams(window.location.search).get('id');
+    loadVehicles().then(function (list) {
+      var v = list.filter(function (x) { return x.id === id; })[0];
+      if (!v) {
+        product.innerHTML = '';
+        product.appendChild(el('div', { class: 'empty-state' }, [
+          el('p', { text: 'Ce véhicule n’est plus disponible. ' }),
+          el('a', { href: 'vehicules.html', text: 'Voir tous nos véhicules' })
+        ]));
+        return;
+      }
+      fillProduct(v, list);
+    });
+  }
+
+  function setText(sel, text) {
+    var n = document.querySelector(sel);
+    if (n) n.textContent = text;
+  }
+  function fillProduct(v, list) {
+    document.title = title(v) + ' ' + (v.annee || '') + ' – CANACARS';
+    setText('[data-p="title"]', title(v));
+    setText('[data-p="crumb"]', title(v));
+    setText('[data-p="version"]', [v.version, v.couleur].filter(Boolean).join(' · '));
+    setText('[data-p="price"]', fmtPrice(v));
+    setText('[data-p="desc"]', v.description || '');
+    var vehInput = document.querySelector('input[name="vehicule"]');
+    if (vehInput) vehInput.value = title(v) + ' ' + (v.annee || '') + ' – ' + (fmtKm(v) || '') + ' (réf. ' + v.id + ')';
+    var subj = document.querySelector('input[name="_subject"]');
+    if (subj) subj.value = 'Demande sur ' + title(v) + ' ' + (v.annee || '');
+
+    // Infos clés
+    var specs = [
+      ['Année', v.annee], ['Kilométrage', fmtKm(v)], ['Énergie', v.energie],
+      ['Boîte', v.boite], ['Puissance', v.puissance_ch ? v.puissance_ch + ' ch' : null], ['Crit’Air', v.critair]
+    ].filter(function (s) { return s[1]; });
+    var grid = document.querySelector('[data-p="specs"]');
+    specs.forEach(function (s) {
+      grid.appendChild(el('div', {}, [el('span', { text: s[0] }), el('strong', { text: String(s[1]) })]));
+    });
+
+    // Historique
+    var h = v.historique || {};
+    var hist = [
+      ['Contrôle technique', h.controle_technique], ['Carnet d’entretien', h.entretien],
+      ['Propriétaires', h.proprietaires], ['Rapport Histovec', h.histovec]
+    ].filter(function (s) { return s[1]; });
+    var histGrid = document.querySelector('[data-p="history"]');
+    if (hist.length) hist.forEach(function (s) {
+      histGrid.appendChild(el('div', {}, [el('span', { text: s[0] }), el('strong', { text: s[1] })]));
+    }); else histGrid.closest('section').hidden = true;
+
+    // Caractéristiques
+    var rows = [
+      ['Première mise en circulation', v.mise_en_circulation], ['Carrosserie', [v.carrosserie, v.portes ? v.portes + ' portes' : null].filter(Boolean).join(' · ')],
+      ['Couleur', v.couleur], ['Puissance fiscale', v.puissance_fiscale ? v.puissance_fiscale + ' CV' : null],
+      ['Places', v.places], ['Référence', v.id]
+    ].filter(function (r) { return r[1]; });
+    var tbody = document.querySelector('[data-p="table"]');
+    rows.forEach(function (r) {
+      tbody.appendChild(el('tr', {}, [el('th', { scope: 'row', text: r[0] }), el('td', { text: String(r[1]) })]));
+    });
+
+    // Équipements
+    var eq = document.querySelector('[data-p="equip"]');
+    if (v.equipements && v.equipements.length) v.equipements.forEach(function (e) { eq.appendChild(el('li', { text: e })); });
+    else eq.closest('section').hidden = true;
+
+    // Badge
+    var main = document.querySelector('.gallery-main');
+    main.appendChild(badgeFor(v));
+
+    // Galerie
+    var photos = v.photos || [];
+    var current = 0;
+    var holder = document.querySelector('[data-p="photo"]');
+    var count = document.querySelector('.gallery-count');
+    var thumbs = document.querySelector('.thumbs');
+    function show(i) {
+      current = (i + photos.length) % photos.length;
+      holder.innerHTML = '';
+      holder.appendChild(photoOrPlaceholder(v, current));
+      count.textContent = (current + 1) + ' / ' + photos.length;
+      thumbs.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-current', j === current ? 'true' : 'false'); });
+    }
+    if (photos.length) {
+      photos.forEach(function (src, i) {
+        var b = el('button', { type: 'button', 'aria-label': 'Afficher la photo ' + (i + 1) }, [el('img', { src: src, alt: '', loading: 'lazy' })]);
+        b.addEventListener('click', function () { show(i); });
+        thumbs.appendChild(b);
+      });
+      document.querySelector('.gallery-nav.prev').addEventListener('click', function () { show(current - 1); });
+      document.querySelector('.gallery-nav.next').addEventListener('click', function () { show(current + 1); });
+      show(0);
+    } else {
+      holder.appendChild(photoOrPlaceholder(v, 0));
+      holder.appendChild(el('span', { class: 'sr-only', text: 'Photos bientôt disponibles' }));
+      count.textContent = 'Photos à venir';
+      document.querySelectorAll('.gallery-nav').forEach(function (b) { b.hidden = true; });
+    }
+
+    // Similaires
+    var sim = document.getElementById('similar-cars');
+    var others = list.filter(function (x) { return x.id !== v.id; })
+      .sort(function (a, b) { return (a.carrosserie === v.carrosserie ? -1 : 0) - (b.carrosserie === v.carrosserie ? -1 : 0); })
+      .slice(0, 3);
+    if (others.length) renderGrid(sim, others); else sim.closest('section').hidden = true;
+  }
+})();

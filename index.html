@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>CANACARS – Véhicules d'occasion et dépôt-vente à Villejuif</title>
+<meta name="description" content="Véhicules d'occasion garantis 6 mois et dépôt-vente automobile à Villejuif (94). Estimation gratuite, reprise, carte grise et livraison.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="logo" href="index.html" aria-label="CANACARS, accueil"><span class="logo-bar" aria-hidden="true"></span><span class="logo-text">CANACARS</span></a>
+<nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+<a href="vehicules.html">Nos véhicules</a>
+<a href="vendre.html">Dépôt-vente</a>
+<a href="vendre.html#reprise">Reprise</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="header-actions">
+<a class="header-phone" href="contact.html">[TÉLÉPHONE]</a>
+<a class="btn btn-red" href="vehicules.html">Voir le stock</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span></button>
+</div>
+</div>
+</header>
+<main id="contenu">
+<section class="bg-black hero">
+<div class="container hero-inner">
+<div class="hero-text">
+<p class="eyebrow on-dark">Véhicules d'occasion · Villejuif (94)</p>
+<h1>Achetez votre prochaine voiture. Confiez-nous la vente de la vôtre.</h1>
+<p class="hero-lead">Des occasions sélectionnées et garanties 6 mois, et un dépôt-vente qui vend votre véhicule au juste prix, sans contrainte.</p>
+</div>
+<form class="quick-search" id="quick-search" aria-label="Recherche de véhicule">
+<label>Marque<select name="marque" id="qs-marque"><option value="">Toutes</option></select></label>
+<label>Budget max<select name="budget"><option value="">Indifférent</option><option value="8000">8 000 €</option><option value="10000">10 000 €</option><option value="12000">12 000 €</option><option value="15000">15 000 €</option><option value="20000">20 000 €</option></select></label>
+<label>Carrosserie<select name="carrosserie"><option value="">Toutes</option><option>Citadine</option><option>Compacte</option><option>SUV</option><option>Familiale</option></select></label>
+<button class="btn btn-red" type="submit">Rechercher</button>
+</form>
+<div class="dual-entry">
+<a class="entry-card" href="vehicules.html"><span><strong>Acheter</strong><span class="desc">Notre stock, garanti 6 mois, livré et immatriculé.</span></span><span class="arrow" aria-hidden="true">→</span></a>
+<a class="entry-card" href="vendre.html"><span><strong>Vendre</strong><span class="desc">Dépôt-vente ou reprise immédiate, estimation gratuite.</span></span><span class="arrow" aria-hidden="true">→</span></a>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="results-bar" style="margin-bottom:36px;align-items:flex-end">
+<div class="section-head" style="margin:0"><p class="eyebrow">Nos véhicules</p><h2 class="section-title">Disponibles maintenant</h2></div>
+<a class="btn btn-outline" href="vehicules.html">Voir tous les véhicules</a>
+</div>
+<div class="cars-grid" id="latest-cars" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="bg-grey section-sm">
+<div class="container">
+<h2 class="section-title" style="font-size:36px;margin-bottom:40px">Acheter chez CANACARS</h2>
+<div class="features">
+<div class="feature"><h3>Garantie 6 mois</h3><p>Incluse sur nos véhicules.</p></div>
+<div class="feature"><h3>Historique transparent</h3><p>Entretien, contrôle technique et kilométrage communiqués.</p></div>
+<div class="feature"><h3>Carte grise</h3><p>Nous réalisons l'immatriculation à votre nom.</p></div>
+<div class="feature"><h3>Livraison</h3><p>Votre véhicule livré à l'adresse de votre choix.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-head"><p class="eyebrow">Vendre votre véhicule</p><h2 class="section-title">Deux solutions, selon votre priorité.</h2></div>
+<div class="offers">
+<div class="offer offer-dark">
+<span class="offer-tag">Meilleur prix</span>
+<h3>Dépôt-vente</h3>
+<p>Nous vendons votre véhicule pour vous, au prix du marché. Vous restez propriétaire jusqu'à la vente.</p>
+<ul><li>Estimation et prix fixés ensemble</li><li>Photos, annonces, appels et visites gérés par nous</li><li>Paiement sécurisé et démarches incluses</li><li>Commission : [VOTRE COMMISSION], uniquement si vendu</li></ul>
+<a class="btn btn-red" href="vendre.html?solution=depot#estimation">Confier mon véhicule</a>
+</div>
+<div class="offer offer-light">
+<span class="offer-tag">Le plus rapide</span>
+<h3>Reprise immédiate</h3>
+<p>Nous rachetons votre véhicule directement, avec ou sans achat chez nous.</p>
+<ul><li>Offre ferme après inspection</li><li>Paiement sous [DÉLAI]</li><li>Aucune annonce ni visite à gérer</li><li>Déductible de votre achat chez CANACARS</li></ul>
+<a class="btn btn-black" href="vendre.html?solution=reprise#estimation">Obtenir une offre</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bg-red estimate-band">
+<div class="container">
+<div class="intro"><h2>Estimation gratuite</h2><p>Réponse sous [DÉLAI DE RÉPONSE]. Sans engagement.</p></div>
+<form class="inline-form" data-form="estimation" data-subject="Nouvelle demande d'estimation" aria-label="Demande d'estimation rapide">
+<input type="hidden" name="_subject" value="Nouvelle demande d'estimation">
+<input type="hidden" name="origine" value="Bandeau page d'accueil">
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Marque et modèle<input type="text" name="modele" required autocomplete="off"></label>
+<label>Kilométrage<input type="text" name="kilometrage" inputmode="numeric" required></label>
+<label>Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label>
+<button class="btn btn-black" type="submit">Envoyer</button>
+<p class="form-status" style="flex-basis:100%"></p>
+</form>
+</div>
+</section>
+
+<section class="section">
+<div class="container experience">
+<div class="visual">Photo du show-room de Villejuif</div>
+<div class="text">
+<span class="big-number">25 ans</span>
+<h2>d'expérience dans l'automobile.</h2>
+<p>CANACARS est une entreprise familiale fondée par Frédéric Canario. Chaque véhicule est choisi, contrôlé et présenté avec son historique, pour que vous achetiez ou vendiez en confiance.</p>
+<a href="contact.html" style="font-weight:600">Venir au show-room →</a>
+</div>
+</div>
+</section>
+
+<section class="bg-grey section faq">
+<div class="narrow">
+<h2>Questions fréquentes</h2>
+<details><summary>Que couvre la garantie 6 mois ?</summary><p>[DÉTAIL DE LA GARANTIE]</p></details>
+<details><summary>Dépôt-vente ou reprise : que choisir ?</summary><p>Le dépôt-vente vous rapporte généralement plus, la reprise est immédiate. Nous vous présentons les deux options lors de l'estimation.</p></details>
+<details><summary>Combien de temps dure le mandat de dépôt-vente ?</summary><p>[DURÉE DU MANDAT]</p></details>
+<details><summary>Livrez-vous partout en France ?</summary><p>[ZONE ET TARIF DE LIVRAISON]</p></details>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container footer-top">
+<div class="footer-col">
+<a class="logo" href="index.html"><span class="logo-bar" aria-hidden="true"></span><span class="logo-text">CANACARS</span></a>
+<p>Véhicules d'occasion, dépôt-vente et reprise à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
+</div>
+<div class="footer-col">
+<span class="title">Show-room</span>
+<span>[ADRESSE], 94800 Villejuif</span>
+<span>[TÉLÉPHONE]</span>
+<a href="mailto:canacars.contact@gmail.com">canacars.contact@gmail.com</a>
+</div>
+<nav class="footer-col" aria-label="Liens du site">
+<span class="title">Liens</span>
+<a href="vehicules.html">Nos véhicules</a>
+<a href="vendre.html">Dépôt-vente et reprise</a>
+<a href="contact.html">Contact</a>
+<a href="mentions-legales.html">Mentions légales</a>
+<a href="confidentialite.html">Confidentialité</a>
+</nav>
+</div>
+<div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
+</footer>
+<script src="main.js"></script>
+<script src="forms.js"></script>
+</body>
+</html>

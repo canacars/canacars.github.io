@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<title>Véhicule d'occasion – CANACARS</title>
+<meta name="description" content="Fiche détaillée du véhicule : caractéristiques, historique, équipements. Garantie 6 mois, essai à Villejuif.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+<div class="container header-inner">
+<a class="logo" href="index.html" aria-label="CANACARS, accueil"><span class="logo-bar" aria-hidden="true"></span><span class="logo-text">CANACARS</span></a>
+<nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+<a href="vehicules.html">Nos véhicules</a>
+<a href="vendre.html">Dépôt-vente</a>
+<a href="vendre.html#reprise">Reprise</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="header-actions">
+<a class="header-phone" href="contact.html">[TÉLÉPHONE]</a>
+<a class="btn btn-red" href="vendre.html#estimation">Estimer mon véhicule</a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span></button>
+</div>
+</div>
+</header>
+<main id="contenu">
+<div class="container" id="product">
+<nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / <a href="vehicules.html">Nos véhicules</a> / <span data-p="crumb">…</span></nav>
+<div class="product-top">
+<div class="gallery">
+<div class="gallery-main"><div data-p="photo" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div>
+<button class="gallery-nav prev" type="button" aria-label="Photo précédente">‹</button>
+<button class="gallery-nav next" type="button" aria-label="Photo suivante">›</button>
+<span class="gallery-count"></span></div>
+<div class="thumbs"></div>
+</div>
+<aside class="buy-box">
+<div><h1 data-p="title">…</h1><p class="muted" data-p="version"></p></div>
+<div><span class="price-big" data-p="price"></span></div>
+<div class="spec-grid" data-p="specs"></div>
+<div class="buy-actions">
+<a class="btn btn-red" href="#demande">Réserver un essai</a>
+<a class="btn btn-black" href="contact.html">Appeler : [TÉLÉPHONE]</a>
+<a class="btn btn-outline" href="vendre.html?solution=reprise#estimation">Faire estimer ma reprise</a>
+</div>
+<ul class="buy-perks"><li>Garantie 6 mois incluse</li><li>Carte grise réalisée par nos soins</li><li>Livraison possible</li><li>Véhicule visible à Villejuif (94)</li></ul>
+</aside>
+</div>
+<div class="product-details">
+<div class="product-main">
+<section><h2>Le mot du vendeur</h2><p class="desc-text" data-p="desc"></p></section>
+<section><h2>Historique et entretien</h2><div class="history-grid" data-p="history"></div></section>
+<section><h2>Caractéristiques</h2><table class="spec-table"><tbody data-p="table"></tbody></table></section>
+<section><h2>Équipements</h2><ul class="equip" data-p="equip"></ul></section>
+</div>
+<div class="product-aside">
+<form class="form-card dark" id="demande" data-form="vehicule" aria-label="Demande sur ce véhicule">
+<h2 style="font-size:24px;font-weight:900">Ce véhicule vous intéresse ?</h2>
+<p style="font-size:14px;color:var(--grey-on-dark)">Essai, disponibilité ou reprise : nous vous rappelons rapidement.</p>
+<input type="hidden" name="_subject" value="Demande sur un véhicule">
+<input type="hidden" name="vehicule" value="">
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="field">Nom et prénom<input type="text" name="nom" required autocomplete="name"></label>
+<label class="field">Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label>
+<label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
+<label class="field">Votre demande<select name="demande"><option>Réserver un essai</option><option>Connaître la disponibilité</option><option>Faire estimer ma reprise</option></select></label>
+<label class="check"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>.</span></label>
+<button class="btn btn-red btn-block" type="submit">Envoyer ma demande</button>
+<p class="form-status"></p>
+</form>
+</div>
+</div>
+<section class="section"><h2 class="section-title" style="font-size:32px;margin-bottom:28px">Véhicules similaires</h2><div class="cars-grid" id="similar-cars"></div></section>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container footer-top">
+<div class="footer-col">
+<a class="logo" href="index.html"><span class="logo-bar" aria-hidden="true"></span><span class="logo-text">CANACARS</span></a>
+<p>Véhicules d'occasion, dépôt-vente et reprise à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
+</div>
+<div class="footer-col">
+<span class="title">Show-room</span>
+<span>[ADRESSE], 94800 Villejuif</span>
+<span>[TÉLÉPHONE]</span>
+<a href="mailto:canacars.contact@gmail.com">canacars.contact@gmail.com</a>
+</div>
+<nav class="footer-col" aria-label="Liens du site">
+<span class="title">Liens</span>
+<a href="vehicules.html">Nos véhicules</a>
+<a href="vendre.html">Dépôt-vente et reprise</a>
+<a href="contact.html">Contact</a>
+<a href="mentions-legales.html">Mentions légales</a>
+<a href="confidentialite.html">Confidentialité</a>
+</nav>
+</div>
+<div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
+</footer>
+<script src="main.js"></script>
+<script src="forms.js"></script>
+</body>
+</html>

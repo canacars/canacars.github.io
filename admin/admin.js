@@ -205,7 +205,13 @@
       form.elements.nouveaute.checked = !!v.nouveaute;
       form.elements.equipements.value = (v.equipements || []).join('\n');
       var h = v.historique || {};
-      ['controle_technique', 'entretien', 'proprietaires', 'histovec'].forEach(function (k) { form.elements['h_' + k].value = h[k] || ''; });
+      ['entretien', 'proprietaires', 'histovec'].forEach(function (k) {
+        var input = form.elements['h_' + k], val = h[k] || (k === 'histovec' ? 'Disponible sur demande' : '');
+        if (input.tagName === 'SELECT' && val && !Array.prototype.some.call(input.options, function (o) { return o.value === val; })) {
+          input.appendChild(new Option(val, val));
+        }
+        input.value = val;
+      });
     }
     if (!v) {
       form.elements.description.value = DESCRIPTION_TYPE;
@@ -241,7 +247,7 @@
       equipements: f.equipements.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
       historique: {}, photos: photos.slice(), updated_at: new Date().toISOString()
     };
-    ['controle_technique', 'entretien', 'proprietaires', 'histovec'].forEach(function (k) {
+    ['entretien', 'proprietaires', 'histovec'].forEach(function (k) {
       var val = txt(f['h_' + k].value); if (val) data.historique[k] = val;
     });
     return data;
@@ -458,8 +464,8 @@
       d.puissance_ch ? d.puissance_ch + ' ch' : null, d.boite ? 'boîte ' + d.boite.toLowerCase() : null].filter(Boolean);
     if (tech.length) parts.push(tech.join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.');
     var h = d.historique;
-    if (h.entretien) parts.push('Entretien : ' + h.entretien + '.');
-    if (h.controle_technique) parts.push('Contrôle technique : ' + h.controle_technique + '.');
+    if (h.proprietaires === '1re main') parts.push('Première main.');
+    if (h.entretien === 'Oui') parts.push('Carnet d’entretien à jour.');
     if (d.equipements.length) parts.push('Équipements : ' + d.equipements.slice(0, 6).join(', ').toLowerCase() + '.');
     var cur = form.elements.description.value.trim();
     var base = cur && cur.indexOf(DESCRIPTION_TYPE.slice(0, 40)) !== -1 ? cur.slice(cur.indexOf(DESCRIPTION_TYPE.slice(0, 40))) : DESCRIPTION_TYPE;

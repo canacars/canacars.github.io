@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=25">
-<link rel="stylesheet" href="admin.css?v=25">
+<link rel="stylesheet" href="../style.css?v=26">
+<link rel="stylesheet" href="admin.css?v=26">
 </head>
 <body class="admin">
 
@@ -126,10 +126,9 @@
 <section class="panel">
 <h2>4. Historique</h2>
 <div class="form-grid">
-<label class="field">Contrôle technique<input name="h_controle_technique" placeholder="OK – daté du 12/10/2026"></label>
-<label class="field">Carnet d'entretien<input name="h_entretien" placeholder="À jour, factures disponibles"></label>
-<label class="field">Propriétaires<input name="h_proprietaires" placeholder="1re main"></label>
-<label class="field">Rapport Histovec<input name="h_histovec" placeholder="Disponible sur demande"></label>
+<label class="field">Première main<select name="h_proprietaires"><option value="">—</option><option value="1re main">Oui</option><option value="Non">Non</option></select></label>
+<label class="field">Carnet d'entretien<select name="h_entretien"><option value="">—</option><option value="Oui">Oui</option><option value="Non">Non</option></select></label>
+<label class="field">Rapport Histovec<input name="h_histovec" value="Disponible sur demande"></label>
 </div>
 </section>
 </form>
@@ -162,8 +161,8 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=25"></script>
-<script src="modeles.js?v=25"></script>
-<script src="admin.js?v=25"></script>
+<script src="../config.js?v=26"></script>
+<script src="modeles.js?v=26"></script>
+<script src="admin.js?v=26"></script>
 </body>
 </html>

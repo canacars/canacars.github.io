@@ -236,8 +236,8 @@
     // Historique
     var h = v.historique || {};
     var hist = [
-      ['Contrôle technique', h.controle_technique], ['Carnet d’entretien', h.entretien],
-      ['Propriétaires', h.proprietaires], ['Rapport Histovec', h.histovec]
+      ['Première main', h.proprietaires === '1re main' ? 'Oui' : h.proprietaires],
+      ['Carnet d’entretien', h.entretien], ['Rapport Histovec', h.histovec || 'Disponible sur demande']
     ].filter(function (s) { return s[1]; });
     var histGrid = document.querySelector('[data-p="history"]');
     if (hist.length) hist.forEach(function (s) {

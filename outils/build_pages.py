@@ -34,7 +34,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -88,7 +88,7 @@ FOOTER = f"""</main>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
 <script src="config.js?v=7"></script>
-<script src="main.js?v=22"></script>
+<script src="main.js?v=23"></script>
 <script src="forms.js?v=8"></script>
 </body>
 </html>
@@ -257,7 +257,7 @@ f"""<div class="container" id="product">
 <h1 class="p-title"><span data-p="title">…</span> <span class="p-version" data-p="version"></span></h1>
 <div class="spec-grid" data-p="specs"></div>
 <div class="highlights" data-p="highlights" hidden><span class="label-caps">Points forts</span><ul></ul></div>
-<span class="status-pill">Disponible</span>
+<div class="status-row"><span class="status-pill">Disponible</span><span class="critair-badge" data-p="critair" hidden><span class="critair-dot" aria-hidden="true"></span><span class="critair-txt"></span></span></div>
 <div class="price-card">
 <span class="label-caps">Prix de vente</span>
 <span class="price-big" data-p="price"></span>
@@ -487,6 +487,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=17"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=18"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

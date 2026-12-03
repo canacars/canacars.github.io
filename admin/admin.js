@@ -187,7 +187,7 @@
   var DESCRIPTION_TYPE = "Le véhicule est visible sur rendez-vous dans notre parc de Villejuif. Nous restons à votre disposition pour toute question ou demande d'informations complémentaires (historique, factures d'entretien, photos supplémentaires).\n\nNos services :\n\n– Garantie 6 mois incluse\n– Extension de garantie possible jusqu'à 5 ans (en option, selon éligibilité du véhicule)\n– Contrôle technique de moins de 6 mois fourni\n– Reprise de votre véhicule possible\n– Démarches de carte grise prises en charge\n– Livraison possible, nous consulter\n\nHors frais de mise à la route";
 
   function openEditor(id) {
-    form.reset(); lastAutoEquip = ''; lastAutoCV = ''; if ($('#cv-hint')) $('#cv-hint').textContent = ''; if ($('#equip-hint')) $('#equip-hint').textContent = '';
+    form.reset(); lastAutoEquip = ''; lastAutoCV = ''; lastAutoCrit = ''; if ($('#critair-hint')) $('#critair-hint').textContent = ''; if ($('#cv-hint')) $('#cv-hint').textContent = ''; if ($('#equip-hint')) $('#equip-hint').textContent = '';
     status($('#save-status'), '', '');
     status($('#photo-status'), '', '');
     var v = id ? all.filter(function (x) { return x.id === id; })[0] : null;
@@ -200,7 +200,10 @@
     if (v) {
       ['marque', 'modele', 'version', 'motorisation', 'annee', 'km', 'prix', 'energie', 'boite', 'carrosserie', 'couleur', 'puissance_ch',
         'puissance_fiscale', 'mise_en_circulation', 'portes', 'places', 'critair', 'description'].forEach(function (k) {
-        if (form.elements[k] && v[k] != null) form.elements[k].value = v[k];
+        var fe = form.elements[k];
+        if (!fe || v[k] == null) return;
+        if (fe.tagName === 'SELECT' && v[k] !== '' && !Array.prototype.some.call(fe.options, function (o) { return o.value === String(v[k]); })) fe.appendChild(new Option(String(v[k]), String(v[k])));
+        fe.value = v[k];
       });
       form.elements.type.value = v.type || 'stock';
       form.elements.nouveaute.checked = !!v.nouveaute;
@@ -425,9 +428,33 @@
       }
       fillEquipements(v);
       fillCV();
+      fillCritair();
     }
     refresh(); setDirty(true);
   });
+  /* Vignette Crit'Air : déduite de l'énergie et de l'année (norme Euro selon la date de 1re immatriculation) */
+  var lastAutoCrit = '';
+  function computeCritair(energie, annee) {
+    if (!energie || !annee) return '';
+    if (energie === 'Électrique') return 'Crit\'Air 0 (électrique)';
+    if (energie === 'Hybride') return 'Crit\'Air 1';
+    if (energie === 'Essence') return annee >= 2011 ? 'Crit\'Air 1' : annee >= 2006 ? 'Crit\'Air 2' : annee >= 1997 ? 'Crit\'Air 3' : 'Non classé';
+    if (energie === 'Diesel') return annee >= 2011 ? 'Crit\'Air 2' : annee >= 2006 ? 'Crit\'Air 3' : annee >= 2001 ? 'Crit\'Air 4' : annee >= 1997 ? 'Crit\'Air 5' : 'Non classé';
+    return '';
+  }
+  function fillCritair() {
+    var f = form.elements, val = computeCritair(f.energie.value, int(f.annee.value)), hint = $('#critair-hint');
+    if (!val) return;
+    var cur = f.critair.value;
+    if (cur && cur !== lastAutoCrit) return; // choisie à la main : on n'y touche pas
+    if (cur === val) return;
+    f.critair.value = val; lastAutoCrit = val;
+    f.critair.classList.add('autofilled'); setTimeout(function () { f.critair.classList.remove('autofilled'); }, 1500);
+    if (hint) hint.textContent = (f.annee.value === '2010' || f.annee.value === '2011' || f.annee.value === '2005' || f.annee.value === '2006') ? 'Année charnière : vérifiez la norme Euro (case V.9 de la carte grise).' : 'Calculée selon l\u2019énergie et l\u2019année.';
+  }
+  form.elements.energie.addEventListener('change', fillCritair);
+  form.elements.annee.addEventListener('change', fillCritair);
+
   /* Puissance fiscale (CV) estimée — formule française : CV = CO2/45 + (P kW / 40)^1,6,
      avec un CO2 moyen estimé selon l'énergie, la puissance, l'année et la boîte.
      À vérifier sur la carte grise (case P.6). */

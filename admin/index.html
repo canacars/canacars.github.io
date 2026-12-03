@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=33">
-<link rel="stylesheet" href="admin.css?v=33">
+<link rel="stylesheet" href="../style.css?v=34">
+<link rel="stylesheet" href="admin.css?v=34">
 </head>
 <body class="admin apple">
 
@@ -93,13 +93,13 @@
 <label class="field">Kilométrage<input name="km" inputmode="numeric" placeholder="46 000"></label>
 <label class="field">Prix de vente (€)<input name="prix" inputmode="numeric" placeholder="Vide = « Prix sur demande »"></label>
 <label class="field">Carrosserie<select name="carrosserie"><option value="">—</option><option>Citadine</option><option>Compacte</option><option>SUV</option><option>Familiale</option></select></label>
-<label class="field">Couleur<input name="couleur"></label>
+<label class="field">Couleur<select name="couleur"><option value="">— Choisir —</option><option>Blanc</option><option>Noir</option><option>Gris</option><option>Gris foncé</option><option>Argent</option><option>Bleu</option><option>Bleu foncé</option><option>Rouge</option><option>Bordeaux</option><option>Vert</option><option>Beige</option><option>Marron</option><option>Jaune</option><option>Orange</option><option>Violet</option></select></label>
 <label class="field">Puissance (ch)<input name="puissance_ch" inputmode="numeric"></label>
 <label class="field">Puissance fiscale (CV)<input name="puissance_fiscale" inputmode="numeric"><span class="year-hint" id="cv-hint"></span></label>
 <label class="field">1re mise en circulation<input name="mise_en_circulation" placeholder="JJ/MM/AAAA"></label>
-<label class="field">Portes<input name="portes" inputmode="numeric"></label>
-<label class="field">Places<input name="places" inputmode="numeric"></label>
-<label class="field">Crit'Air<input name="critair"></label>
+<label class="field">Portes<input name="portes" inputmode="numeric" value="5"></label>
+<label class="field">Places<input name="places" inputmode="numeric" value="5"></label>
+<label class="field">Crit'Air<select name="critair"><option value="">—</option><option>Crit'Air 0 (électrique)</option><option>Crit'Air 1</option><option>Crit'Air 2</option><option>Crit'Air 3</option><option>Crit'Air 4</option><option>Crit'Air 5</option><option>Non classé</option></select><span class="year-hint" id="critair-hint"></span></label>
 </div>
 <datalist id="modeles"></datalist>
 <input type="hidden" name="type" value="stock">
@@ -197,9 +197,9 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=33"></script>
-<script src="modeles.js?v=33"></script>
-<script src="equipements.js?v=33"></script>
-<script src="admin.js?v=33"></script>
+<script src="../config.js?v=34"></script>
+<script src="modeles.js?v=34"></script>
+<script src="equipements.js?v=34"></script>
+<script src="admin.js?v=34"></script>
 </body>
 </html>

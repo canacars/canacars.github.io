@@ -209,6 +209,12 @@
     });
   }
 
+  function critLevel(c) {
+    if (!c) return null;
+    if (/vert|électrique|\b0\b/i.test(c)) return 0;
+    var m = String(c).match(/[1-5]/);
+    return m ? +m[0] : null;
+  }
   function setText(sel, text) {
     var n = document.querySelector(sel);
     if (n) n.textContent = text;
@@ -238,6 +244,17 @@
     specs.forEach(function (s) {
       grid.appendChild(el('div', {}, [el('span', { text: s[0] }), el('strong', { text: String(s[1]) })]));
     });
+
+    // Pastille Crit'Air (discrète, à côté de « Disponible »)
+    var cb = document.querySelector('[data-p="critair"]');
+    var cl = critLevel(v.critair);
+    if (cb && cl !== null) {
+      cb.querySelector('.critair-dot').textContent = String(cl);
+      cb.querySelector('.critair-txt').textContent = 'Crit\u2019Air ' + cl;
+      cb.className = 'critair-badge critair-' + cl;
+      cb.title = 'Vignette Crit\u2019Air ' + cl;
+      cb.hidden = false;
+    }
 
     // Points forts (options cochées dans l'espace pro)
     var h = v.historique || {};

@@ -122,9 +122,10 @@
   }
   function renderList() {
     var tb = $('#rows'); tb.innerHTML = '';
-    $('#stat-online').textContent = all.filter(function (v) { return v.publie; }).length;
-    $('#stat-sold').textContent = all.filter(function (v) { return !v.publie; }).length;
-    $('#stat-depot').textContent = all.filter(function (v) { return v.publie && v.type === 'depot-vente'; }).length;
+    function isSold(v) { return !!(v.historique && v.historique.vendu); }
+    $('#stat-online').textContent = all.filter(function (v) { return v.publie && !isSold(v); }).length;
+    $('#stat-sold').textContent = all.filter(function (v) { return isSold(v) || !v.publie; }).length;
+    $('#stat-depot').textContent = all.filter(function (v) { return v.publie && !isSold(v) && v.type === 'depot-vente'; }).length;
     if (!all.length) {
       tb.appendChild(el('tr', {}, [el('td', { colspan: '5', text: 'Aucune annonce pour le moment. Cliquez sur « Ajouter un véhicule ».' })]));
       return;
@@ -133,23 +134,48 @@
       var thumb = v.photos && v.photos[0] ? el('img', { class: 'veh-thumb', src: v.photos[0], alt: '' }) : el('span', { class: 'veh-thumb' });
       var edit = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Modifier' });
       edit.addEventListener('click', function () { go('edit', v.id); });
-      var tog = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: v.publie ? 'Marquer vendu' : 'Remettre en ligne' });
-      tog.addEventListener('click', function () {
-        tog.disabled = true;
-        api('/rest/v1/vehicules?id=eq.' + encodeURIComponent(v.id), {
-          method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ publie: !v.publie, updated_at: new Date().toISOString() })
-        }).then(loadList).catch(function (e) { alertRow(e); tog.disabled = false; });
-      });
-      tb.appendChild(el('tr', { class: v.publie ? '' : 'is-sold' }, [
+      function patch(body, btn) {
+        btn.disabled = true;
+        body.updated_at = new Date().toISOString();
+        return api('/rest/v1/vehicules?id=eq.' + encodeURIComponent(v.id), {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body)
+        }).then(loadList).catch(function (e) { alertRow(e); btn.disabled = false; });
+      }
+      function withVendu(val) {
+        var h = Object.assign({}, v.historique || {});
+        if (val) h.vendu = new Date().toISOString().slice(0, 10); else delete h.vendu;
+        return h;
+      }
+      var sold = isSold(v), actions = [edit];
+      if (v.publie && !sold) {
+        var bSold = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Marquer vendu' });
+        bSold.addEventListener('click', function () { patch({ historique: withVendu(true) }, bSold); });
+        actions.push(bSold);
+      }
+      if (v.publie && sold) {
+        var bBack = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Remettre en vente' });
+        bBack.addEventListener('click', function () { patch({ historique: withVendu(false) }, bBack); });
+        actions.push(bBack);
+      }
+      if (v.publie) {
+        var bOff = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Retirer du site' });
+        bOff.addEventListener('click', function () { patch({ publie: false }, bOff); });
+        actions.push(bOff);
+      } else {
+        var bOn = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Remettre en ligne' });
+        bOn.addEventListener('click', function () { patch({ publie: true, historique: withVendu(false) }, bOn); });
+        actions.push(bOn);
+      }
+      var statut = !v.publie ? ['pill-off', 'Retiré du site'] : sold ? ['pill-sold', 'Vendu (visible)'] : ['pill-on', 'En ligne'];
+      tb.appendChild(el('tr', { class: v.publie && !sold ? '' : 'is-sold' }, [
         el('td', {}, [el('div', { class: 'veh-cell' }, [thumb, el('div', {}, [
           el('strong', { text: v.marque + ' ' + v.modele }),
           el('span', { text: [v.annee, v.km != null ? fmtNum(v.km) + ' km' : null, v.energie].filter(Boolean).join(' · ') })
         ])])]),
         el('td', { text: v.prix ? fmtNum(v.prix) + ' €' : 'Sur demande' }),
         el('td', { text: v.type === 'depot-vente' ? 'Dépôt-vente' : 'Stock' }),
-        el('td', {}, [el('span', { class: 'pill ' + (v.publie ? 'pill-on' : 'pill-off'), text: v.publie ? 'En ligne' : 'Vendu / retiré' })]),
-        el('td', { class: 'right' }, [el('span', { class: 'row-actions' }, [edit, tog])])
+        el('td', {}, [el('span', { class: 'pill ' + statut[0], text: statut[1] })]),
+        el('td', { class: 'right' }, [el('span', { class: 'row-actions' }, actions)])
       ]));
     });
   }
@@ -262,6 +288,8 @@
     if (opts.length) data.historique.options = opts;
     var defs = defauts.filter(function (d) { return d.url; }).map(function (d) { return { url: d.url, legende: (d.legende || '').trim() }; });
     if (defs.length) data.historique.defauts = defs;
+    var orig = editing ? all.filter(function (x) { return x.id === editing; })[0] : null;
+    if (orig && orig.historique && orig.historique.vendu) data.historique.vendu = orig.historique.vendu;
     return data;
   }
   function optionBoxes() { return Array.prototype.slice.call(form.querySelectorAll('input[name^="opt_"]')); }

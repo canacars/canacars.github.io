@@ -674,3 +674,10 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .critair-3 .critair-dot { background: #EE8A1E; }
 .critair-4 .critair-dot { background: #8A3324; }
 .critair-5 .critair-dot { background: #6E6E73; }
+
+/* Véhicules vendus : grisés, mention « Vendu » */
+.car-card.is-sold .car-photo img { filter: grayscale(1); opacity: .6; }
+.car-card.is-sold .car-info { opacity: .55; }
+.badge-sold, .apple .badge-sold { background: var(--red); color: var(--white); }
+.status-pill.is-sold { color: #8A0F22; background: #FDECEE; border-color: #F5C2CA; }
+.vehicle-sold .gallery-main img { filter: grayscale(1); opacity: .75; }

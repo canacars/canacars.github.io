@@ -32,10 +32,14 @@
     return fromSupabase
       .catch(function () { return fetch('data/vehicules.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }); })
       .then(function (list) {
-        return list.filter(function (v) { return v.publie; })
-          .sort(function (a, b) { return (b.date_ajout || '').localeCompare(a.date_ajout || ''); });
+        return soldLast(list.filter(function (v) { return v.publie; })
+          .sort(function (a, b) { return (b.date_ajout || '').localeCompare(a.date_ajout || ''); }));
       });
   }
+
+  /* Véhicules vendus : restent visibles, grisés, toujours en bas de liste */
+  function isSold(v) { return !!(v.historique && v.historique.vendu); }
+  function soldLast(list) { return list.filter(function (v) { return !isSold(v); }).concat(list.filter(isSold)); }
 
   /* ---------- 3. MISE EN FORME ---------- */
   function fmtNumber(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
@@ -57,6 +61,7 @@
     return e;
   }
   function badgeFor(v) {
+    if (isSold(v)) return el('span', { class: 'badge badge-sold', text: 'Vendu' });
     if (v.type === 'depot-vente') return el('span', { class: 'badge badge-red', text: 'Dépôt-vente' });
     if (v.nouveaute) return el('span', { class: 'badge badge-red', text: 'Nouveauté' });
     return el('span', { class: 'badge', text: 'Garantie 6 mois' });
@@ -76,7 +81,7 @@
     return (mot + ' ' + ver).trim();
   }
   function card(v) {
-    return el('a', { class: 'car-card', href: 'vehicule.html?id=' + encodeURIComponent(v.id) }, [
+    return el('a', { class: 'car-card' + (isSold(v) ? ' is-sold' : ''), href: 'vehicule.html?id=' + encodeURIComponent(v.id) }, [
       el('span', { class: 'car-photo' }, [photoOrPlaceholder(v, 0), badgeFor(v)]),
       el('span', { class: 'car-info' }, [
         el('span', { class: 'car-name' }, [document.createTextNode(v.marque + ' '), el('span', { class: 'car-model', text: v.modele })]),
@@ -185,7 +190,8 @@
         if (s === 'km') return (a.km || 0) - (b.km || 0);
         return (b.date_ajout || '').localeCompare(a.date_ajout || '');
       });
-      countEls.forEach(function (c) { c.textContent = list.length; });
+      list = soldLast(list);
+      countEls.forEach(function (c) { c.textContent = list.filter(function (x) { return !isSold(x); }).length; });
       renderGrid(stock, list);
     }
   }
@@ -222,6 +228,11 @@
   function fillProduct(v, list) {
     document.title = title(v) + ' ' + (v.annee || '') + ' – CANACARS';
     setText('[data-p="brand"]', v.marque);
+    if (isSold(v)) {
+      var sp = document.querySelector('.status-pill');
+      if (sp) { sp.textContent = 'Vendu'; sp.classList.add('is-sold'); }
+      document.body.classList.add('vehicle-sold');
+    }
     setText('[data-p="title"]', v.modele);
     setText('[data-p="crumb"]', title(v));
     var vt = versionText(v);
@@ -398,7 +409,7 @@
 
     // Similaires
     var sim = document.getElementById('similar-cars');
-    var others = list.filter(function (x) { return x.id !== v.id; })
+    var others = list.filter(function (x) { return x.id !== v.id && !isSold(x); })
       .sort(function (a, b) { return (a.carrosserie === v.carrosserie ? -1 : 0) - (b.carrosserie === v.carrosserie ? -1 : 0); })
       .slice(0, 4);
     if (others.length) renderGrid(sim, others); else sim.closest('section').hidden = true;

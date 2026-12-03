@@ -9,7 +9,8 @@
   'use strict';
 
   var FORMSPREE = {
-    estimation: 'mppdvgkq' // demande de dépôt-vente (vendre.html + bandeau de l'accueil)
+    estimation: 'mppdvgkq', // demande de dépôt-vente (vendre.html + bandeau de l'accueil)
+    vehicule: 'xppdvgbq'    // demande d'essai depuis une fiche véhicule
   };
 
   document.querySelectorAll('form[data-form]').forEach(function (form) {
@@ -24,7 +25,7 @@
       // Objet du mail : "Nouvelle demande dépôt-vente – Peugeot 308"
       var subject = form.elements._subject;
       if (subject && form.getAttribute('data-subject')) {
-        var model = form.elements.modele ? form.elements.modele.value : '';
+        var model = form.elements.modele ? form.elements.modele.value : (form.elements.vehicule ? form.elements.vehicule.value : '');
         subject.value = form.getAttribute('data-subject') + (model ? ' – ' + model : '');
       }
 

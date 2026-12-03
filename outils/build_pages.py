@@ -33,7 +33,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -86,8 +86,8 @@ FOOTER = f"""</main>
 </div>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
-<script src="main.js?v=3"></script>
-<script src="forms.js?v=3"></script>
+<script src="main.js?v=4"></script>
+<script src="forms.js?v=4"></script>
 </body>
 </html>
 """
@@ -284,13 +284,22 @@ f"""<div class="container" id="product">
 <section><h2>Équipements</h2><ul class="equip" data-p="equip"></ul></section>
 </div>
 <div class="product-aside">
-<div class="form-card dark" id="demande">
+<form class="form-card dark" id="demande" data-form="vehicule" data-subject="Demande d'essai" aria-label="Demande d'essai sur ce véhicule">
 <h2 style="font-size:24px;font-weight:900">Ce véhicule vous intéresse ?</h2>
-<p style="font-size:14px;color:var(--grey-on-dark)">Essai, disponibilité ou reprise de votre véhicule : appelez-nous ou écrivez-nous.</p>
-<a class="btn btn-red btn-block" href="contact.html">Appeler : {PHONE}</a>
-<a class="btn btn-white btn-block" data-p="mailto" href="mailto:{EMAIL}">Envoyer un e-mail</a>
-<p style="font-size:13px;color:var(--grey-on-dark)">Show-room : {ADDRESS}</p>
-</div>
+<p style="font-size:14px;color:var(--grey-on-dark)">Laissez vos coordonnées : nous vous rappelons pour organiser un essai.</p>
+<input type="hidden" name="_subject" value="Demande d'essai">
+<input type="hidden" name="vehicule" value="">
+{HONEYPOT}
+<label class="field">Nom et prénom<input type="text" name="nom" required autocomplete="name"></label>
+<label class="field">Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label>
+<label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
+<label class="field">Disponibilités (facultatif)<input type="text" name="disponibilites" placeholder="Ex. samedi matin"></label>
+<label class="field">Message (facultatif)<textarea name="message" rows="3" placeholder="Reprise de votre véhicule, questions…"></textarea></label>
+{CONSENT}
+<button class="btn btn-red btn-block" type="submit">Demander un essai</button>
+<p class="form-status"></p>
+<p style="font-size:13px;color:var(--grey-on-dark)">Ou appelez-nous : {PHONE} · <a data-p="mailto" href="mailto:{EMAIL}" style="color:#fff">écrire un e-mail</a></p>
+</form>
 </div>
 </div>
 <section class="section"><h2 class="section-title" style="font-size:32px;margin-bottom:28px">Véhicules similaires</h2><div class="cars-grid" id="similar-cars"></div></section>
@@ -432,7 +441,7 @@ pages["confidentialite.html"] = ("Politique de confidentialité – CANACARS", "
 f"""<div class="legal">
 <div><h1>Politique de confidentialité</h1><p class="muted" style="margin-top:8px">Dernière mise à jour : [DATE]</p></div>
 <section><h2>Responsable du traitement</h2><p>CANACARS, SASU, 15 rue des Halles, 75001 Paris, SIREN 898 738 570. Contact : {EMAIL}.</p></section>
-<section><h2>Données collectées</h2><p>Via le formulaire de demande de dépôt-vente : nom, prénom, téléphone, e-mail, informations sur votre véhicule (plaque, modèle, année, kilométrage) et le contenu de votre message.</p></section>
+<section><h2>Données collectées</h2><p>Via les formulaires de demande de dépôt-vente et de demande d'essai : nom, prénom, téléphone, e-mail, informations sur votre véhicule (plaque, modèle, année, kilométrage) et le contenu de votre message.</p></section>
 <section><h2>Finalités et base légale</h2><ul><li>Répondre à vos demandes et établir une estimation : mesures précontractuelles prises à votre demande.</li><li>Gérer la vente, le dépôt-vente ou la reprise : exécution du contrat.</li><li>Respecter nos obligations comptables et réglementaires : obligation légale.</li></ul></section>
 <section><h2>Durée de conservation</h2><p>Demandes sans suite : 3 ans à compter du dernier contact. Clients : durée de la relation commerciale, puis durées légales de conservation (10 ans pour les pièces comptables).</p></section>
 <section><h2>Destinataires et hébergement</h2><p>Vos données sont destinées à CANACARS et, si nécessaire, à ses prestataires techniques : GitHub, Inc. (hébergement du site) et Formspree, Inc. (transmission des formulaires par e-mail), situés aux États-Unis. Ces transferts sont encadrés par [GARANTIES APPLICABLES]. Vos données ne sont jamais vendues.</p></section>
@@ -452,6 +461,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=3"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=4"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

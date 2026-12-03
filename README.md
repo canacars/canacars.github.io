@@ -39,11 +39,16 @@ Tout se passe dans `data/vehicules.json` :
 
 Les véhicules sont triés du plus récent au plus ancien (`date_ajout`). L'accueil affiche les 6 derniers.
 
-## Formulaire (lead dépôt-vente par e-mail)
+## Formulaires (leads par e-mail)
 
-Un seul formulaire : la demande de dépôt-vente (`vendre.html` + bandeau de l'accueil, clé `estimation` dans `forms.js`). Formspree transmet chaque demande à canacars.contact@gmail.com avec l'objet « Nouvelle demande de dépôt-vente – modèle ».
+Deux formulaires Formspree (compte canacars.contact@gmail.com, offre gratuite : 50 envois/mois au total), envoyés à canacars.contact@gmail.com :
 
-Les autres contacts (essai, question, reprise) passent par le téléphone ou un lien e-mail (la fiche véhicule pré-remplit l'objet avec le véhicule). Tant que l'ID vaut `A_CONFIGURER`, le formulaire affiche un message invitant à appeler. Anti-spam : champ piège `_gotcha`.
+| Clé dans `forms.js` | Où | Objet du mail |
+|---|---|---|
+| `estimation` (mppdvgkq) | `vendre.html` + bandeau de l'accueil | « Nouvelle demande de dépôt-vente – modèle » |
+| `vehicule` (xppdvgbq) | fiche véhicule | « Demande d'essai – Marque Modèle année, km (réf.) » |
+
+La page Contact n'a pas de formulaire : téléphone et lien e-mail. Tant que l'ID vaut `A_CONFIGURER`, le formulaire affiche un message invitant à appeler. Anti-spam : champ piège `_gotcha`.
 
 Les pages sont générées par `outils/build_pages.py` (en-tête et pied de page communs) : `python3 outils/build_pages.py .`
 

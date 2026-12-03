@@ -103,6 +103,5 @@ body.admin { background: var(--grey-50); }
 .field .autofilled { background: #EAF7EE !important; transition: background .3s; }
 
 .field-wide { grid-column: 1 / -1; }
-.version-free { display: grid; grid-template-columns: 2fr 1fr; gap: 8px; margin-top: 8px; }
-.version-free[hidden] { display: none; }
+#version-free { margin-top: 8px; }
 #version-full optgroup { font-weight: 600; color: #4A4A50; }

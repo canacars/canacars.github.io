@@ -351,17 +351,24 @@
     // resélectionner la version enregistrée
     var curE = f.motorisation.value.trim(), curT = f.version.value.trim(), found = -1;
     versionList.forEach(function (v, i) { if (found === -1 && (v.engine ? v.engine[0] : '') === curE && v.trim === curT) found = i; });
-    if (!curE && !curT) { versionSelect.value = ''; versionFree.hidden = true; }
-    else if (found !== -1) { versionSelect.value = String(found); versionFree.hidden = true; }
-    else { versionSelect.value = '__autre'; versionFree.hidden = false; }
+    versionFree.hidden = true;
+    if (!curE && !curT) { versionSelect.value = ''; }
+    else if (found !== -1) { versionSelect.value = String(found); }
+    else {
+      // version enregistrée hors liste : on l'affiche telle quelle en tête du menu
+      var label = [curE, curT].filter(Boolean).join(' ');
+      versionSelect.insertBefore(el('option', { value: '__actuelle', text: label + ' (enregistrée)' }), versionSelect.children[1] || null);
+      versionSelect.value = '__actuelle';
+    }
   }
   versionSelect.addEventListener('change', function () {
     var f = form.elements;
-    if (versionSelect.value === '__autre') { versionFree.hidden = false; f.motorisation.focus(); }
-    else if (versionSelect.value === '') { versionFree.hidden = true; f.motorisation.value = ''; f.version.value = ''; }
+    versionFree.hidden = true;
+    if (versionSelect.value === '__actuelle') return;
+    if (versionSelect.value === '__autre') { versionFree.hidden = false; versionFree.value = ''; versionFree.focus(); f.motorisation.value = ''; f.version.value = ''; }
+    else if (versionSelect.value === '') { f.motorisation.value = ''; f.version.value = ''; }
     else {
       var v = versionList[+versionSelect.value];
-      versionFree.hidden = true;
       f.version.value = v.trim;
       f.motorisation.value = v.engine ? v.engine[0] : '';
       if (v.engine) {
@@ -371,6 +378,7 @@
     }
     refresh(); setDirty(true);
   });
+  versionFree.addEventListener('input', function () { form.elements.version.value = versionFree.value.trim(); form.elements.motorisation.value = ''; });
   form.elements.modele.addEventListener('change', fillVersions);
 
 

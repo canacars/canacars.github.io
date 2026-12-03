@@ -198,7 +198,7 @@
         'puissance_fiscale', 'mise_en_circulation', 'portes', 'places', 'critair', 'description'].forEach(function (k) {
         if (form.elements[k] && v[k] != null) form.elements[k].value = v[k];
       });
-      form.querySelector('input[name="type"][value="' + v.type + '"]').checked = true;
+      form.elements.type.value = v.type || 'stock';
       form.elements.nouveaute.checked = !!v.nouveaute;
       form.elements.equipements.value = (v.equipements || []).join('\n');
       var h = v.historique || {};
@@ -232,7 +232,7 @@
       couleur: txt(f.couleur.value), puissance_ch: int(f.puissance_ch.value), puissance_fiscale: int(f.puissance_fiscale.value),
       mise_en_circulation: txt(f.mise_en_circulation.value), motorisation: txt(f.motorisation.value), portes: int(f.portes.value), places: int(f.places.value),
       critair: txt(f.critair.value), description: txt(f.description.value),
-      type: form.querySelector('input[name="type"]:checked').value,
+      type: form.elements.type.value || 'stock',
       nouveaute: f.nouveaute.checked,
       equipements: f.equipements.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
       historique: {}, photos: photos.slice(), updated_at: new Date().toISOString()

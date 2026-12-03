@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=16">
-<link rel="stylesheet" href="admin.css?v=16">
+<link rel="stylesheet" href="../style.css?v=17">
+<link rel="stylesheet" href="admin.css?v=17">
 </head>
 <body class="admin">
 
@@ -101,10 +101,7 @@
 <label class="field">Crit'Air<input name="critair"></label>
 </div>
 <datalist id="modeles"></datalist>
-<fieldset class="radio-chips"><legend>Type d'annonce</legend>
-<label><input type="radio" name="type" value="stock" checked><span>Stock CANACARS</span></label>
-<label><input type="radio" name="type" value="depot-vente"><span>Dépôt-vente</span></label>
-</fieldset>
+<input type="hidden" name="type" value="stock">
 <label class="check"><input type="checkbox" name="nouveaute"><span>Afficher le badge « Nouveauté »</span></label>
 </section>
 
@@ -164,8 +161,8 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=16"></script>
-<script src="modeles.js?v=16"></script>
-<script src="admin.js?v=16"></script>
+<script src="../config.js?v=17"></script>
+<script src="modeles.js?v=17"></script>
+<script src="admin.js?v=17"></script>
 </body>
 </html>

@@ -288,23 +288,36 @@
     var lb = document.getElementById('lightbox');
     var lbImg = lb.querySelector('img');
     var lbCount = lb.querySelector('.lb-count');
+    var lbCap = lb.querySelector('.lb-caption');
     var lastFocus = null;
+    // La visionneuse sert à la galerie et aux photos des défauts
+    var lbItems = [], lbIdx = 0, lbMode = 'gallery';
+    var defauts = ((v.historique || {}).defauts || []).filter(function (d) { return d && d.url; });
     function show(i) {
       current = (i + photos.length) % photos.length;
       holder.innerHTML = '';
       holder.appendChild(photoOrPlaceholder(v, current));
       thumbs.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-current', j === current ? 'true' : 'false'); });
-      if (!lb.hidden) lbShow();
     }
     function lbShow() {
-      lbImg.src = photos[current];
-      lbImg.alt = title(v) + ' – photo ' + (current + 1);
-      lbCount.textContent = (current + 1) + ' / ' + photos.length;
+      var it = lbItems[lbIdx];
+      lbImg.src = it.src;
+      lbImg.alt = it.cap || (title(v) + ' – photo ' + (lbIdx + 1));
+      lbCount.textContent = (lbMode === 'defauts' ? 'Défaut ' : '') + (lbIdx + 1) + ' / ' + lbItems.length;
+      lbCap.textContent = it.cap || '';
+      lbCap.hidden = !it.cap;
+      lb.querySelectorAll('.lb-nav').forEach(function (n) { n.hidden = lbItems.length < 2; });
     }
-    function openLb(i) {
-      if (i != null) current = i;
+    function lbMove(d) { lbIdx = (lbIdx + d + lbItems.length) % lbItems.length; lbShow(); }
+    function openLb(mode, i) {
+      lbMode = mode;
+      lbItems = mode === 'defauts'
+        ? defauts.map(function (d) { return { src: d.url, cap: d.legende }; })
+        : photos.map(function (src) { return { src: src }; });
+      lbIdx = i != null ? i : (mode === 'gallery' ? current : 0);
       lastFocus = document.activeElement;
       lb.hidden = false;
+      lb.classList.toggle('is-defauts', mode === 'defauts');
       document.body.style.overflow = 'hidden';
       lbShow();
       lb.querySelector('.lb-close').focus();
@@ -312,9 +325,19 @@
     function closeLb() {
       lb.hidden = true;
       document.body.style.overflow = '';
-      show(current);
+      if (lbMode === 'gallery' && photos.length) show(lbIdx);
       if (lastFocus) lastFocus.focus();
     }
+    lb.querySelector('.lb-close').addEventListener('click', closeLb);
+    lb.querySelector('.lb-nav.prev').addEventListener('click', function () { lbMove(-1); });
+    lb.querySelector('.lb-nav.next').addEventListener('click', function () { lbMove(1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', function (e) {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') lbMove(-1);
+      else if (e.key === 'ArrowRight') lbMove(1);
+    });
     if (photos.length) {
       var MAX = 5;
       photos.slice(0, MAX).forEach(function (src, i) {
@@ -323,24 +346,14 @@
         var isMore = i === MAX - 1 && extra > 0;
         if (isMore) kids.push(el('span', { class: 'more', text: '+' + (extra + 1) }));
         var b = el('button', { type: 'button', 'aria-label': isMore ? 'Voir les ' + photos.length + ' photos' : 'Afficher la photo ' + (i + 1) }, kids);
-        b.addEventListener('click', function () { if (isMore) openLb(i); else show(i); });
+        b.addEventListener('click', function () { if (isMore) openLb('gallery', i); else show(i); });
         thumbs.appendChild(b);
       });
       count.textContent = 'Voir la galerie · ' + photos.length;
-      openBtn.addEventListener('click', function () { openLb(); });
-      holder.addEventListener('click', function () { openLb(); });
+      openBtn.addEventListener('click', function () { openLb('gallery'); });
+      holder.addEventListener('click', function () { openLb('gallery'); });
       document.querySelector('.gallery-nav.prev').addEventListener('click', function () { show(current - 1); });
       document.querySelector('.gallery-nav.next').addEventListener('click', function () { show(current + 1); });
-      lb.querySelector('.lb-close').addEventListener('click', closeLb);
-      lb.querySelector('.lb-nav.prev').addEventListener('click', function () { current = (current - 1 + photos.length) % photos.length; lbShow(); });
-      lb.querySelector('.lb-nav.next').addEventListener('click', function () { current = (current + 1) % photos.length; lbShow(); });
-      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-      document.addEventListener('keydown', function (e) {
-        if (lb.hidden) return;
-        if (e.key === 'Escape') closeLb();
-        else if (e.key === 'ArrowLeft') { current = (current - 1 + photos.length) % photos.length; lbShow(); }
-        else if (e.key === 'ArrowRight') { current = (current + 1) % photos.length; lbShow(); }
-      });
       if (photos.length < 2) document.querySelectorAll('.gallery-nav').forEach(function (b) { b.hidden = true; });
       show(0);
     } else {
@@ -348,6 +361,21 @@
       holder.style.cursor = 'default';
       openBtn.hidden = true;
       document.querySelectorAll('.gallery-nav').forEach(function (b) { b.hidden = true; });
+    }
+
+    // Photos des défauts : bouton sous la galerie
+    var defBox = document.querySelector('[data-p="defauts"]');
+    if (defBox && defauts.length) {
+      var strip = defBox.querySelector('.def-strip');
+      defauts.slice(0, 4).forEach(function (d, i) {
+        var b = el('button', { type: 'button', 'aria-label': 'Voir le défaut ' + (i + 1) + (d.legende ? ' : ' + d.legende : '') }, [el('img', { src: d.url, alt: '', loading: 'lazy' })]);
+        b.addEventListener('click', function () { openLb('defauts', i); });
+        strip.appendChild(b);
+      });
+      var btn = defBox.querySelector('.def-btn');
+      btn.querySelector('span').textContent = 'Voir les défauts (' + defauts.length + ')';
+      btn.addEventListener('click', function () { openLb('defauts', 0); });
+      defBox.hidden = false;
     }
 
     // Similaires

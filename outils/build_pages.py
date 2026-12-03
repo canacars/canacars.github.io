@@ -34,7 +34,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -88,7 +88,7 @@ FOOTER = f"""</main>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
 <script src="config.js?v=7"></script>
-<script src="main.js?v=20"></script>
+<script src="main.js?v=21"></script>
 <script src="forms.js?v=8"></script>
 </body>
 </html>
@@ -250,6 +250,11 @@ f"""<div class="container" id="product">
 <button class="gallery-nav next" type="button" aria-label="Photo suivante">›</button>
 <button class="gallery-open" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="gallery-count">Voir la galerie</span></button></div>
 <div class="thumbs"></div>
+<div class="def-box" data-p="defauts" hidden>
+<div class="def-text"><p class="def-title">Transparence</p><p class="def-sub">Nous photographions chaque défaut : vous savez exactement ce que vous achetez.</p></div>
+<div class="def-strip"></div>
+<button class="def-btn" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Voir les défauts</span></button>
+</div>
 </div>
 <div class="product-right">
 <aside class="buy-box">
@@ -307,7 +312,7 @@ f"""<div class="container" id="product">
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galerie photos">
 <button class="lb-close" type="button" aria-label="Fermer">×</button>
 <button class="lb-nav prev" type="button" aria-label="Photo précédente">‹</button>
-<img alt="">
+<figure class="lb-figure"><img alt=""><figcaption class="lb-caption" hidden></figcaption></figure>
 <button class="lb-nav next" type="button" aria-label="Photo suivante">›</button>
 <span class="lb-count"></span>
 </div>
@@ -480,6 +485,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=15"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=16"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

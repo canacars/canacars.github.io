@@ -194,6 +194,7 @@
     editing = v ? v.id : null;
     draftId = v ? v.id : 'brouillon-' + Date.now();
     photos = v && v.photos ? v.photos.slice() : [];
+    defauts = v && v.historique && v.historique.defauts ? v.historique.defauts.map(function (d) { return { url: d.url, legende: d.legende || '' }; }) : [];
     $('#edit-title').textContent = v ? 'Modifier : ' + v.marque + ' ' + v.modele : 'Ajouter un véhicule';
     $('#save-btn').textContent = v ? 'Enregistrer' : 'Publier l’annonce';
     if (v) {
@@ -222,6 +223,7 @@
       if (dr && (dr.marque || dr.photos.length)) {
         draftId = dr._draftId || draftId;
         photos = dr.photos || [];
+        defauts = (dr.historique && dr.historique.defauts) || [];
         Object.keys(dr._form || {}).forEach(function (k) {
           var f = form.elements[k]; if (!f) return;
           if (f.length && f[0] && f[0].type === 'radio') { var r = form.querySelector('input[name="' + k + '"][value="' + dr._form[k] + '"]'); if (r) r.checked = true; }
@@ -232,7 +234,7 @@
       }
     }
     syncBrandSelect(); fillModels(); fillYears(); fillVersions(); updateOptCount();
-    renderPhotos(); refresh();
+    renderPhotos(); renderDefauts(); refresh();
     dirty = false; $('#unsaved').hidden = true;
   }
 
@@ -255,6 +257,8 @@
     });
     var opts = optionBoxes().filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
     if (opts.length) data.historique.options = opts;
+    var defs = defauts.filter(function (d) { return d.url; }).map(function (d) { return { url: d.url, legende: (d.legende || '').trim() }; });
+    if (defs.length) data.historique.defauts = defs;
     return data;
   }
   function optionBoxes() { return Array.prototype.slice.call(form.querySelectorAll('input[name^="opt_"]')); }
@@ -567,6 +571,45 @@
       ]));
     });
     for (var k = 0; k < pending; k++) g.appendChild(el('div', { class: 'photo-item uploading', text: 'Envoi…' }));
+  }
+
+  /* ---------------- Photos des défauts ---------------- */
+  var defauts = [], defPending = 0;
+  var ddz = $('#def-dropzone'), dinput = $('#def-input');
+  dinput.addEventListener('change', function () { addDefauts(dinput.files); dinput.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) { ddz.addEventListener(ev, function (e) { e.preventDefault(); ddz.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { ddz.addEventListener(ev, function (e) { e.preventDefault(); ddz.classList.remove('over'); }); });
+  ddz.addEventListener('drop', function (e) { addDefauts(e.dataTransfer.files); });
+  function addDefauts(list) {
+    var files = Array.prototype.filter.call(list, function (f) { return /^image\//.test(f.type); });
+    if (!files.length) return;
+    defPending += files.length; renderDefauts();
+    status($('#def-status'), 'ok', 'Envoi de ' + files.length + ' photo(s)…');
+    files.reduce(function (chain, f, i) {
+      return chain.then(function () {
+        return resize(f).then(function (blob) {
+          var path = draftId + '/defauts/' + Date.now() + '-' + i + '.jpg';
+          return api('/storage/v1/object/' + BUCKET + '/' + path, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob })
+            .then(function () { defauts.push({ url: URL_ + '/storage/v1/object/public/' + BUCKET + '/' + path, legende: '' }); });
+        }).catch(function (e) { status($('#def-status'), 'err', 'Une photo n’a pas pu être envoyée : ' + e.message); })
+          .then(function () { defPending--; renderDefauts(); });
+      });
+    }, Promise.resolve()).then(function () {
+      setDirty(true);
+      if ($('#def-status').className.indexOf('err') === -1) status($('#def-status'), 'ok', 'Photos ajoutées : écrivez une légende sous chacune, puis enregistrez l’annonce.');
+    });
+  }
+  function renderDefauts() {
+    var g = $('#def-grid'); g.innerHTML = '';
+    defauts.forEach(function (d, i) {
+      var cap = el('input', { type: 'text', placeholder: 'Ex. rayure pare-chocs arrière', 'aria-label': 'Légende du défaut ' + (i + 1) });
+      cap.value = d.legende || '';
+      cap.addEventListener('input', function (e) { e.stopPropagation(); d.legende = cap.value; setDirty(true); });
+      var del = el('button', { type: 'button', class: 'del', text: 'Retirer' });
+      del.addEventListener('click', function () { defauts.splice(i, 1); renderDefauts(); setDirty(true); });
+      g.appendChild(el('div', { class: 'def-item' }, [el('img', { src: d.url, alt: 'Défaut ' + (i + 1) }), cap, del]));
+    });
+    for (var k = 0; k < defPending; k++) g.appendChild(el('div', { class: 'def-item uploading', text: 'Envoi…' }));
   }
 
   /* ---------------- Enregistrement ---------------- */

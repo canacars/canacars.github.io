@@ -105,6 +105,118 @@
 
   /* ---------- fiche mandat ---------- */
   var mf = $('#mandat-form');
+
+  /* Sélecteur véhicule (marque → modèle → année → énergie / boîte → version), comme pour les annonces */
+  var vp = (function () {
+    var MOD = window.CANACARS_MODELES || {}, GAM = window.CANACARS_GAMMES || {}, FIN = window.CANACARS_FINITIONS || {}, MOT = window.CANACARS_MOTORISATIONS || {};
+    var f = mf.elements, bSel = $('#gm-marque'), mSel = $('#gm-modele'), vSel = $('#gm-version'), hint = $('#gm-hint'), list = [];
+    function short(e) { return e[0].replace(/ ch\b/, ''); }
+    function full(v) { return ((v.engine ? short(v.engine) : '') + ' ' + (v.trim || '')).trim(); }
+    function bKey(v) { var n = (v || '').trim().toLowerCase(); return Object.keys(MOD).filter(function (k) { return k.toLowerCase() === n; })[0]; }
+    bSel.appendChild(el('option', { value: '', text: '— Choisir une marque —' }));
+    Object.keys(MOD).sort(function (a, b) { return a.localeCompare(b, 'fr'); }).forEach(function (m) { bSel.appendChild(el('option', { value: m, text: m })); });
+    bSel.appendChild(el('option', { value: '__autre', text: 'Autre marque (saisir)…' }));
+    function syncBrand() {
+      var k = bKey(f.marque.value);
+      if (k) { bSel.value = k; f.marque.value = k; f.marque.hidden = true; }
+      else if (f.marque.value.trim()) { bSel.value = '__autre'; f.marque.hidden = false; }
+      else { bSel.value = ''; f.marque.hidden = true; }
+    }
+    function fillModels() {
+      var k = bKey(f.marque.value), cur = f.modele.value.trim();
+      mSel.innerHTML = '';
+      if (!k) { mSel.hidden = true; f.modele.hidden = false; f.modele.placeholder = 'Choisissez d\u2019abord la marque'; return; }
+      mSel.appendChild(el('option', { value: '', text: '— Choisir un modèle ' + k + ' —' }));
+      MOD[k].forEach(function (m) { mSel.appendChild(el('option', { value: m, text: m })); });
+      mSel.appendChild(el('option', { value: '__autre', text: 'Autre modèle (saisir)…' }));
+      mSel.hidden = false;
+      if (!cur) { mSel.value = ''; f.modele.hidden = true; }
+      else if (MOD[k].indexOf(cur) !== -1) { mSel.value = cur; f.modele.hidden = true; }
+      else { mSel.value = '__autre'; f.modele.hidden = false; }
+    }
+    function gens() { return GAM[bKey(f.marque.value) + '|' + f.modele.value.trim()]; }
+    function fillYears() {
+      var sel = f.annee, cur = sel.value, now = new Date().getFullYear(), g = gens(), from = 1995, to = now;
+      if (g && g.length) { from = Math.min.apply(null, g.map(function (x) { return x.de; })); to = Math.min(now, Math.max.apply(null, g.map(function (x) { return x.a; }))); }
+      sel.innerHTML = '';
+      sel.appendChild(el('option', { value: '', text: '— Choisir l\u2019année —' }));
+      for (var y = to; y >= from; y--) sel.appendChild(el('option', { value: String(y), text: String(y) }));
+      if (cur && (+cur < from || +cur > to)) sel.appendChild(el('option', { value: cur, text: cur + ' (hors production connue)' }));
+      sel.value = cur;
+    }
+    function fillVersions() {
+      var brand = bKey(f.marque.value), model = f.modele.value.trim(), key = brand + '|' + model, year = int(f.annee.value);
+      var g = GAM[key];
+      if (!g) {
+        var tr = (brand && (FIN[key] || FIN[brand])) || [], en = (brand && MOT[key]) || [];
+        g = (tr.length || en.length) ? [{ de: null, a: null, f: tr, m: en }] : [];
+      }
+      var shown = g.filter(function (x) { return !year || x.de == null || (year >= x.de && year <= x.a); });
+      var energy = f.energie.value, gearbox = f.boite.value;
+      if (!brand || !model) hint.textContent = '';
+      else if (GAM[key] && !year) hint.textContent = 'Choisissez l\u2019année : la liste ne montrera que les versions de cette génération.';
+      else if (GAM[key] && !shown.length) hint.textContent = 'Aucune génération connue pour ' + year + ' : utilisez « Autre version ».';
+      else hint.textContent = '';
+      vSel.innerHTML = ''; list = [];
+      vSel.appendChild(el('option', { value: '', text: brand && model ? '— Choisir la version —' : '— Choisissez d\u2019abord la marque et le modèle —' }));
+      var multi = shown.length > 1;
+      shown.forEach(function (x) {
+        var period = x.de != null && multi ? ' (' + x.de + '–' + (x.a >= 2026 ? 'auj.' : x.a) + ')' : '';
+        if (x.m && x.m.length) {
+          x.m.filter(function (e) { return (!energy || e[2] === energy) && (!gearbox || e[3] === gearbox); }).forEach(function (e) {
+            var og = el('optgroup', { label: e[0] + ' \u00b7 ' + e[2] + ' \u00b7 ' + e[3] + (e[4] ? ' (' + e[4] + ')' : '') + period });
+            (x.f && x.f.length ? x.f : ['']).forEach(function (t) {
+              list.push({ engine: e, trim: t });
+              og.appendChild(el('option', { value: String(list.length - 1), text: (short(e) + ' ' + t).trim() + ' \u00b7 ' + e[1] + ' ch \u00b7 ' + e[2] }));
+            });
+            vSel.appendChild(og);
+          });
+        } else (x.f || []).forEach(function (t) { list.push({ engine: null, trim: t }); vSel.appendChild(el('option', { value: String(list.length - 1), text: t })); });
+      });
+      vSel.appendChild(el('option', { value: '__autre', text: 'Autre version (saisir)…' }));
+      var cur = f.version.value.trim(), found = -1;
+      list.forEach(function (v, i) { if (found === -1 && cur && full(v) === cur) found = i; });
+      f.version.hidden = true;
+      if (!cur) vSel.value = '';
+      else if (found !== -1) vSel.value = String(found);
+      else { vSel.insertBefore(el('option', { value: '__actuelle', text: cur + ' (enregistrée)' }), vSel.children[1] || null); vSel.value = '__actuelle'; }
+    }
+    bSel.addEventListener('change', function () {
+      if (bSel.value === '__autre') { f.marque.hidden = false; f.marque.value = ''; f.marque.focus(); }
+      else { f.marque.hidden = true; f.marque.value = bSel.value; }
+      f.modele.value = ''; f.version.value = '';
+      fillModels(); fillYears(); fillVersions();
+      if (!mSel.hidden) mSel.focus();
+    });
+    f.marque.addEventListener('input', function () { fillModels(); fillVersions(); });
+    mSel.addEventListener('change', function () {
+      if (mSel.value === '__autre') { f.modele.hidden = false; f.modele.value = ''; f.modele.placeholder = 'Tapez le modèle'; f.modele.focus(); }
+      else { f.modele.hidden = true; f.modele.value = mSel.value; }
+      f.version.value = ''; fillYears(); fillVersions();
+    });
+    f.modele.addEventListener('input', function () { fillVersions(); });
+    f.annee.addEventListener('change', fillVersions);
+    function refilter() { var c = list[+vSel.value]; if (!vSel.value || isNaN(+vSel.value) || !c || !c.engine || c.engine[2] !== f.energie.value || c.engine[3] !== f.boite.value) fillVersions(); }
+    f.energie.addEventListener('change', refilter);
+    f.boite.addEventListener('change', refilter);
+    vSel.addEventListener('change', function () {
+      f.version.hidden = true;
+      if (vSel.value === '__actuelle') return;
+      if (vSel.value === '__autre') { f.version.hidden = false; f.version.value = ''; f.version.focus(); return; }
+      if (vSel.value === '') { f.version.value = ''; return; }
+      var v = list[+vSel.value];
+      f.version.value = full(v);
+      if (v.engine) {
+        f.energie.value = v.engine[2]; f.boite.value = v.engine[3];
+        [f.energie, f.boite].forEach(function (x) { x.classList.add('autofilled'); setTimeout(function () { x.classList.remove('autofilled'); }, 1500); });
+      }
+    });
+    // la date de 1re mise en circulation propose l'année si elle est vide
+    f.date_mec.addEventListener('change', function () {
+      if (f.date_mec.value && !f.annee.value) { var y = f.date_mec.value.slice(0, 4); if (!Array.prototype.some.call(f.annee.options, function (o) { return o.value === y; })) f.annee.appendChild(new Option(y, y)); f.annee.value = y; fillVersions(); }
+    });
+    return { sync: function () { syncBrand(); fillModels(); fillYears(); fillVersions(); } };
+  })();
   function fillClientSelect(selected) {
     var s = $('#gmf-client'); s.innerHTML = '';
     s.appendChild(new Option('— Choisir un client —', ''));
@@ -122,12 +234,17 @@
       $('#gmf-title').textContent = m ? 'Mandat n° ' + m.numero + ' · ' + [m.marque, m.modele].filter(Boolean).join(' ') : 'Nouveau mandat';
       var f = mf.elements;
       if (m) {
-        ['marque', 'modele', 'version', 'immatriculation', 'vin', 'date_mec', 'km', 'energie', 'boite', 'couleur', 'ct_date', 'net_vendeur', 'prix_affiche', 'commission', 'frais_diffusion', 'date_debut', 'duree_mois', 'statut', 'date_vente', 'notes']
-          .forEach(function (k) { if (m[k] != null && f[k]) f[k].value = m[k]; });
+        ['marque', 'modele', 'version', 'annee', 'immatriculation', 'vin', 'date_mec', 'km', 'energie', 'boite', 'couleur', 'ct_date', 'net_vendeur', 'prix_affiche', 'commission', 'frais_diffusion', 'date_debut', 'duree_mois', 'statut', 'date_vente', 'notes']
+          .forEach(function (k) {
+            var fe = f[k]; if (m[k] == null || !fe) return;
+            if (fe.tagName === 'SELECT' && !Array.prototype.some.call(fe.options, function (o) { return o.value === String(m[k]); })) fe.appendChild(new Option(String(m[k]), String(m[k])));
+            fe.value = m[k];
+          });
         f.ct_ok.checked = !!m.ct_ok;
       } else {
         f.date_debut.value = today();
       }
+      vp.sync();
       recalc(false);
       updateActions(m);
     }).catch(function (e) { if (!setupError(e)) status($('#gmf-status'), 'err', e.message); });
@@ -167,7 +284,7 @@
     return {
       client_id: f.client_id.value || null,
       marque: txt(f.marque.value), modele: txt(f.modele.value), version: txt(f.version.value),
-      annee: f.date_mec.value ? +f.date_mec.value.slice(0, 4) : null,
+      annee: int(f.annee.value) || (f.date_mec.value ? +f.date_mec.value.slice(0, 4) : null),
       immatriculation: txt((f.immatriculation.value || '').toUpperCase()), vin: txt((f.vin.value || '').toUpperCase()),
       date_mec: dateOrNull(f.date_mec.value), km: int(f.km.value), energie: txt(f.energie.value), boite: txt(f.boite.value), couleur: txt(f.couleur.value),
       ct_date: dateOrNull(f.ct_date.value), ct_ok: f.ct_ok.checked,

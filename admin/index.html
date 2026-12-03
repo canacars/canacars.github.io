@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=37">
-<link rel="stylesheet" href="admin.css?v=37">
+<link rel="stylesheet" href="../style.css?v=38">
+<link rel="stylesheet" href="admin.css?v=38">
 </head>
 <body class="admin apple">
 
@@ -222,16 +222,18 @@
 </section>
 <section class="panel"><h2>2. Véhicule</h2>
 <div class="form-grid">
-<label class="field">Marque *<input name="marque" required></label>
-<label class="field">Modèle *<input name="modele" required></label>
-<label class="field field-wide">Version<input name="version" placeholder="Ex. 1.2 PureTech 130 EAT8 Allure"></label>
+<label class="field">Marque *<select id="gm-marque" class="g-sel"></select><input name="marque" required hidden autocomplete="off" placeholder="Tapez la marque"></label>
+<label class="field">Modèle *<select id="gm-modele" class="g-sel" hidden></select><input name="modele" required autocomplete="off" placeholder="Choisissez d'abord la marque"></label>
+<label class="field">Année<select name="annee"><option value="">— Choisir l'année —</option></select></label>
+<label class="field">Énergie<select name="energie"><option value="">—</option><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option></select></label>
+<label class="field">Boîte<select name="boite"><option value="">—</option><option>Manuelle</option><option>Automatique</option></select></label>
+<span class="field field-wide year-hint" id="gm-hint"></span>
+<label class="field field-wide">Version<select id="gm-version" class="g-sel"></select><input name="version" hidden autocomplete="off" placeholder="Tapez la version (ex. 1.5 BlueHDi 130 EAT8 Allure)" style="margin-top:8px"></label>
 <label class="field">Immatriculation<input name="immatriculation" placeholder="AB-123-CD" autocomplete="off"></label>
 <label class="field">N° de série (VIN)<input name="vin" autocomplete="off"></label>
 <label class="field">1re mise en circulation<input type="date" name="date_mec"></label>
 <label class="field">Kilométrage<input name="km" inputmode="numeric"></label>
-<label class="field">Énergie<select name="energie"><option value="">—</option><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option></select></label>
-<label class="field">Boîte<select name="boite"><option value="">—</option><option>Manuelle</option><option>Automatique</option></select></label>
-<label class="field">Couleur<input name="couleur"></label>
+<label class="field">Couleur<select name="couleur"><option value="">— Choisir —</option><option>Blanc</option><option>Noir</option><option>Gris</option><option>Gris foncé</option><option>Argent</option><option>Bleu</option><option>Bleu foncé</option><option>Rouge</option><option>Bordeaux</option><option>Vert</option><option>Beige</option><option>Marron</option><option>Jaune</option><option>Orange</option><option>Violet</option></select></label>
 <label class="field">Date du contrôle technique<input type="date" name="ct_date"></label>
 </div>
 <label class="check"><input type="checkbox" name="ct_ok"><span>Contrôle technique OK (sans contre-visite)</span></label>
@@ -306,11 +308,11 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=37"></script>
-<script src="modeles.js?v=37"></script>
-<script src="equipements.js?v=37"></script>
-<script src="admin.js?v=37"></script>
-<script src="gestion.js?v=37"></script>
+<script src="../config.js?v=38"></script>
+<script src="modeles.js?v=38"></script>
+<script src="equipements.js?v=38"></script>
+<script src="admin.js?v=38"></script>
+<script src="gestion.js?v=38"></script>
 <div id="print-area" aria-hidden="true"></div>
 </body>
 </html>

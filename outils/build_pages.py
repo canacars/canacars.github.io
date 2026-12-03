@@ -34,7 +34,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -139,7 +139,15 @@ f"""<section class="cover">
 <p class="ap-rating"><span class="stars" aria-hidden="true">★★★★★</span></p>
 <h2 class="ap-h2" style="margin-bottom:20px">4,9 sur 5.<br><span>96 avis Google.</span></h2>
 <p class="ap-lead" style="margin:0 auto 28px">Nos clients saluent un accueil disponible, des explications claires et un historique complet de chaque véhicule.</p>
-<div class="ap-ctas"><a class="ap-btn ap-btn-line" href="https://www.google.com/maps/place/?q=place_id:ChIJTcWQQ6Vv5kcRaFaNtY6rihQ" target="_blank" rel="noopener">Lire les avis sur Google</a></div>
+</div>
+<div class="ap-wrap ap-wide">
+<div class="ap-reviews">
+<figure class="ap-review"><p class="stars" aria-label="5 sur 5">★★★★★</p><blockquote>« Qualité du véhicule vendu, de l'accueil, du suivi du dossier. Tout a été transparent et professionnel. Je ne peux donc que recommander ce vendeur. »</blockquote><figcaption><strong>Bernard L.</strong><span>Avis Google · Novembre 2026</span></figcaption></figure>
+<figure class="ap-review"><p class="stars" aria-label="5 sur 5">★★★★★</p><blockquote>« Service client au top et expertise très efficace avec tous les éléments nécessaires sur un véhicule et de son contrôle qualité et technique »</blockquote><figcaption><strong>Kénaël</strong><span>Avis Google · Novembre 2026</span></figcaption></figure>
+<figure class="ap-review"><p class="stars" aria-label="5 sur 5">★★★★★</p><blockquote>« Super expérience, je recommande ! »</blockquote><figcaption><strong>Shaimaa S.</strong><span>Avis Google · Novembre 2026</span></figcaption></figure>
+<figure class="ap-review"><p class="stars" aria-label="5 sur 5">★★★★★</p><blockquote>« Service au top, rapide et efficace, je recommande »</blockquote><figcaption><strong>Lorenzo</strong><span>Avis Google · Novembre 2026</span></figcaption></figure>
+</div>
+<div class="ap-ctas" style="margin-top:40px"><a class="ap-btn ap-btn-line" href="https://www.google.com/maps/place/?q=place_id:ChIJTcWQQ6Vv5kcRaFaNtY6rihQ" target="_blank" rel="noopener">Lire les avis sur Google</a></div>
 </div>
 </section>
 
@@ -497,6 +505,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=21"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=22"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

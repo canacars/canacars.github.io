@@ -689,3 +689,14 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .ap-rating { margin: 0 0 8px; font-size: 28px; }
 .p-rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; color: #424245; text-decoration: none; }
 .p-rating:hover { color: #1D1D1F; text-decoration: underline; }
+
+/* Avis clients */
+.ap-reviews { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 8px; }
+.ap-review { margin: 0; background: #F5F5F7; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px; text-align: left; }
+.ap-review .stars { margin: 0; font-size: 15px; }
+.ap-review blockquote { margin: 0; font-size: 17px; line-height: 1.45; color: #1D1D1F; letter-spacing: -0.01em; flex: 1; }
+.ap-review figcaption { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.ap-review figcaption span { color: #6E6E73; font-size: 13px; }
+.ap-reviews + .ap-ctas { justify-content: center; }
+@media (max-width: 1000px) { .ap-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .ap-reviews { grid-template-columns: minmax(0, 1fr); } }

@@ -9,12 +9,12 @@ body.admin { background: var(--grey-50); }
 .login-side { flex: 1 1 420px; color: var(--white); padding: 56px 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 .login-side .logo { color: var(--white); }
 .login-pitch { max-width: 460px; display: flex; flex-direction: column; gap: 16px; }
-.login-pitch h1 { font-size: 44px; font-weight: 900; }
+.login-pitch h1 { font-size: 44px; font-weight: 700; }
 .login-pitch p { color: var(--grey-on-dark); font-size: 16px; line-height: 1.6; }
 .muted-dark { color: #8A8A90; font-size: 13px; }
 .login-main { flex: 1 1 460px; background: var(--grey-50); display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
 .login-card { width: 100%; max-width: 400px; border: 0; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
-.login-card h2 { font-size: 26px; font-weight: 900; }
+.login-card h2 { font-size: 26px; font-weight: 700; }
 @media (max-width: 720px) { .login-side { padding: 32px 24px; } .login-pitch h1 { font-size: 30px; } }
 
 /* Application */
@@ -40,14 +40,14 @@ body.admin { background: var(--grey-50); }
 .admin-main > section[hidden] { display: none; }
 @media (max-width: 600px) { .admin-main { padding: 20px 16px; } }
 .admin-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-.admin-head h1 { font-size: 30px; font-weight: 900; }
+.admin-head h1 { font-size: 30px; font-weight: 700; }
 .admin-head p { font-size: 14px; margin-top: 4px; }
 .head-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .stat { background: var(--white); border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
 .stat span { font-size: 13px; color: var(--grey-500); }
-.stat strong { font-family: var(--font-title); font-size: 28px; font-weight: 900; }
+.stat strong { font-family: var(--font-title); font-size: 28px; font-weight: 700; }
 
 .table-card { background: var(--white); border-radius: 10px; overflow-x: auto; }
 .admin-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 15px; }
@@ -70,7 +70,7 @@ body.admin { background: var(--grey-50); }
 .edit-aside { flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; position: sticky; top: 24px; }
 @media (max-width: 960px) { .edit-aside { position: static; } }
 .panel { background: var(--white); border-radius: 10px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
-.panel h2 { font-size: 18px; font-weight: 800; }
+.panel h2 { font-size: 18px; font-weight: 600; }
 .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .aside-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--grey-500); }
 .dropzone { border: 2px dashed var(--grey-300); border-radius: 10px; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }

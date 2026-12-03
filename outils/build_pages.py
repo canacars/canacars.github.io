@@ -33,7 +33,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -86,9 +86,9 @@ FOOTER = f"""</main>
 </div>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
-<script src="config.js?v=5"></script>
-<script src="main.js?v=5"></script>
-<script src="forms.js?v=5"></script>
+<script src="config.js?v=7"></script>
+<script src="main.js?v=7"></script>
+<script src="forms.js?v=7"></script>
 </body>
 </html>
 """
@@ -286,7 +286,7 @@ f"""<div class="container" id="product">
 </div>
 <div class="product-aside">
 <form class="form-card dark" id="demande" data-form="vehicule" data-subject="Demande d'essai" aria-label="Demande d'essai sur ce véhicule">
-<h2 style="font-size:24px;font-weight:900">Ce véhicule vous intéresse ?</h2>
+<h2 style="font-size:24px;font-weight: 700">Ce véhicule vous intéresse ?</h2>
 <p style="font-size:14px;color:var(--grey-on-dark)">Laissez vos coordonnées : nous vous rappelons pour organiser un essai.</p>
 <input type="hidden" name="_subject" value="Demande d'essai">
 <input type="hidden" name="vehicule" value="">
@@ -401,7 +401,7 @@ f"""<section class="bg-black page-hero">
 </section>
 <div class="container contact-layout">
 <div class="form-card" style="gap:20px">
-<h2 style="font-size:24px;font-weight:900">Comment pouvons-nous vous aider ?</h2>
+<h2 style="font-size:24px;font-weight: 700">Comment pouvons-nous vous aider ?</h2>
 <div class="features" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
 <div class="feature"><h3>Un véhicule vous intéresse</h3><p>Essai, disponibilité, reprise : appelez-nous.</p><a class="btn btn-black" href="#coordonnees">Appeler {PHONE}</a></div>
 <div class="feature"><h3>Vendre votre véhicule</h3><p>Dépôt-vente : estimation gratuite en quelques minutes.</p><a class="btn btn-red" href="vendre.html#estimation">Demande de dépôt-vente</a></div>
@@ -462,6 +462,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=5"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=7"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

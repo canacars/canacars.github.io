@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
-<body>
+<body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
 <div class="container header-inner">
@@ -32,32 +32,27 @@
 </div>
 </header>
 <main id="contenu">
-<section class="bg-black page-hero">
-<div class="container"><h1>Contact</h1><p>Une question, un essai, une estimation : nous vous répondons rapidement.</p></div>
+<section class="ap-page-head">
+<h1>Contact.</h1>
+<p>Une question, un essai, une estimation : nous vous répondons rapidement.</p>
 </section>
-<div class="container contact-layout">
-<div class="form-card" style="gap:20px">
-<h2 style="font-size:24px;font-weight: 700">Comment pouvons-nous vous aider ?</h2>
-<div class="features" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
-<div class="feature"><h3>Un véhicule vous intéresse</h3><p>Essai, disponibilité, reprise : appelez-nous.</p><a class="btn btn-black" href="#coordonnees">Appeler [TÉLÉPHONE]</a></div>
-<div class="feature"><h3>Vendre votre véhicule</h3><p>Dépôt-vente : estimation gratuite en quelques minutes.</p><a class="btn btn-red" href="vendre.html#estimation">Demande de dépôt-vente</a></div>
-<div class="feature"><h3>Une autre question</h3><p>Écrivez-nous, nous répondons rapidement.</p><a class="btn btn-outline" href="mailto:canacars.contact@gmail.com">Envoyer un e-mail</a></div>
+<section class="ap-section ap-section-top0">
+<div class="ap-wrap">
+<div class="ap-bento ap-bento-3">
+<div class="ap-tile"><p class="ap-tile-kicker">Acheter</p><p class="ap-tile-mid">Un véhicule vous intéresse.</p><p class="ap-tile-text">Essai, disponibilité, reprise : appelez-nous.</p><a class="ap-link" href="#coordonnees">Appeler [TÉLÉPHONE] ›</a></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Vendre</p><p class="ap-tile-mid">Confier votre véhicule.</p><p class="ap-tile-text">Dépôt-vente : estimation gratuite en quelques minutes.</p><a class="ap-link ap-link-white" href="vendre.html#estimation">Demander une estimation ›</a></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Autre</p><p class="ap-tile-mid">Une autre question.</p><p class="ap-tile-text">Écrivez-nous, nous répondons rapidement.</p><a class="ap-link" href="mailto:canacars.contact@gmail.com">Envoyer un e-mail ›</a></div>
+</div>
+<div class="ap-card ap-card-dark ap-contact" id="coordonnees">
+<div><p class="ap-tile-kicker">Téléphone</p><p class="ap-card-title">[TÉLÉPHONE]</p></div>
+<div class="ap-contact-grid">
+<div><p class="ap-tile-kicker">E-mail</p><p><a href="mailto:canacars.contact@gmail.com">canacars.contact@gmail.com</a></p></div>
+<div><p class="ap-tile-kicker">Show-room</p><p>[ADRESSE], 94800 Villejuif</p><p class="ap-dim">Accès : [MÉTRO / BUS / PARKING]</p></div>
+<div><p class="ap-tile-kicker">Horaires</p><p>Lundi – vendredi : [HORAIRES]<br>Samedi : [HORAIRES]<br><span class="ap-dim">Dimanche : [Fermé / sur rendez-vous]</span></p></div>
 </div>
 </div>
-<aside class="contact-aside">
-<div class="info-card" id="coordonnees">
-<div><span class="label">Téléphone</span><span class="phone">[TÉLÉPHONE]</span></div>
-<div><span class="label">E-mail</span><a href="mailto:canacars.contact@gmail.com">canacars.contact@gmail.com</a></div>
-<div><span class="label">Show-room</span><span>[ADRESSE], 94800 Villejuif</span></div>
-<div class="hours"><span class="label">Horaires</span>
-<div><span>Lundi – vendredi</span><span>[HORAIRES]</span></div>
-<div><span>Samedi</span><span>[HORAIRES]</span></div>
-<div style="color:#8A8A90"><span>Dimanche</span><span>[Fermé / sur rendez-vous]</span></div>
 </div>
-</div>
-<p class="muted" style="font-size:14px">Accès : [MÉTRO / BUS / PARKING]</p>
-</aside>
-</div>
+</section>
 </main>
 <footer class="site-footer">
 <div class="container footer-top">
@@ -83,7 +78,7 @@
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
 <script src="config.js?v=7"></script>
-<script src="main.js?v=19"></script>
+<script src="main.js?v=20"></script>
 <script src="forms.js?v=7"></script>
 </body>
 </html>

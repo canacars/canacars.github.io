@@ -33,9 +33,9 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
-<body>
+<body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 """
 
@@ -87,7 +87,7 @@ FOOTER = f"""</main>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
 <script src="config.js?v=7"></script>
-<script src="main.js?v=19"></script>
+<script src="main.js?v=20"></script>
 <script src="forms.js?v=7"></script>
 </body>
 </html>
@@ -103,7 +103,7 @@ pages["index.html"] = ("CANACARS – Véhicules d'occasion et dépôt-vente à V
 "Véhicules d'occasion garantis 6 mois et dépôt-vente automobile à Villejuif (94). Estimation gratuite, reprise, carte grise et livraison.",
 f"""<section class="cover">
 <div class="cover-inner">
-<h1>Votre voiture d'occasion<br>à Villejuif</h1>
+<h1>Votre voiture d'occasion.<br><span>À Villejuif.</span></h1>
 <p class="cover-lead">Des occasions sélectionnées et garanties 6 mois. Un dépôt-vente pour vendre la vôtre au juste prix.</p>
 <div class="cover-actions">
 <a class="btn-cover btn-cover-fill" href="vehicules.html">Acheter <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -112,81 +112,78 @@ f"""<section class="cover">
 </div>
 </section>
 
-<section class="section">
-<div class="container">
-<div class="results-bar" style="margin-bottom:36px;align-items:flex-end">
-<div class="section-head" style="margin:0"><p class="eyebrow">Nos véhicules</p><h2 class="section-title">Disponibles maintenant</h2></div>
-<a class="btn btn-outline" href="vehicules.html">Voir tous les véhicules</a>
-</div>
-<div class="cars-grid" id="latest-cars" aria-live="polite"></div>
+<section class="ap-section">
+<div class="ap-wrap ap-wide">
+<h2 class="ap-h2">Disponibles maintenant.<br><span>Garantis 6 mois.</span></h2>
+<div class="cars-grid cars-grid-4" id="latest-cars" aria-live="polite"></div>
+<p class="ap-center"><a class="ap-link" href="vehicules.html">Voir tous les véhicules ›</a></p>
 </div>
 </section>
 
-<section class="bg-grey section-sm">
-<div class="container">
-<h2 class="section-title" style="font-size:36px;margin-bottom:40px">Acheter chez CANACARS</h2>
-<div class="features">
-<div class="feature"><h3>Garantie 6 mois</h3><p>Incluse sur nos véhicules.</p></div>
-<div class="feature"><h3>Historique transparent</h3><p>Entretien, contrôle technique et kilométrage communiqués.</p></div>
-<div class="feature"><h3>Carte grise</h3><p>Nous réalisons l'immatriculation à votre nom.</p></div>
-<div class="feature"><h3>Livraison</h3><p>Votre véhicule livré à l'adresse de votre choix.</p></div>
+<section class="ap-section ap-grey">
+<div class="ap-wrap">
+<h2 class="ap-h2">Acheter chez CANACARS.<br><span>En toute confiance.</span></h2>
+<div class="ap-bento">
+<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Garantie</p><p class="ap-tile-big">6 mois.</p><p class="ap-tile-text">Incluse sur chacun de nos véhicules, sans supplément.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Historique</p><p class="ap-tile-mid">Transparent.</p><p class="ap-tile-text">Entretien, contrôle technique et kilométrage communiqués.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Carte grise</p><p class="ap-tile-mid">Faite pour vous.</p><p class="ap-tile-text">Nous réalisons l'immatriculation à votre nom.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Reprise</p><p class="ap-tile-mid">Votre ancienne voiture.</p><p class="ap-tile-text">Estimée gratuitement et déduite de votre achat.</p></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Livraison</p><p class="ap-tile-mid">Chez vous.</p><p class="ap-tile-text">Votre véhicule livré à l'adresse de votre choix.</p></div>
 </div>
 </div>
 </section>
 
-<section class="section">
-<div class="container">
-<div class="section-head"><p class="eyebrow">Vendre votre véhicule</p><h2 class="section-title">Deux solutions, selon votre priorité.</h2></div>
-<div class="offers">
-<div class="offer offer-dark">
-<span class="offer-tag">Meilleur prix</span>
-<h3>Dépôt-vente</h3>
-<p>Nous vendons votre véhicule pour vous, au prix du marché. Vous restez propriétaire jusqu'à la vente.</p>
-<ul><li>Estimation et prix fixés ensemble</li><li>Photos, annonces, appels et visites gérés par nous</li><li>Paiement sécurisé et démarches incluses</li><li>Commission : {COMMISSION}, uniquement si vendu</li></ul>
-<a class="btn btn-red" href="vendre.html#estimation">Confier mon véhicule</a>
+<section class="ap-section">
+<div class="ap-wrap">
+<h2 class="ap-h2">Vendre votre voiture.<br><span>Deux solutions.</span></h2>
+<div class="ap-compare">
+<div class="ap-card ap-card-dark">
+<p class="ap-tile-kicker">Dépôt-vente</p>
+<p class="ap-card-title">Le meilleur prix.</p>
+<dl><dt>Principe</dt><dd>Nous vendons votre véhicule pour vous, au prix du marché</dd><dt>Annonces, appels, visites</dt><dd>Gérés par CANACARS</dd><dt>Rémunération</dt><dd>{COMMISSION}, uniquement si vendu</dd></dl>
+<a class="ap-btn" href="vendre.html">Découvrir le dépôt-vente</a>
 </div>
-<div class="offer offer-light">
-<span class="offer-tag">Le plus rapide</span>
-<h3>Reprise immédiate</h3>
-<p>Nous rachetons votre véhicule directement, avec ou sans achat chez nous.</p>
-<ul><li>Offre ferme après inspection</li><li>Paiement sous {DELAI_PAIEMENT}</li><li>Aucune annonce ni visite à gérer</li><li>Déductible de votre achat chez CANACARS</li></ul>
-<a class="btn btn-black" href="contact.html">Nous appeler</a>
+<div class="ap-card">
+<p class="ap-tile-kicker">Reprise immédiate</p>
+<p class="ap-card-title">Le plus rapide.</p>
+<dl><dt>Principe</dt><dd>Nous rachetons votre véhicule, avec ou sans achat chez nous</dd><dt>Paiement</dt><dd>Sous {DELAI_PAIEMENT}</dd><dt>Annonces et visites</dt><dd>Aucune</dd></dl>
+<a class="ap-btn ap-btn-line" href="contact.html">Nous appeler</a>
 </div>
 </div>
 </div>
 </section>
 
-<section class="bg-red estimate-band">
-<div class="container">
-<div class="intro"><h2>Confiez-nous votre véhicule</h2><p>Demande de dépôt-vente : estimation gratuite, réponse sous {DELAI_REPONSE}.</p></div>
-<form class="inline-form" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande de dépôt-vente rapide">
+<section class="ap-section ap-grey">
+<div class="ap-wrap ap-narrow">
+<h2 class="ap-h2">Confiez-nous votre véhicule.<br><span>Estimation gratuite.</span></h2>
+<form class="ap-form ap-form-inline" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande de dépôt-vente rapide">
 <input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
-<input type="hidden" name="origine" value="Bandeau page d'accueil">
+<input type="hidden" name="origine" value="Page d'accueil">
 {HONEYPOT}
-<label>Marque et modèle<input type="text" name="modele" required autocomplete="off"></label>
-<label>Kilométrage<input type="text" name="kilometrage" inputmode="numeric" required></label>
-<label>Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label>
-<button class="btn btn-black" type="submit">Envoyer</button>
-<p class="form-status" style="flex-basis:100%"></p>
+<div class="ap-grid ap-grid-3">
+<label class="ap-field"><span>Marque et modèle</span><input type="text" name="modele" required autocomplete="off"></label>
+<label class="ap-field"><span>Kilométrage</span><input type="text" name="kilometrage" inputmode="numeric" required></label>
+<label class="ap-field"><span>Téléphone</span><input type="tel" name="telephone" required autocomplete="tel"></label>
+</div>
+<button class="ap-btn ap-btn-block" type="submit">Être rappelé</button>
+<p class="form-status"></p>
+<p class="ap-note">Réponse sous {DELAI_REPONSE}, sans engagement.</p>
 </form>
 </div>
 </section>
 
-<section class="section">
-<div class="container experience">
-<div class="visual">Photo du show-room de Villejuif</div>
-<div class="text">
-<span class="big-number">25 ans</span>
-<h2>d'expérience dans l'automobile.</h2>
-<p>CANACARS est une entreprise familiale fondée par Frédéric Canario. Chaque véhicule est choisi, contrôlé et présenté avec son historique, pour que vous achetiez ou vendiez en confiance.</p>
-<a href="contact.html" style="font-weight:600">Venir au show-room →</a>
-</div>
+<section class="ap-section">
+<div class="ap-wrap ap-narrow ap-center">
+<p class="ap-tile-big ap-red">25 ans.</p>
+<h2 class="ap-h2" style="margin-bottom:24px">D'expérience dans l'automobile.</h2>
+<p class="ap-lead" style="margin:0 auto 28px">CANACARS est une entreprise familiale fondée par Frédéric Canario. Chaque véhicule est choisi, contrôlé et présenté avec son historique, pour que vous achetiez ou vendiez en confiance.</p>
+<a class="ap-link" href="contact.html">Venir au show-room ›</a>
 </div>
 </section>
 
-<section class="bg-grey section faq">
-<div class="narrow">
-<h2>Questions fréquentes</h2>
+<section class="ap-section ap-grey">
+<div class="ap-wrap ap-narrow ap-faq">
+<h2 class="ap-h2">Questions fréquentes.</h2>
 <details><summary>Que couvre la garantie 6 mois ?</summary><p>[DÉTAIL DE LA GARANTIE]</p></details>
 <details><summary>Dépôt-vente ou reprise : que choisir ?</summary><p>Le dépôt-vente vous rapporte généralement plus, la reprise est immédiate. Nous vous présentons les deux options lors de l'estimation.</p></details>
 <details><summary>Combien de temps dure le mandat de dépôt-vente ?</summary><p>[DURÉE DU MANDAT]</p></details>
@@ -194,15 +191,12 @@ f"""<section class="cover">
 </div>
 </section>
 """)
-
 # ---------------------------------------------------------------- STOCK
 pages["vehicules.html"] = ("Nos véhicules d'occasion – CANACARS Villejuif",
 "Tous les véhicules d'occasion disponibles chez CANACARS à Villejuif : citadines, compactes, SUV et familiales, garantis 6 mois.",
-"""<section class="bg-black page-hero">
-<div class="container">
-<h1>Nos véhicules</h1>
-<p><span data-count>…</span> véhicules disponibles à Villejuif · garantie 6 mois · carte grise et livraison possibles</p>
-</div>
+"""<section class="ap-page-head">
+<h1>Nos véhicules.</h1>
+<p><span data-count>…</span> véhicules disponibles à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
 </section>
 <div class="container stock-layout">
 <form class="filters" id="filters" aria-label="Filtres">
@@ -321,7 +315,7 @@ f"""<div class="container" id="product">
 # ---------------------------------------------------------------- VENDRE
 pages["vendre.html"] = ("Dépôt-vente et reprise de véhicule – CANACARS Villejuif",
 "Vendez votre voiture au juste prix : dépôt-vente ou reprise immédiate à Villejuif. Estimation gratuite et sans engagement.",
-f"""<div class="apple">
+f"""<div>
 
 <section class="ap-hero">
 <p class="ap-eyebrow">Dépôt-vente</p>
@@ -421,34 +415,28 @@ f"""<div class="apple">
 # ---------------------------------------------------------------- CONTACT
 pages["contact.html"] = ("Contact – CANACARS Villejuif",
 "Contactez CANACARS : show-room à Villejuif, téléphone et e-mail. Essai, reprise, dépôt-vente.",
-f"""<section class="bg-black page-hero">
-<div class="container"><h1>Contact</h1><p>Une question, un essai, une estimation : nous vous répondons rapidement.</p></div>
+f"""<section class="ap-page-head">
+<h1>Contact.</h1>
+<p>Une question, un essai, une estimation : nous vous répondons rapidement.</p>
 </section>
-<div class="container contact-layout">
-<div class="form-card" style="gap:20px">
-<h2 style="font-size:24px;font-weight: 700">Comment pouvons-nous vous aider ?</h2>
-<div class="features" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
-<div class="feature"><h3>Un véhicule vous intéresse</h3><p>Essai, disponibilité, reprise : appelez-nous.</p><a class="btn btn-black" href="#coordonnees">Appeler {PHONE}</a></div>
-<div class="feature"><h3>Vendre votre véhicule</h3><p>Dépôt-vente : estimation gratuite en quelques minutes.</p><a class="btn btn-red" href="vendre.html#estimation">Demande de dépôt-vente</a></div>
-<div class="feature"><h3>Une autre question</h3><p>Écrivez-nous, nous répondons rapidement.</p><a class="btn btn-outline" href="mailto:{EMAIL}">Envoyer un e-mail</a></div>
+<section class="ap-section ap-section-top0">
+<div class="ap-wrap">
+<div class="ap-bento ap-bento-3">
+<div class="ap-tile"><p class="ap-tile-kicker">Acheter</p><p class="ap-tile-mid">Un véhicule vous intéresse.</p><p class="ap-tile-text">Essai, disponibilité, reprise : appelez-nous.</p><a class="ap-link" href="#coordonnees">Appeler {PHONE} ›</a></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Vendre</p><p class="ap-tile-mid">Confier votre véhicule.</p><p class="ap-tile-text">Dépôt-vente : estimation gratuite en quelques minutes.</p><a class="ap-link ap-link-white" href="vendre.html#estimation">Demander une estimation ›</a></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Autre</p><p class="ap-tile-mid">Une autre question.</p><p class="ap-tile-text">Écrivez-nous, nous répondons rapidement.</p><a class="ap-link" href="mailto:{EMAIL}">Envoyer un e-mail ›</a></div>
+</div>
+<div class="ap-card ap-card-dark ap-contact" id="coordonnees">
+<div><p class="ap-tile-kicker">Téléphone</p><p class="ap-card-title">{PHONE}</p></div>
+<div class="ap-contact-grid">
+<div><p class="ap-tile-kicker">E-mail</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<div><p class="ap-tile-kicker">Show-room</p><p>{ADDRESS}</p><p class="ap-dim">Accès : [MÉTRO / BUS / PARKING]</p></div>
+<div><p class="ap-tile-kicker">Horaires</p><p>Lundi – vendredi : {HOURS_WEEK}<br>Samedi : {HOURS_SAT}<br><span class="ap-dim">Dimanche : [Fermé / sur rendez-vous]</span></p></div>
 </div>
 </div>
-<aside class="contact-aside">
-<div class="info-card" id="coordonnees">
-<div><span class="label">Téléphone</span><span class="phone">{PHONE}</span></div>
-<div><span class="label">E-mail</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
-<div><span class="label">Show-room</span><span>{ADDRESS}</span></div>
-<div class="hours"><span class="label">Horaires</span>
-<div><span>Lundi – vendredi</span><span>{HOURS_WEEK}</span></div>
-<div><span>Samedi</span><span>{HOURS_SAT}</span></div>
-<div style="color:#8A8A90"><span>Dimanche</span><span>[Fermé / sur rendez-vous]</span></div>
 </div>
-</div>
-<p class="muted" style="font-size:14px">Accès : [MÉTRO / BUS / PARKING]</p>
-</aside>
-</div>
+</section>
 """)
-
 # ---------------------------------------------------------------- LÉGAL
 pages["mentions-legales.html"] = ("Mentions légales – CANACARS", "Mentions légales du site CANACARS.",
 f"""<div class="legal">
@@ -477,9 +465,10 @@ f"""<div class="legal">
 """)
 
 pages["404.html"] = ("Page introuvable – CANACARS", "Page introuvable.",
-"""<section class="bg-black page-hero" style="padding:120px 0">
-<div class="container"><h1>Page introuvable</h1><p>Cette page n'existe pas ou plus. Le véhicule a peut-être été vendu.</p>
-<div class="hero-actions" style="margin-top:24px"><a class="btn btn-red" href="vehicules.html">Voir nos véhicules</a><a class="btn btn-ghost-dark" href="index.html">Accueil</a></div></div>
+"""<section class="ap-hero" style="padding:160px 24px">
+<p class="ap-eyebrow">Erreur 404</p>
+<h1>Page introuvable.<br><span>Le véhicule a peut-être été vendu.</span></h1>
+<div class="ap-ctas"><a class="ap-btn" href="vehicules.html">Voir nos véhicules</a><a class="ap-link" href="index.html">Retour à l'accueil ›</a></div>
 </section>
 """)
 
@@ -487,6 +476,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=13"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=15"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

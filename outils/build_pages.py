@@ -3,9 +3,10 @@
 import sys, pathlib
 
 OUT = pathlib.Path(sys.argv[1])
-PHONE = "[TÉLÉPHONE]"
+PHONE = "06 95 96 76 86"
+TEL = "tel:+33695967686"
 EMAIL = "canacars.contact@gmail.com"
-ADDRESS = "[ADRESSE], 94800 Villejuif"
+ADDRESS = "15 rue des Halles, 75001 Paris"
 HOURS_WEEK = "[HORAIRES]"
 HOURS_SAT = "[HORAIRES]"
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
@@ -52,7 +53,7 @@ def header(active):
 {links}
 </nav>
 <div class="header-actions">
-<a class="header-phone" href="contact.html">{PHONE}</a>
+<a class="header-phone" href="{TEL}">{PHONE}</a>
 {cta}
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu"><span></span></button>
 </div>
@@ -147,7 +148,7 @@ f"""<section class="cover">
 <p class="ap-tile-kicker">Reprise immédiate</p>
 <p class="ap-card-title">Le plus rapide.</p>
 <dl><dt>Principe</dt><dd>Nous rachetons votre véhicule, avec ou sans achat chez nous</dd><dt>Paiement</dt><dd>Sous {DELAI_PAIEMENT}</dd><dt>Annonces et visites</dt><dd>Aucune</dd></dl>
-<a class="ap-btn ap-btn-line" href="contact.html">Nous appeler</a>
+<a class="ap-btn ap-btn-line" href="{TEL}">Nous appeler</a>
 </div>
 </div>
 </div>
@@ -264,7 +265,7 @@ f"""<div class="container" id="product">
 <div class="buy-actions">
 <a class="btn btn-pill btn-black" href="#demande">Demander un essai</a>
 <a class="btn btn-pill btn-grey" href="vendre.html#reprise">Faire estimer ma reprise</a>
-<a class="btn btn-pill btn-outline" href="contact.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6 6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{PHONE}</a>
+<a class="btn btn-pill btn-outline" href="{TEL}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6 6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{PHONE}</a>
 </div>
 <ul class="buy-perks"><li>Garantie 6 mois incluse</li><li>Carte grise réalisée par nos soins</li><li>Livraison possible</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
 </div>
@@ -363,7 +364,7 @@ f"""<div>
 <p class="ap-tile-kicker">Reprise immédiate</p>
 <p class="ap-card-title">Le plus rapide.</p>
 <dl><dt>Prix obtenu</dt><dd>Plus bas, mais immédiat</dd><dt>Délai</dt><dd>Paiement sous {DELAI_PAIEMENT}</dd><dt>Annonces et visites</dt><dd>Aucune</dd><dt>Idéal si</dt><dd>Vous voulez vendre vite</dd></dl>
-<a class="ap-btn ap-btn-line" href="contact.html">Nous appeler</a>
+<a class="ap-btn ap-btn-line" href="{TEL}">Nous appeler</a>
 </div>
 </div>
 </div>
@@ -424,12 +425,12 @@ f"""<section class="ap-page-head">
 <section class="ap-section ap-section-top0">
 <div class="ap-wrap">
 <div class="ap-bento ap-bento-3">
-<div class="ap-tile"><p class="ap-tile-kicker">Acheter</p><p class="ap-tile-mid">Un véhicule vous intéresse.</p><p class="ap-tile-text">Essai, disponibilité, reprise : appelez-nous.</p><a class="ap-link" href="#coordonnees">Appeler {PHONE} ›</a></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Acheter</p><p class="ap-tile-mid">Un véhicule vous intéresse.</p><p class="ap-tile-text">Essai, disponibilité, reprise : appelez-nous.</p><a class="ap-link" href="{TEL}">Appeler le {PHONE} ›</a></div>
 <div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Vendre</p><p class="ap-tile-mid">Confier votre véhicule.</p><p class="ap-tile-text">Dépôt-vente : estimation gratuite en quelques minutes.</p><a class="ap-link ap-link-white" href="vendre.html#estimation">Demander une estimation ›</a></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Autre</p><p class="ap-tile-mid">Une autre question.</p><p class="ap-tile-text">Écrivez-nous, nous répondons rapidement.</p><a class="ap-link" href="mailto:{EMAIL}">Envoyer un e-mail ›</a></div>
 </div>
 <div class="ap-card ap-card-dark ap-contact" id="coordonnees">
-<div><p class="ap-tile-kicker">Téléphone</p><p class="ap-card-title">{PHONE}</p></div>
+<div><p class="ap-tile-kicker">Téléphone</p><p class="ap-card-title"><a href="{TEL}" style="color:inherit;text-decoration:none">{PHONE}</a></p></div>
 <div class="ap-contact-grid">
 <div><p class="ap-tile-kicker">E-mail</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><p class="ap-tile-kicker">Show-room</p><p>{ADDRESS}</p><p class="ap-dim">Accès : [MÉTRO / BUS / PARKING]</p></div>

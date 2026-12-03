@@ -218,7 +218,7 @@
     setText('[data-p="brand"]', v.marque);
     setText('[data-p="title"]', v.modele);
     setText('[data-p="crumb"]', title(v));
-    var vt = [versionText(v), v.couleur ? 'coloris ' + v.couleur.toLowerCase() : null, fmtKm(v)].filter(Boolean).join(', ');
+    var vt = versionText(v);
     setText('[data-p="version"]', vt);
     setText('[data-p="price"]', fmtPrice(v));
     setText('[data-p="ref"]', 'Réf. ' + v.id);

@@ -68,7 +68,13 @@
   }
 
   /* ---------- 4. CARTE VÉHICULE ---------- */
-  function versionText(v) { return [v.motorisation, v.version].filter(Boolean).join(' '); }
+  // « version » contient désormais la version complète (« 1.0 VTi 72 Allure ») ;
+  // pour les anciennes annonces (finition seule), on la complète avec la motorisation.
+  function versionText(v) {
+    var ver = v.version || '', mot = (v.motorisation || '').replace(/ ch\b/, '');
+    if (!mot || ver.indexOf(mot) === 0) return ver;
+    return (mot + ' ' + ver).trim();
+  }
   function card(v) {
     return el('a', { class: 'car-card', href: 'vehicule.html?id=' + encodeURIComponent(v.id) }, [
       el('span', { class: 'car-photo' }, [photoOrPlaceholder(v, 0), badgeFor(v)]),
@@ -254,7 +260,7 @@
 
     // Caractéristiques
     var rows = [
-      ['Motorisation', v.motorisation], ['Finition', v.version], ['Puissance', v.puissance_ch ? v.puissance_ch + ' ch' : null], ['Crit’Air', v.critair], ['Première mise en circulation', v.mise_en_circulation], ['Carrosserie', [v.carrosserie, v.portes ? v.portes + ' portes' : null].filter(Boolean).join(' · ')],
+      ['Version', versionText(v)], ['Puissance', v.puissance_ch ? v.puissance_ch + ' ch' : null], ['Crit’Air', v.critair], ['Première mise en circulation', v.mise_en_circulation], ['Carrosserie', [v.carrosserie, v.portes ? v.portes + ' portes' : null].filter(Boolean).join(' · ')],
       ['Couleur', v.couleur], ['Puissance fiscale', v.puissance_fiscale ? v.puissance_fiscale + ' CV' : null],
       ['Places', v.places], ['Référence', v.id]
     ].filter(function (r) { return r[1]; });

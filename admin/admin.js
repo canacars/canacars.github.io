@@ -341,6 +341,8 @@
   var MOTEURS = window.CANACARS_MOTORISATIONS || {};
   var versionSelect = $('#version-full'), versionFree = $('#version-free');
   var versionList = [];
+  // Version complète pour le titre : motorisation + finition, sans énergie ni « ch » (« 1.0 VTi 72 Allure »)
+  function fullVersion(v) { return ((v.engine ? shortEngine(v.engine) : '') + ' ' + (v.trim || '')).trim(); }
   function shortEngine(e) { return e[0].replace(/ ch\b/, ''); } // « 1.5 BlueHDi 130 ch EAT8 » -> « 1.5 BlueHDi 130 EAT8 »
   var GAMMES = window.CANACARS_GAMMES || {};
   function fillVersions() {
@@ -388,13 +390,17 @@
     versionSelect.appendChild(el('option', { value: '__autre', text: 'Autre version (saisir)…' }));
     // resélectionner la version enregistrée
     var curE = f.motorisation.value.trim(), curT = f.version.value.trim(), found = -1;
-    versionList.forEach(function (v, i) { if (found === -1 && (v.engine ? v.engine[0] : '') === curE && v.trim === curT) found = i; });
+    versionList.forEach(function (v, i) {
+      if (found !== -1) return;
+      if (curT && fullVersion(v) === curT) found = i; // version complète (« 1.0 VTi 72 Allure »)
+      else if ((v.engine ? v.engine[0] : '') === curE && v.trim === curT) found = i; // anciennes annonces
+    });
     versionFree.hidden = true;
     if (!curE && !curT) { versionSelect.value = ''; }
     else if (found !== -1) { versionSelect.value = String(found); }
     else {
       // version enregistrée hors liste : on l'affiche telle quelle en tête du menu
-      var label = [curE, curT].filter(Boolean).join(' ');
+      var label = curT && curE && curT.indexOf(shortEngine([curE])) === 0 ? curT : [curE, curT].filter(Boolean).join(' ');
       versionSelect.insertBefore(el('option', { value: '__actuelle', text: label + ' (enregistrée)' }), versionSelect.children[1] || null);
       versionSelect.value = '__actuelle';
     }
@@ -407,7 +413,7 @@
     else if (versionSelect.value === '') { f.motorisation.value = ''; f.version.value = ''; }
     else {
       var v = versionList[+versionSelect.value];
-      f.version.value = v.trim;
+      f.version.value = fullVersion(v);
       f.motorisation.value = v.engine ? v.engine[0] : '';
       if (v.engine) {
         f.puissance_ch.value = v.engine[1]; f.energie.value = v.engine[2]; f.boite.value = v.engine[3];

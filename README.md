@@ -24,20 +24,15 @@ images/vehicules/<id>/  Photos de chaque véhicule (1.jpg = photo principale)
 
 En-tête et pied de page sont identiques sur toutes les pages : une modification doit être répercutée sur chaque fichier HTML.
 
-## Ajouter, modifier ou retirer un véhicule
+## Annonces : espace pro (Supabase)
 
-Tout se passe dans `data/vehicules.json` :
+Les annonces et les photos sont stockées dans Supabase (organisation « CANACARS », projet `canacars-site`, région Europe) :
 
-- **Ajouter** : copier une entrée, changer `id` (forme `marque-modele-annee-couleur`, sans accents), remplir les champs, déposer les photos dans `images/vehicules/<id>/` et les lister dans `photos`.
-- **Vendu** : passer `"publie": false` (l'annonce disparaît du site sans être supprimée).
-- **Prix** : `"prix": 12990` (nombre, sans espace ni €). `null` affiche « Prix sur demande ».
-- `type` : `"stock"` (achat-revente, badge « Garantie 6 mois ») ou `"depot-vente"` (badge rouge « Dépôt-vente »).
-- `nouveaute: true` affiche le badge « Nouveauté ».
-- `carrosserie` : `Citadine`, `Compacte`, `SUV` ou `Familiale` (utilisé par les filtres).
-- `energie` : `Essence`, `Diesel`, `Hybride` ou `Électrique`. `boite` : `Manuelle` ou `Automatique`.
-- Champs inconnus : laisser `null`, ils ne s'affichent pas.
-
-Les véhicules sont triés du plus récent au plus ancien (`date_ajout`). L'accueil affiche les 6 derniers.
+- Espace pro : https://canacars.github.io/admin/ — connexion e-mail + mot de passe (comptes créés dans Supabase › Authentication › Users ; inscriptions publiques désactivées).
+- Table `vehicules` (schéma et règles de sécurité : `outils/supabase.sql`). Lecture publique des seules annonces publiées ; écriture réservée aux comptes connectés.
+- Photos : bucket public `photos`, une sous-dossier par annonce. Redimensionnées dans le navigateur (1 800 px, JPEG) avant envoi.
+- `config.js` contient l'URL du projet et la clé publishable (publique par conception).
+- Le site public lit Supabase ; si Supabase ne répond pas, il se rabat sur `data/vehicules.json` (sauvegarde statique).
 
 ## Formulaires (leads par e-mail)
 

@@ -13,7 +13,7 @@ DELAI_PAIEMENT = "[DÉLAI]"
 DELAI_REPONSE = "[DÉLAI DE RÉPONSE]"
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io; "
+       "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io https://*.supabase.co; "
        "form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'")
 
 NAV = [("vehicules.html", "Nos véhicules"), ("vendre.html", "Dépôt-vente"), ("vendre.html#reprise", "Reprise"), ("contact.html", "Contact")]
@@ -33,7 +33,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -86,8 +86,9 @@ FOOTER = f"""</main>
 </div>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
-<script src="main.js?v=4"></script>
-<script src="forms.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="main.js?v=5"></script>
+<script src="forms.js?v=5"></script>
 </body>
 </html>
 """
@@ -461,6 +462,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=4"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=5"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

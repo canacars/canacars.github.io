@@ -23,8 +23,14 @@
 
   /* ---------- 2. DONNÉES ---------- */
   function loadVehicles() {
-    return fetch('data/vehicules.json', { cache: 'no-cache' })
-      .then(function (r) { return r.json(); })
+    var cfg = window.CANACARS_CONFIG || {};
+    var fromSupabase = cfg.SUPABASE_URL && cfg.SUPABASE_URL !== 'A_CONFIGURER'
+      ? fetch(cfg.SUPABASE_URL + '/rest/v1/vehicules?select=*&publie=eq.true', {
+          headers: { apikey: cfg.SUPABASE_ANON_KEY }
+        }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      : Promise.reject();
+    return fromSupabase
+      .catch(function () { return fetch('data/vehicules.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }); })
       .then(function (list) {
         return list.filter(function (v) { return v.publie; })
           .sort(function (a, b) { return (b.date_ajout || '').localeCompare(a.date_ajout || ''); });

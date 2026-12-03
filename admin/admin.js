@@ -1,0 +1,342 @@
+/* ==========================================================================
+   CANACARS — Espace pro (gestion des annonces)
+   Supabase via ses API REST, sans bibliothèque :
+   - Auth : /auth/v1/token (connexion par e-mail + mot de passe)
+   - Annonces : /rest/v1/vehicules (règles RLS : écriture réservée à l'équipe)
+   - Photos : /storage/v1/object/photos/<id>/<fichier>
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var CFG = window.CANACARS_CONFIG || {};
+  var URL_ = CFG.SUPABASE_URL;
+  var KEY = CFG.SUPABASE_ANON_KEY;
+  var BUCKET = CFG.PHOTOS_BUCKET || 'photos';
+  var SESSION_KEY = 'canacars-admin-session';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  if (!URL_ || URL_ === 'A_CONFIGURER') { $('#view-config').hidden = false; return; }
+
+  /* ---------------- Session ---------------- */
+  var session = null;
+  function loadSession() { try { session = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch (e) { session = null; } }
+  function saveSession(s) {
+    session = s;
+    try { if (s) localStorage.setItem(SESSION_KEY, JSON.stringify(s)); else localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+  function authCall(grant, body) {
+    return fetch(URL_ + '/auth/v1/token?grant_type=' + grant, {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (!r.ok) throw new Error(j.error_description || j.msg || 'Connexion impossible');
+        return { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Date.now() + (j.expires_in - 60) * 1000, email: j.user && j.user.email };
+      });
+    });
+  }
+  function token() {
+    if (!session) return Promise.reject(new Error('non connecté'));
+    if (Date.now() < session.expires_at) return Promise.resolve(session.access_token);
+    return authCall('refresh_token', { refresh_token: session.refresh_token })
+      .then(function (s) { saveSession(s); return s.access_token; })
+      .catch(function (e) { saveSession(null); showLogin(); throw e; });
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    return token().then(function (t) {
+      var h = Object.assign({ apikey: KEY, Authorization: 'Bearer ' + t }, opts.headers || {});
+      return fetch(URL_ + path, Object.assign({}, opts, { headers: h }));
+    }).then(function (r) {
+      if (r.status === 401) { saveSession(null); showLogin(); throw new Error('Session expirée, reconnectez-vous.'); }
+      if (!r.ok) return r.text().then(function (t) { throw new Error(t || ('Erreur ' + r.status)); });
+      return r.status === 204 ? null : r.text().then(function (t) { return t ? JSON.parse(t) : null; });
+    });
+  }
+
+  /* ---------------- Vues ---------------- */
+  function showLogin() { $('#view-app').hidden = true; $('#view-login').hidden = false; }
+  function showApp() { $('#view-login').hidden = true; $('#view-app').hidden = false; }
+  function go(view, id) {
+    $('#view-list').hidden = view !== 'list';
+    $('#view-edit').hidden = view === 'list';
+    $$('.admin-link[data-go]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-go') === view); });
+    if (view === 'list') loadList();
+    else openEditor(id);
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var g = e.target.closest('[data-go]');
+    if (g) { e.preventDefault(); go(g.getAttribute('data-go')); }
+  });
+
+  /* ---------------- Connexion ---------------- */
+  $('#login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, st = $('#login-status');
+    st.className = 'form-status'; st.textContent = '';
+    authCall('password', { email: f.email.value.trim(), password: f.password.value })
+      .then(function (s) { saveSession(s); f.password.value = ''; showApp(); go('list'); })
+      .catch(function () { st.className = 'form-status err'; st.textContent = 'E-mail ou mot de passe incorrect.'; });
+  });
+  $('#logout').addEventListener('click', function () {
+    token().then(function (t) {
+      return fetch(URL_ + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + t } });
+    }).catch(function () {}).then(function () { saveSession(null); showLogin(); });
+  });
+
+  /* ---------------- Utilitaires ---------------- */
+  function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function int(v) { var n = parseInt(String(v || '').replace(/[^\d]/g, ''), 10); return isNaN(n) ? null : n; }
+  function txt(v) { v = (v || '').trim(); return v || null; }
+  function slug(s) {
+    return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  function el(tag, attrs, kids) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') e.textContent = attrs[k]; else if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) e.appendChild(c); });
+    return e;
+  }
+  function status(node, kind, msg) { node.className = 'form-status ' + kind; node.textContent = msg; }
+
+  /* ---------------- Liste ---------------- */
+  var all = [];
+  function loadList() {
+    if (session && session.email) $('#hello').textContent = 'Connecté : ' + session.email + '. Les changements sont en ligne aussitôt.';
+    return api('/rest/v1/vehicules?select=*&order=date_ajout.desc,updated_at.desc').then(function (list) {
+      all = list || [];
+      renderList();
+    }).catch(function (e) {
+      $('#rows').innerHTML = '';
+      $('#rows').appendChild(el('tr', {}, [el('td', { colspan: '5', text: 'Impossible de charger les annonces : ' + e.message })]));
+    });
+  }
+  function renderList() {
+    var tb = $('#rows'); tb.innerHTML = '';
+    $('#stat-online').textContent = all.filter(function (v) { return v.publie; }).length;
+    $('#stat-sold').textContent = all.filter(function (v) { return !v.publie; }).length;
+    $('#stat-depot').textContent = all.filter(function (v) { return v.publie && v.type === 'depot-vente'; }).length;
+    if (!all.length) {
+      tb.appendChild(el('tr', {}, [el('td', { colspan: '5', text: 'Aucune annonce pour le moment. Cliquez sur « Ajouter un véhicule ».' })]));
+      return;
+    }
+    all.forEach(function (v) {
+      var thumb = v.photos && v.photos[0] ? el('img', { class: 'veh-thumb', src: v.photos[0], alt: '' }) : el('span', { class: 'veh-thumb' });
+      var edit = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Modifier' });
+      edit.addEventListener('click', function () { go('edit', v.id); });
+      var tog = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: v.publie ? 'Marquer vendu' : 'Remettre en ligne' });
+      tog.addEventListener('click', function () {
+        tog.disabled = true;
+        api('/rest/v1/vehicules?id=eq.' + encodeURIComponent(v.id), {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ publie: !v.publie, updated_at: new Date().toISOString() })
+        }).then(loadList).catch(function (e) { alertRow(e); tog.disabled = false; });
+      });
+      tb.appendChild(el('tr', { class: v.publie ? '' : 'is-sold' }, [
+        el('td', {}, [el('div', { class: 'veh-cell' }, [thumb, el('div', {}, [
+          el('strong', { text: v.marque + ' ' + v.modele }),
+          el('span', { text: [v.annee, v.km != null ? fmtNum(v.km) + ' km' : null, v.energie].filter(Boolean).join(' · ') })
+        ])])]),
+        el('td', { text: v.prix ? fmtNum(v.prix) + ' €' : 'Sur demande' }),
+        el('td', { text: v.type === 'depot-vente' ? 'Dépôt-vente' : 'Stock' }),
+        el('td', {}, [el('span', { class: 'pill ' + (v.publie ? 'pill-on' : 'pill-off'), text: v.publie ? 'En ligne' : 'Vendu / retiré' })]),
+        el('td', { class: 'right' }, [el('span', { class: 'row-actions' }, [edit, tog])])
+      ]));
+    });
+  }
+  function alertRow(e) { $('#hello').textContent = 'Erreur : ' + e.message; }
+
+  /* ---------------- Éditeur ---------------- */
+  var form = $('#vehicle-form');
+  var editing = null;   // id de l'annonce modifiée, ou null pour un ajout
+  var photos = [];      // URLs publiques, dans l'ordre (0 = principale)
+  var draftId = null;   // dossier photos pour un nouvel ajout
+
+  function openEditor(id) {
+    form.reset();
+    status($('#save-status'), '', '');
+    status($('#photo-status'), '', '');
+    var v = id ? all.filter(function (x) { return x.id === id; })[0] : null;
+    editing = v ? v.id : null;
+    draftId = v ? v.id : 'brouillon-' + Date.now();
+    photos = v && v.photos ? v.photos.slice() : [];
+    $('#edit-title').textContent = v ? 'Modifier : ' + v.marque + ' ' + v.modele : 'Ajouter un véhicule';
+    $('#save-btn').textContent = v ? 'Enregistrer' : 'Publier l’annonce';
+    if (v) {
+      ['marque', 'modele', 'version', 'annee', 'km', 'prix', 'energie', 'boite', 'carrosserie', 'couleur', 'puissance_ch',
+        'puissance_fiscale', 'mise_en_circulation', 'portes', 'places', 'critair', 'description'].forEach(function (k) {
+        if (form.elements[k] && v[k] != null) form.elements[k].value = v[k];
+      });
+      form.querySelector('input[name="type"][value="' + v.type + '"]').checked = true;
+      form.elements.nouveaute.checked = !!v.nouveaute;
+      form.elements.equipements.value = (v.equipements || []).join('\n');
+      var h = v.historique || {};
+      ['controle_technique', 'entretien', 'proprietaires', 'histovec'].forEach(function (k) { form.elements['h_' + k].value = h[k] || ''; });
+    }
+    renderPhotos(); refresh();
+  }
+
+  function collect() {
+    var f = form.elements;
+    var data = {
+      marque: txt(f.marque.value), modele: txt(f.modele.value), version: txt(f.version.value),
+      annee: int(f.annee.value), km: int(f.km.value), prix: int(f.prix.value),
+      energie: txt(f.energie.value), boite: txt(f.boite.value), carrosserie: txt(f.carrosserie.value),
+      couleur: txt(f.couleur.value), puissance_ch: int(f.puissance_ch.value), puissance_fiscale: int(f.puissance_fiscale.value),
+      mise_en_circulation: txt(f.mise_en_circulation.value), portes: int(f.portes.value), places: int(f.places.value),
+      critair: txt(f.critair.value), description: txt(f.description.value),
+      type: form.querySelector('input[name="type"]:checked').value,
+      nouveaute: f.nouveaute.checked,
+      equipements: f.equipements.value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+      historique: {}, photos: photos.slice(), updated_at: new Date().toISOString()
+    };
+    ['controle_technique', 'entretien', 'proprietaires', 'histovec'].forEach(function (k) {
+      var val = txt(f['h_' + k].value); if (val) data.historique[k] = val;
+    });
+    return data;
+  }
+
+  function refresh() {
+    var d = collect();
+    // Aperçu
+    var p = $('#preview'); p.innerHTML = '';
+    var ph = el('span', { class: 'car-photo' }, [
+      photos[0] ? el('img', { src: photos[0], alt: '' }) : el('img', { src: '../images/placeholder-voiture.svg', alt: '', class: 'placeholder-car' }),
+      el('span', { class: 'badge' + (d.type === 'depot-vente' || d.nouveaute ? ' badge-red' : ''), text: d.type === 'depot-vente' ? 'Dépôt-vente' : (d.nouveaute ? 'Nouveauté' : 'Garantie 6 mois') })
+    ]);
+    p.appendChild(ph);
+    p.appendChild(el('span', { class: 'car-info' }, [
+      el('span', {}, [
+        el('span', { class: 'car-name', text: ((d.marque || 'Marque') + ' ' + (d.modele || 'Modèle')) }),
+        el('span', { class: 'car-meta', text: [d.annee, d.km != null ? fmtNum(d.km) + ' km' : null, d.energie, d.boite === 'Automatique' ? 'Auto' : d.boite].filter(Boolean).join(' · ') })
+      ]),
+      el('span', { class: 'car-price', text: d.prix ? fmtNum(d.prix) + ' €' : 'Prix sur demande' })
+    ]));
+    // À compléter
+    var todo = $('#todo'); todo.innerHTML = '';
+    [['Marque et modèle', d.marque && d.modele], ['Prix de vente', d.prix], ['Kilométrage et année', d.km != null && d.annee],
+      ['Énergie, boîte, carrosserie', d.energie && d.boite && d.carrosserie], ['Photos (6 conseillées)', photos.length >= 6],
+      ['Description', d.description]].forEach(function (t) {
+      todo.appendChild(el('li', { class: t[1] ? 'done' : '', text: t[0] + (t[0].indexOf('Photos') === 0 ? ' : ' + photos.length : '') }));
+    });
+  }
+  form.addEventListener('input', refresh);
+  form.addEventListener('change', refresh);
+
+  $('#suggest').addEventListener('click', function () {
+    var d = collect();
+    if (!d.marque || !d.modele) { status($('#save-status'), 'err', 'Renseignez d’abord la marque et le modèle.'); return; }
+    var parts = [d.marque + ' ' + d.modele + (d.version ? ' ' + d.version : '') + (d.annee ? ' de ' + d.annee : '') + (d.km != null ? ', ' + fmtNum(d.km) + ' km' : '') + (d.couleur ? ', coloris ' + d.couleur.toLowerCase() : '') + '.'];
+    var tech = [d.energie ? (d.energie === 'Électrique' ? '100 % électrique' : 'motorisation ' + d.energie.toLowerCase()) : null,
+      d.puissance_ch ? d.puissance_ch + ' ch' : null, d.boite ? 'boîte ' + d.boite.toLowerCase() : null].filter(Boolean);
+    if (tech.length) parts.push(tech.join(', ').replace(/^./, function (c) { return c.toUpperCase(); }) + '.');
+    var h = d.historique;
+    if (h.entretien) parts.push('Entretien : ' + h.entretien + '.');
+    if (h.controle_technique) parts.push('Contrôle technique : ' + h.controle_technique + '.');
+    if (d.equipements.length) parts.push('Équipements : ' + d.equipements.slice(0, 6).join(', ').toLowerCase() + '.');
+    parts.push(d.type === 'depot-vente' ? 'Véhicule en dépôt-vente, visible sur notre parc de Villejuif.' : 'Garantie 6 mois incluse. Carte grise et livraison possibles.');
+    form.elements.description.value = parts.join(' ');
+    refresh();
+  });
+
+  /* ---------------- Photos ---------------- */
+  var dz = $('#dropzone'), input = $('#photo-input');
+  input.addEventListener('change', function () { addFiles(input.files); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });
+  dz.addEventListener('drop', function (e) { addFiles(e.dataTransfer.files); });
+
+  function resize(file) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image(), u = URL.createObjectURL(file);
+      img.onload = function () {
+        var max = 1800, w = img.naturalWidth, h = img.naturalHeight, r = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(h * r);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(u);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('conversion')); }, 'image/jpeg', 0.82);
+      };
+      img.onerror = function () { URL.revokeObjectURL(u); reject(new Error('Image illisible : ' + file.name)); };
+      img.src = u;
+    });
+  }
+  var pending = 0;
+  function addFiles(list) {
+    var files = Array.prototype.filter.call(list, function (f) { return /^image\//.test(f.type); });
+    if (!files.length) return;
+    pending += files.length; renderPhotos();
+    status($('#photo-status'), 'ok', 'Envoi de ' + files.length + ' photo(s)…');
+    files.reduce(function (chain, f, i) {
+      return chain.then(function () {
+        return resize(f).then(function (blob) {
+          var path = draftId + '/' + Date.now() + '-' + i + '.jpg';
+          return api('/storage/v1/object/' + BUCKET + '/' + path, { method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: blob })
+            .then(function () { photos.push(URL_ + '/storage/v1/object/public/' + BUCKET + '/' + path); });
+        }).catch(function (e) { status($('#photo-status'), 'err', 'Une photo n’a pas pu être envoyée : ' + e.message); })
+          .then(function () { pending--; renderPhotos(); refresh(); });
+      });
+    }, Promise.resolve()).then(function () {
+      if ($('#photo-status').className.indexOf('err') === -1) status($('#photo-status'), 'ok', 'Photos ajoutées. Pensez à enregistrer l’annonce.');
+    });
+  }
+  function renderPhotos() {
+    var g = $('#photo-grid'); g.innerHTML = '';
+    photos.forEach(function (src, i) {
+      var main = el('button', { type: 'button', text: 'Principale' });
+      main.addEventListener('click', function () { photos.unshift(photos.splice(i, 1)[0]); renderPhotos(); refresh(); });
+      var left = el('button', { type: 'button', 'aria-label': 'Déplacer à gauche', text: '←' });
+      left.addEventListener('click', function () { if (i > 0) { var t = photos[i - 1]; photos[i - 1] = photos[i]; photos[i] = t; renderPhotos(); refresh(); } });
+      var del = el('button', { type: 'button', 'aria-label': 'Retirer la photo', text: '✕' });
+      del.addEventListener('click', function () { photos.splice(i, 1); renderPhotos(); refresh(); });
+      g.appendChild(el('div', { class: 'photo-item' + (i === 0 ? ' main' : '') }, [
+        el('img', { src: src, alt: 'Photo ' + (i + 1) }),
+        i === 0 ? el('span', { class: 'tag', text: 'Principale' }) : null,
+        el('span', { class: 'tools' }, [i > 0 ? main : null, i > 0 ? left : null, del])
+      ]));
+    });
+    for (var k = 0; k < pending; k++) g.appendChild(el('div', { class: 'photo-item uploading', text: 'Envoi…' }));
+  }
+
+  /* ---------------- Enregistrement ---------------- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var st = $('#save-status');
+    if (pending) { status(st, 'err', 'Attendez la fin de l’envoi des photos.'); return; }
+    var d = collect();
+    if (!d.marque || !d.modele) { status(st, 'err', 'La marque et le modèle sont obligatoires.'); form.elements.marque.focus(); return; }
+    var btn = $('#save-btn'); btn.disabled = true;
+    var req;
+    if (editing) {
+      req = api('/rest/v1/vehicules?id=eq.' + encodeURIComponent(editing), {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d)
+      });
+    } else {
+      var base = slug([d.marque, d.modele, d.annee, d.couleur].filter(Boolean).join(' '));
+      var id = base, n = 2;
+      while (all.some(function (x) { return x.id === id; })) id = base + '-' + (n++);
+      d.id = id; d.publie = true; d.date_ajout = new Date().toISOString().slice(0, 10);
+      req = api('/rest/v1/vehicules', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d)
+      });
+    }
+    req.then(function () {
+      status(st, 'ok', editing ? 'Modifications enregistrées.' : 'Annonce publiée sur le site.');
+      setTimeout(function () { go('list'); }, 900);
+    }).catch(function (e2) { status(st, 'err', 'Enregistrement impossible : ' + e2.message); })
+      .then(function () { btn.disabled = false; });
+  });
+
+  /* ---------------- Démarrage ---------------- */
+  loadSession();
+  if (session) {
+    token().then(function () { showApp(); go('list'); }).catch(showLogin);
+  } else {
+    showLogin();
+  }
+})();

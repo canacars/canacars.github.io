@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co; base-uri 'self'; object-src 'none'">
+<title>Espace pro – CANACARS</title>
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=5">
+<link rel="stylesheet" href="admin.css?v=5">
+</head>
+<body class="admin">
+
+<!-- ================= CONNEXION ================= -->
+<section id="view-login" class="login" hidden>
+<div class="login-side">
+<span class="logo"><span class="logo-bar" aria-hidden="true"></span><span class="logo-text">CANACARS</span><span class="admin-tag">Espace pro</span></span>
+<div class="login-pitch">
+<h1>Gérez vos annonces en 2 minutes.</h1>
+<p>Ajoutez un véhicule, changez un prix, marquez-le vendu. Le site se met à jour aussitôt, depuis l'ordinateur ou le téléphone.</p>
+</div>
+<p class="muted-dark">Accès réservé à l'équipe CANACARS.</p>
+</div>
+<main class="login-main">
+<form id="login-form" class="form-card login-card" aria-label="Connexion">
+<div><h2>Connexion</h2><p class="muted" style="font-size:14px;margin-top:4px">Espace de gestion des annonces</p></div>
+<label class="field">E-mail<input type="email" name="email" required autocomplete="username"></label>
+<label class="field">Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
+<button class="btn btn-red btn-block" type="submit">Se connecter</button>
+<p class="form-status" id="login-status"></p>
+<a href="../index.html" style="font-size:13px;text-align:center">← Retour au site</a>
+</form>
+</main>
+</section>
+
+<!-- ================= APPLICATION ================= -->
+<div id="view-app" class="admin-app" hidden>
+<nav class="admin-nav" aria-label="Administration">
+<span class="logo"><span class="logo-bar" aria-hidden="true"></span><span class="logo-text">CANACARS</span><span class="admin-tag">Admin</span></span>
+<button type="button" class="admin-link" data-go="list">Mes annonces</button>
+<button type="button" class="admin-link" data-go="new">Ajouter un véhicule</button>
+<a class="admin-link" href="../index.html" target="_blank" rel="noopener">Voir le site ↗</a>
+<span class="spacer"></span>
+<button type="button" class="admin-link subtle" id="logout">Se déconnecter</button>
+</nav>
+
+<main class="admin-main">
+
+<!-- ----- LISTE ----- -->
+<section id="view-list" hidden>
+<div class="admin-head">
+<div><h1>Mes annonces</h1><p class="muted" id="hello">Les changements sont en ligne aussitôt.</p></div>
+<button type="button" class="btn btn-red" data-go="new">+ Ajouter un véhicule</button>
+</div>
+<div class="stats">
+<div class="stat"><span>En ligne</span><strong id="stat-online">–</strong></div>
+<div class="stat"><span>Vendus / retirés</span><strong id="stat-sold">–</strong></div>
+<div class="stat"><span>Dépôt-vente</span><strong id="stat-depot">–</strong></div>
+</div>
+<div class="table-card">
+<table class="admin-table">
+<thead><tr><th scope="col">Véhicule</th><th scope="col">Prix</th><th scope="col">Type</th><th scope="col">Statut</th><th scope="col" class="right">Actions</th></tr></thead>
+<tbody id="rows"><tr><td colspan="5" class="muted">Chargement…</td></tr></tbody>
+</table>
+</div>
+<p class="muted" style="font-size:13px">« Marquer vendu » retire l'annonce du site sans la supprimer : vous pouvez la remettre en ligne à tout moment.</p>
+</section>
+
+<!-- ----- AJOUT / MODIFICATION ----- -->
+<section id="view-edit" hidden>
+<div class="admin-head">
+<div><h1 id="edit-title">Ajouter un véhicule</h1><p class="muted">Les champs marqués * sont obligatoires.</p></div>
+<div class="head-actions">
+<button type="button" class="btn btn-outline" data-go="list">Annuler</button>
+<button type="submit" form="vehicle-form" class="btn btn-red" id="save-btn">Publier l'annonce</button>
+</div>
+</div>
+
+<div class="edit-layout">
+<form id="vehicle-form" class="edit-form" novalidate>
+<section class="panel">
+<h2>1. Informations</h2>
+<div class="form-grid">
+<label class="field">Marque *<input name="marque" required list="marques"></label>
+<label class="field">Modèle *<input name="modele" required></label>
+<label class="field">Finition / version<input name="version" placeholder="Ex. Pro Performance 58 kWh"></label>
+<label class="field">Année<input name="annee" inputmode="numeric" placeholder="2021"></label>
+<label class="field">Kilométrage<input name="km" inputmode="numeric" placeholder="46 000"></label>
+<label class="field">Prix de vente (€)<input name="prix" inputmode="numeric" placeholder="Vide = « Prix sur demande »"></label>
+<label class="field">Énergie<select name="energie"><option value="">—</option><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option></select></label>
+<label class="field">Boîte<select name="boite"><option value="">—</option><option>Manuelle</option><option>Automatique</option></select></label>
+<label class="field">Carrosserie<select name="carrosserie"><option value="">—</option><option>Citadine</option><option>Compacte</option><option>SUV</option><option>Familiale</option></select></label>
+<label class="field">Couleur<input name="couleur"></label>
+<label class="field">Puissance (ch)<input name="puissance_ch" inputmode="numeric"></label>
+<label class="field">Puissance fiscale (CV)<input name="puissance_fiscale" inputmode="numeric"></label>
+<label class="field">1re mise en circulation<input name="mise_en_circulation" placeholder="JJ/MM/AAAA"></label>
+<label class="field">Portes<input name="portes" inputmode="numeric"></label>
+<label class="field">Places<input name="places" inputmode="numeric"></label>
+<label class="field">Crit'Air<input name="critair"></label>
+</div>
+<datalist id="marques"><option>Audi</option><option>BMW</option><option>Citroën</option><option>Dacia</option><option>DS</option><option>Fiat</option><option>Ford</option><option>Hyundai</option><option>Kia</option><option>Mercedes-Benz</option><option>Mini</option><option>Nissan</option><option>Opel</option><option>Peugeot</option><option>Renault</option><option>Seat</option><option>Skoda</option><option>Tesla</option><option>Toyota</option><option>Volkswagen</option><option>Volvo</option></datalist>
+<fieldset class="radio-chips"><legend>Type d'annonce</legend>
+<label><input type="radio" name="type" value="stock" checked><span>Stock CANACARS</span></label>
+<label><input type="radio" name="type" value="depot-vente"><span>Dépôt-vente</span></label>
+</fieldset>
+<label class="check"><input type="checkbox" name="nouveaute"><span>Afficher le badge « Nouveauté »</span></label>
+</section>
+
+<section class="panel">
+<h2>2. Photos</h2>
+<label class="dropzone" id="dropzone">
+<input type="file" id="photo-input" accept="image/*" multiple class="sr-only">
+<strong>Glissez vos photos ici ou cliquez pour choisir</strong>
+<span class="muted">Depuis l'ordinateur ou le téléphone. Elles sont redimensionnées automatiquement. La première est la photo principale.</span>
+</label>
+<div class="photo-grid" id="photo-grid"></div>
+<p class="form-status" id="photo-status"></p>
+</section>
+
+<section class="panel">
+<div class="panel-head"><h2>3. Description</h2><button type="button" class="btn btn-outline btn-sm" id="suggest">Proposer un texte</button></div>
+<label class="field">Le mot du vendeur<textarea name="description" rows="5"></textarea></label>
+<label class="field">Équipements (un par ligne)<textarea name="equipements" rows="4" placeholder="Climatisation automatique&#10;GPS&#10;Radar de recul"></textarea></label>
+</section>
+
+<section class="panel">
+<h2>4. Historique</h2>
+<div class="form-grid">
+<label class="field">Contrôle technique<input name="h_controle_technique" placeholder="OK – daté du 12/10/2026"></label>
+<label class="field">Carnet d'entretien<input name="h_entretien" placeholder="À jour, factures disponibles"></label>
+<label class="field">Propriétaires<input name="h_proprietaires" placeholder="1re main"></label>
+<label class="field">Rapport Histovec<input name="h_histovec" placeholder="Disponible sur demande"></label>
+</div>
+</section>
+</form>
+
+<aside class="edit-aside">
+<div class="panel">
+<span class="aside-label">Aperçu sur le site</span>
+<div class="car-card preview" id="preview"></div>
+</div>
+<div class="panel">
+<span class="aside-label">Reste à compléter</span>
+<ul class="todo" id="todo"></ul>
+</div>
+<p class="form-status" id="save-status"></p>
+</aside>
+</div>
+</section>
+
+</main>
+</div>
+
+<div id="view-config" class="narrow" style="padding:80px 24px" hidden>
+<h1 style="font-size:32px">Espace pro en cours de configuration</h1>
+<p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
+</div>
+
+<script src="../config.js?v=5"></script>
+<script src="admin.js?v=5"></script>
+</body>
+</html>

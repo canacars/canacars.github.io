@@ -254,3 +254,39 @@ body.admin.apple { background: #F5F5F7; }
 .g-sel { font: inherit; font-size: 16px; padding: 12px; border: 1px solid #D2D2D7; border-radius: 12px; background: #fff; color: #1D1D1F; width: 100%; }
 .g-sel + input:not([hidden]) { margin-top: 8px; }
 .g-link { background: #F5F5F7; border-radius: 14px; padding: 14px 16px; }
+
+/* Mandat de vente (modèle CANACARS, 2 pages A4) */
+.mv { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1D1D1F; font-size: 8.6pt; line-height: 1.4; }
+.mv-page { position: relative; min-height: 269mm; display: flex; flex-direction: column; gap: 9px; page-break-after: always; break-after: page; }
+.mv-page:last-child { page-break-after: auto; break-after: auto; }
+.mv-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #1D1D1F; padding-bottom: 10px; margin-bottom: 6px; }
+.mv-logo { font-size: 19pt; letter-spacing: .14em; font-weight: 500; line-height: 1; }
+.mv-logo span { color: #C8102E; }
+.mv-logo-sub { font-size: 6pt; letter-spacing: .5em; color: #555; margin: 3px 0 8px; }
+.mv-addr { font-size: 7.5pt; color: #444; }
+.mv-title { text-align: right; font-size: 8pt; color: #444; }
+.mv-title h1 { font-size: 15pt; margin: 0 0 4px; color: #1D1D1F; }
+.mv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mv-tight { gap: 20px; }
+.mv-card { border: 1px solid #D2D2D7; border-radius: 6px; padding: 9px 11px; }
+.mv-card h2 { font-size: 9.5pt; margin: 0 0 6px; color: #1D1D1F; }
+.mv-card h2 small { color: #C8102E; font-weight: 400; font-size: 7.5pt; margin-left: 4px; }
+.mv-kv { width: 100%; border-collapse: collapse; }
+.mv-kv th { text-align: left; font-weight: 400; color: #6E6E73; padding: 2px 8px 2px 0; width: 44%; vertical-align: top; }
+.mv-kv td { font-weight: 600; padding: 2px 0; }
+.mv-money { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+.mv-money th, .mv-money td { border-bottom: 1px solid #E5E5EA; padding: 5px 4px; text-align: left; font-weight: 400; }
+.mv-money td { text-align: right; white-space: nowrap; }
+.mv-checks { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 5px; }
+.mv-box { display: inline-block; width: 9px; height: 9px; border: 1px solid #555; margin-right: 5px; vertical-align: -1px; }
+.mv-dots { border-bottom: 1px dotted #888; height: 14px; margin: 0 0 4px; }
+.mv-docs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 7.8pt; }
+.mv-small { font-size: 7.5pt; margin: 2px 0 0; }
+.mv-sign .mv-card { height: 74px; }
+.mv-sign small { color: #6E6E73; font-size: 7pt; }
+.mv-cg { column-count: 2; column-gap: 18px; font-size: 7.8pt; text-align: justify; }
+.mv-cg p { margin: 0 0 6px; break-inside: avoid-column; }
+.mv-paraphe { margin-top: auto; }
+.mv-paraphe .mv-card { height: 62px; }
+.mv-foot { display: flex; justify-content: space-between; border-top: 1px solid #D2D2D7; padding-top: 5px; font-size: 6.5pt; color: #6E6E73; margin-top: auto; }
+.mv-page > .mv-sign { margin-bottom: 8px; }

@@ -60,11 +60,16 @@
   /* ---------------- Vues ---------------- */
   function showLogin() { $('#view-app').hidden = true; $('#view-login').hidden = false; }
   function showApp() { $('#view-login').hidden = true; $('#view-app').hidden = false; }
+  var G_VIEWS = ['mandats', 'mandat', 'clients', 'client'];
   function go(view, id) {
+    var isG = G_VIEWS.indexOf(view) !== -1;
     $('#view-list').hidden = view !== 'list';
-    $('#view-edit').hidden = view === 'list';
-    $$('.admin-link[data-go]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-go') === view); });
+    $('#view-edit').hidden = view === 'list' || isG;
+    if (window.CANACARS_GESTION) window.CANACARS_GESTION.hideAll();
+    var navKey = view === 'mandat' ? 'mandats' : view === 'client' ? 'clients' : view;
+    $$('.admin-link[data-go]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-go') === navKey); });
     if (view === 'list') loadList();
+    else if (isG) { if (window.CANACARS_GESTION) window.CANACARS_GESTION.show(view, id); }
     else openEditor(id);
     window.scrollTo(0, 0);
   }
@@ -733,12 +738,40 @@
       throw err;
     });
     req.then(function () {
+      if (!editing && fromMandat) {
+        var mid = fromMandat; fromMandat = null;
+        return api('/rest/v1/mandats?id=eq.' + encodeURIComponent(mid), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ annonce_id: d.id }) }).catch(function () {});
+      }
+    }).then(function () {
       dirty = false; $('#unsaved').hidden = true; if (!editing) clearDraft();
       status(st, 'ok', editing ? 'Modifications enregistrées.' : 'Annonce publiée sur le site.');
       setTimeout(function () { go('list'); }, 900);
     }).catch(function (e2) { status(st, 'err', 'Enregistrement impossible : ' + e2.message); })
       .then(function () { btn.disabled = false; });
   });
+
+  /* ---------------- Pont avec la partie Gestion (gestion.js) ---------------- */
+  var fromMandat = null;
+  function annonceFromMandat(m) {
+    clearDraft();
+    go('new');
+    fromMandat = m.id;
+    var f = form.elements;
+    var set = { marque: m.marque, modele: m.modele, annee: m.annee || (m.date_mec ? +m.date_mec.slice(0, 4) : null), km: m.km, prix: m.prix_affiche, energie: m.energie, boite: m.boite, version: m.version,
+      mise_en_circulation: m.date_mec ? m.date_mec.split('-').reverse().join('/') : null };
+    Object.keys(set).forEach(function (k) {
+      var fe = f[k]; if (!fe || set[k] == null || set[k] === '') return;
+      if (fe.tagName === 'SELECT' && !Array.prototype.some.call(fe.options, function (o) { return o.value === String(set[k]); })) fe.appendChild(new Option(String(set[k]), String(set[k])));
+      fe.value = set[k];
+    });
+    if (m.couleur) { var c = f.couleur; if (!Array.prototype.some.call(c.options, function (o) { return o.value === m.couleur; })) c.appendChild(new Option(m.couleur, m.couleur)); c.value = m.couleur; }
+    f.type.value = 'depot-vente';
+    syncBrandSelect(); fillModels(); fillYears(); fillVersions(); refresh();
+    setDirty(true);
+    status($('#save-status'), 'ok', 'Annonce pré-remplie depuis le mandat n° ' + m.numero + ' : ajoutez les photos et la description, puis publiez.');
+  }
+  window.CANACARS_ADMIN = { api: api, el: el, $: $, $$: $$, fmtNum: fmtNum, int: int, txt: txt, status: status, go: go,
+    annonceFromMandat: annonceFromMandat, annonces: function () { return all; }, loadAnnonces: loadList };
 
   /* ---------------- Démarrage ---------------- */
   loadSession();

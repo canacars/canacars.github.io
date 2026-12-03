@@ -89,3 +89,10 @@ body.admin { background: var(--grey-50); }
 .todo li::before { content: "! "; color: var(--red); font-weight: 700; }
 .todo li.done { color: var(--grey-600); }
 .todo li.done::before { content: "✓ "; color: #14532D; }
+
+/* Barre d'enregistrement toujours visible */
+.save-bar { position: sticky; bottom: 0; z-index: 20; background: var(--white); border-top: 1px solid var(--grey-200); box-shadow: 0 -4px 16px rgba(0,0,0,.06); border-radius: 10px 10px 0 0; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.save-bar .spacer { flex: 1; }
+.save-bar .form-status { margin: 0; padding: 8px 12px; }
+.unsaved { color: var(--red); font-weight: 600; font-size: 14px; }
+.unsaved[hidden] { display: none; }

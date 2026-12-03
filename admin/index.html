@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=7">
-<link rel="stylesheet" href="admin.css?v=7">
+<link rel="stylesheet" href="../style.css?v=8">
+<link rel="stylesheet" href="admin.css?v=8">
 </head>
 <body class="admin">
 
@@ -75,10 +75,7 @@
 <section id="view-edit" hidden>
 <div class="admin-head">
 <div><h1 id="edit-title">Ajouter un véhicule</h1><p class="muted">Les champs marqués * sont obligatoires.</p></div>
-<div class="head-actions">
-<button type="button" class="btn btn-outline" data-go="list">Annuler</button>
-<button type="submit" form="vehicle-form" class="btn btn-red" id="save-btn">Publier l'annonce</button>
-</div>
+
 </div>
 
 <div class="edit-layout">
@@ -148,8 +145,14 @@
 <span class="aside-label">Reste à compléter</span>
 <ul class="todo" id="todo"></ul>
 </div>
-<p class="form-status" id="save-status"></p>
 </aside>
+</div>
+<div class="save-bar">
+<span class="unsaved" id="unsaved" hidden>● Annonce non enregistrée</span>
+<p class="form-status" id="save-status"></p>
+<span class="spacer"></span>
+<button type="button" class="btn btn-outline" data-go="list">Annuler</button>
+<button type="submit" form="vehicle-form" class="btn btn-red" id="save-btn">Publier l'annonce</button>
 </div>
 </section>
 
@@ -161,7 +164,7 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=7"></script>
-<script src="admin.js?v=7"></script>
+<script src="../config.js?v=8"></script>
+<script src="admin.js?v=8"></script>
 </body>
 </html>

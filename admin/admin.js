@@ -70,7 +70,10 @@
   }
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-go]');
-    if (g) { e.preventDefault(); go(g.getAttribute('data-go')); }
+    if (!g) return;
+    e.preventDefault();
+    if ((dirty || pending) && !$('#view-edit').hidden && !window.confirm('Cette annonce n\u2019est pas enregistrée. Quitter quand même ? (Un ajout reste gardé en brouillon.)')) return;
+    go(g.getAttribute('data-go'));
   });
 
   /* ---------------- Connexion ---------------- */
@@ -157,6 +160,28 @@
   var editing = null;   // id de l'annonce modifiée, ou null pour un ajout
   var photos = [];      // URLs publiques, dans l'ordre (0 = principale)
   var draftId = null;   // dossier photos pour un nouvel ajout
+  var dirty = false;    // modifications non enregistrées
+  var DRAFT_KEY = 'canacars-admin-brouillon';
+  function setDirty(v) {
+    dirty = v;
+    $('#unsaved').hidden = !v;
+    if (v && !editing) saveDraft();
+  }
+  function saveDraft() {
+    try {
+      var d = collect(); d._draftId = draftId; d._form = {};
+      Array.prototype.forEach.call(form.elements, function (f) {
+        if (!f.name || f.type === 'file') return;
+        if (f.type === 'radio') { if (f.checked) d._form[f.name] = f.value; }
+        else if (f.type === 'checkbox') d._form[f.name] = f.checked;
+        else d._form[f.name] = f.value;
+      });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    } catch (e) {}
+  }
+  function loadDraft() { try { return JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch (e) { return null; } }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+  window.addEventListener('beforeunload', function (e) { if (dirty || pending) { e.preventDefault(); e.returnValue = ''; } });
 
   function openEditor(id) {
     form.reset();
@@ -179,7 +204,22 @@
       var h = v.historique || {};
       ['controle_technique', 'entretien', 'proprietaires', 'histovec'].forEach(function (k) { form.elements['h_' + k].value = h[k] || ''; });
     }
+    if (!v) {
+      var dr = loadDraft();
+      if (dr && (dr.marque || dr.photos.length)) {
+        draftId = dr._draftId || draftId;
+        photos = dr.photos || [];
+        Object.keys(dr._form || {}).forEach(function (k) {
+          var f = form.elements[k]; if (!f) return;
+          if (f.length && f[0] && f[0].type === 'radio') { var r = form.querySelector('input[name="' + k + '"][value="' + dr._form[k] + '"]'); if (r) r.checked = true; }
+          else if (f.type === 'checkbox') f.checked = !!dr._form[k];
+          else f.value = dr._form[k];
+        });
+        status($('#save-status'), 'ok', 'Brouillon récupéré : vérifiez puis cliquez sur « Publier l\u2019annonce ».');
+      }
+    }
     renderPhotos(); refresh();
+    dirty = false; $('#unsaved').hidden = true;
   }
 
   function collect() {
@@ -226,8 +266,22 @@
       todo.appendChild(el('li', { class: t[1] ? 'done' : '', text: t[0] + (t[0].indexOf('Photos') === 0 ? ' : ' + photos.length : '') }));
     });
   }
-  form.addEventListener('input', refresh);
-  form.addEventListener('change', refresh);
+  form.addEventListener('input', function () { refresh(); setDirty(true); });
+  form.addEventListener('change', function () { refresh(); setDirty(true); });
+
+  // En modification, les photos sont enregistrées tout de suite sur l'annonce
+  function photosChanged() {
+    renderPhotos(); refresh();
+    if (editing) {
+      api('/rest/v1/vehicules?id=eq.' + encodeURIComponent(editing), {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ photos: photos.slice(), updated_at: new Date().toISOString() })
+      }).then(function () { status($('#photo-status'), 'ok', 'Photos enregistrées sur l\u2019annonce.'); })
+        .catch(function (e) { status($('#photo-status'), 'err', 'Photos non enregistrées : ' + e.message); });
+    } else {
+      setDirty(true);
+    }
+  }
 
   $('#suggest').addEventListener('click', function () {
     var d = collect();
@@ -282,18 +336,21 @@
           .then(function () { pending--; renderPhotos(); refresh(); });
       });
     }, Promise.resolve()).then(function () {
-      if ($('#photo-status').className.indexOf('err') === -1) status($('#photo-status'), 'ok', 'Photos ajoutées. Pensez à enregistrer l’annonce.');
+      var ok = $('#photo-status').className.indexOf('err') === -1;
+      if (editing) { photosChanged(); return; }
+      setDirty(true);
+      if (ok) status($('#photo-status'), 'ok', 'Photos envoyées. L\u2019annonce n\u2019est pas encore en ligne : cliquez sur « Publier l\u2019annonce » en bas de l\u2019écran.');
     });
   }
   function renderPhotos() {
     var g = $('#photo-grid'); g.innerHTML = '';
     photos.forEach(function (src, i) {
       var main = el('button', { type: 'button', text: 'Principale' });
-      main.addEventListener('click', function () { photos.unshift(photos.splice(i, 1)[0]); renderPhotos(); refresh(); });
+      main.addEventListener('click', function () { photos.unshift(photos.splice(i, 1)[0]); photosChanged(); });
       var left = el('button', { type: 'button', 'aria-label': 'Déplacer à gauche', text: '←' });
-      left.addEventListener('click', function () { if (i > 0) { var t = photos[i - 1]; photos[i - 1] = photos[i]; photos[i] = t; renderPhotos(); refresh(); } });
+      left.addEventListener('click', function () { if (i > 0) { var t = photos[i - 1]; photos[i - 1] = photos[i]; photos[i] = t; photosChanged(); } });
       var del = el('button', { type: 'button', 'aria-label': 'Retirer la photo', text: '✕' });
-      del.addEventListener('click', function () { photos.splice(i, 1); renderPhotos(); refresh(); });
+      del.addEventListener('click', function () { photos.splice(i, 1); photosChanged(); });
       g.appendChild(el('div', { class: 'photo-item' + (i === 0 ? ' main' : '') }, [
         el('img', { src: src, alt: 'Photo ' + (i + 1) }),
         i === 0 ? el('span', { class: 'tag', text: 'Principale' }) : null,
@@ -326,6 +383,7 @@
       });
     }
     req.then(function () {
+      dirty = false; $('#unsaved').hidden = true; if (!editing) clearDraft();
       status(st, 'ok', editing ? 'Modifications enregistrées.' : 'Annonce publiée sur le site.');
       setTimeout(function () { go('list'); }, 900);
     }).catch(function (e2) { status(st, 'err', 'Enregistrement impossible : ' + e2.message); })

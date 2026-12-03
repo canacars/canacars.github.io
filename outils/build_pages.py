@@ -276,9 +276,9 @@ f"""<div class="container" id="product">
 <input type="hidden" name="_subject" value="Demande d'essai">
 <input type="hidden" name="vehicule" value="">
 {HONEYPOT}
-<label class="field">Nom et prénom<input type="text" name="nom" required autocomplete="name"></label>
-<label class="field">Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label>
-<label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
+<label class="field">Nom et prénom *<input type="text" name="nom" required autocomplete="name"></label>
+<label class="field">Téléphone *<input type="tel" name="telephone" required autocomplete="tel"></label>
+<label class="field">E-mail *<input type="email" name="email" required autocomplete="email"></label>
 <label class="field">Disponibilités (facultatif)<input type="text" name="disponibilites" placeholder="Ex. samedi matin"></label>
 <label class="field">Message (facultatif)<textarea name="message" rows="3" placeholder="Reprise de votre véhicule, questions…"></textarea></label>
 {CONSENT}

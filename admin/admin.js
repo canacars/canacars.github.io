@@ -218,7 +218,7 @@
         status($('#save-status'), 'ok', 'Brouillon récupéré : vérifiez puis cliquez sur « Publier l\u2019annonce ».');
       }
     }
-    syncBrandSelect(); fillModels(); fillTrims(); fillEngines();
+    syncBrandSelect(); fillModels(); fillVersions();
     renderPhotos(); refresh();
     dirty = false; $('#unsaved').hidden = true;
   }
@@ -287,7 +287,7 @@
     if (brandSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.focus(); }
     else { inp.hidden = true; inp.value = brandSelect.value; }
     form.elements.modele.value = ''; form.elements.version.value = ''; form.elements.motorisation.value = '';
-    fillModels(); fillTrims(); fillEngines(); refresh(); setDirty(true);
+    fillModels(); fillVersions(); refresh(); setDirty(true);
     if (!modelSelect.hidden) modelSelect.focus();
   });
   function brandKey(v) {
@@ -313,70 +313,61 @@
     var inp = form.elements.modele;
     if (modelSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.placeholder = 'Tapez le modèle'; inp.focus(); }
     else { inp.hidden = true; inp.value = modelSelect.value; }
-    form.elements.motorisation.value = ''; fillTrims(); fillEngines(); refresh(); setDirty(true);
+    form.elements.motorisation.value = ''; fillVersions(); refresh(); setDirty(true);
   });
-  /* Finitions proposées selon la marque et le modèle */
+  /* Version (comme Tech3h) : motorisation + puissance + finition sur une seule ligne.
+     Le choix remplit énergie, puissance et boîte. */
   var FINITIONS = window.CANACARS_FINITIONS || {};
-  var versionSelect = $('#version-select');
-  function fillTrims() {
-    var inp = form.elements.version, brand = brandKey(form.elements.marque.value), model = form.elements.modele.value.trim();
-    var specific = brand && FINITIONS[brand + '|' + model];
-    var list = specific || (brand && FINITIONS[brand]) || [];
-    var cur = inp.value.trim();
-    versionSelect.innerHTML = '';
-    versionSelect.appendChild(el('option', { value: '', text: specific ? '— Finitions ' + brand + ' ' + model + ' —' : (list.length ? '— Finitions ' + brand + ' (toutes) —' : '— Aucune finition proposée —') }));
-    list.forEach(function (m) { versionSelect.appendChild(el('option', { value: m, text: m })); });
-    versionSelect.appendChild(el('option', { value: '__autre', text: 'Autre finition (saisir)…' }));
-    if (!cur) { versionSelect.value = ''; inp.hidden = true; }
-    else if (list.indexOf(cur) !== -1) { versionSelect.value = cur; inp.hidden = true; }
-    else { versionSelect.value = '__autre'; inp.hidden = false; }
+  var MOTEURS = window.CANACARS_MOTORISATIONS || {};
+  var versionSelect = $('#version-full'), versionFree = $('#version-free');
+  var versionList = [];
+  function shortEngine(e) { return e[0].replace(/ ch\b/, ''); } // « 1.5 BlueHDi 130 ch EAT8 » -> « 1.5 BlueHDi 130 EAT8 »
+  function fillVersions() {
+    var f = form.elements, brand = brandKey(f.marque.value), model = f.modele.value.trim();
+    var trims = (brand && (FINITIONS[brand + '|' + model] || FINITIONS[brand])) || [];
+    var engines = (brand && MOTEURS[brand + '|' + model]) || [];
+    versionSelect.innerHTML = ''; versionList = [];
+    versionSelect.appendChild(el('option', { value: '', text: brand && model ? '— Choisir la version —' : '— Choisissez d\u2019abord la marque et le modèle —' }));
+    if (engines.length) {
+      engines.forEach(function (e) {
+        var g = el('optgroup', { label: e[0] + ' \u00b7 ' + e[2] + ' \u00b7 ' + e[3] + (e[4] ? ' (' + e[4] + ')' : '') });
+        (trims.length ? trims : ['']).forEach(function (t) {
+          versionList.push({ engine: e, trim: t });
+          g.appendChild(el('option', { value: String(versionList.length - 1), text: (shortEngine(e) + ' ' + t).trim() }));
+        });
+        versionSelect.appendChild(g);
+      });
+    } else {
+      trims.forEach(function (t) {
+        versionList.push({ engine: null, trim: t });
+        versionSelect.appendChild(el('option', { value: String(versionList.length - 1), text: t }));
+      });
+    }
+    versionSelect.appendChild(el('option', { value: '__autre', text: 'Autre version (saisir)…' }));
+    // resélectionner la version enregistrée
+    var curE = f.motorisation.value.trim(), curT = f.version.value.trim(), found = -1;
+    versionList.forEach(function (v, i) { if (found === -1 && (v.engine ? v.engine[0] : '') === curE && v.trim === curT) found = i; });
+    if (!curE && !curT) { versionSelect.value = ''; versionFree.hidden = true; }
+    else if (found !== -1) { versionSelect.value = String(found); versionFree.hidden = true; }
+    else { versionSelect.value = '__autre'; versionFree.hidden = false; }
   }
   versionSelect.addEventListener('change', function () {
-    var inp = form.elements.version;
-    if (versionSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.focus(); }
-    else { inp.hidden = true; inp.value = versionSelect.value; }
-    refresh(); setDirty(true);
-  });
-  form.elements.modele.addEventListener('change', fillTrims);
-
-  /* Versions (motorisations) : remplissent puissance, énergie et boîte */
-  var MOTEURS = window.CANACARS_MOTORISATIONS || {};
-  var motorSelect = $('#moteur-select');
-  function engineLabel(e) { return e[0] + ' \u00b7 ' + e[2] + ' \u00b7 ' + e[3] + (e[4] ? ' (' + e[4] + ')' : ''); }
-  function fillEngines() {
-    var inp = form.elements.motorisation, brand = brandKey(form.elements.marque.value), model = form.elements.modele.value.trim();
-    var list = (brand && MOTEURS[brand + '|' + model]) || [];
-    var cur = inp.value.trim();
-    motorSelect.innerHTML = '';
-    motorSelect.appendChild(el('option', { value: '', text: list.length ? '— Choisir la version —' : '— Pas encore de liste pour ce modèle —' }));
-    var groups = {};
-    list.forEach(function (e, i) {
-      var g = groups[e[2]] || (groups[e[2]] = el('optgroup', { label: e[2] }));
-      g.appendChild(el('option', { value: String(i), text: engineLabel(e) }));
-    });
-    Object.keys(groups).forEach(function (k) { motorSelect.appendChild(groups[k]); });
-    motorSelect.appendChild(el('option', { value: '__autre', text: 'Autre version (saisir)…' }));
-    var idx = list.map(function (e) { return e[0]; }).indexOf(cur);
-    if (!cur) { motorSelect.value = ''; inp.hidden = true; }
-    else if (idx !== -1) { motorSelect.value = String(idx); inp.hidden = true; }
-    else { motorSelect.value = '__autre'; inp.hidden = false; }
-    motorSelect._list = list;
-  }
-  motorSelect.addEventListener('change', function () {
-    var inp = form.elements.motorisation, f = form.elements;
-    if (motorSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.focus(); }
-    else if (motorSelect.value === '') { inp.hidden = true; inp.value = ''; }
+    var f = form.elements;
+    if (versionSelect.value === '__autre') { versionFree.hidden = false; f.motorisation.focus(); }
+    else if (versionSelect.value === '') { versionFree.hidden = true; f.motorisation.value = ''; f.version.value = ''; }
     else {
-      var e = motorSelect._list[+motorSelect.value];
-      inp.hidden = true; inp.value = e[0];
-      f.puissance_ch.value = e[1];
-      f.energie.value = e[2];
-      f.boite.value = e[3];
-      [f.puissance_ch, f.energie, f.boite].forEach(function (x) { x.classList.add('autofilled'); setTimeout(function () { x.classList.remove('autofilled'); }, 1500); });
+      var v = versionList[+versionSelect.value];
+      versionFree.hidden = true;
+      f.version.value = v.trim;
+      f.motorisation.value = v.engine ? v.engine[0] : '';
+      if (v.engine) {
+        f.puissance_ch.value = v.engine[1]; f.energie.value = v.engine[2]; f.boite.value = v.engine[3];
+        [f.puissance_ch, f.energie, f.boite].forEach(function (x) { x.classList.add('autofilled'); setTimeout(function () { x.classList.remove('autofilled'); }, 1500); });
+      }
     }
     refresh(); setDirty(true);
   });
-  form.elements.modele.addEventListener('change', fillEngines);
+  form.elements.modele.addEventListener('change', fillVersions);
 
 
   form.elements.marque.addEventListener('input', fillModels);

@@ -8,9 +8,9 @@ EMAIL = "canacars.contact@gmail.com"
 ADDRESS = "[ADRESSE], 94800 Villejuif"
 HOURS_WEEK = "[HORAIRES]"
 HOURS_SAT = "[HORAIRES]"
-COMMISSION = "[VOTRE COMMISSION]"
-DELAI_PAIEMENT = "[DÉLAI]"
-DELAI_REPONSE = "[DÉLAI DE RÉPONSE]"
+COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
+DELAI_PAIEMENT = "5 jours ouvrés"
+DELAI_REPONSE = "24 h ouvrées"
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
        "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io https://*.supabase.co; "
@@ -186,7 +186,7 @@ f"""<section class="cover">
 <h2 class="ap-h2">Questions fréquentes.</h2>
 <details><summary>Que couvre la garantie 6 mois ?</summary><p>[DÉTAIL DE LA GARANTIE]</p></details>
 <details><summary>Dépôt-vente ou reprise : que choisir ?</summary><p>Le dépôt-vente vous rapporte généralement plus, la reprise est immédiate. Nous vous présentons les deux options lors de l'estimation.</p></details>
-<details><summary>Combien de temps dure le mandat de dépôt-vente ?</summary><p>[DURÉE DU MANDAT]</p></details>
+<details><summary>Combien de temps dure le mandat de dépôt-vente ?</summary><p>2 mois, renouvelable si le véhicule n'est pas vendu. Vous pouvez reprendre votre véhicule à tout moment : seuls les frais de diffusion (49 €) restent dus.</p></details>
 <details><summary>Livrez-vous partout en France ?</summary><p>[ZONE ET TARIF DE LIVRAISON]</p></details>
 </div>
 </section>
@@ -332,7 +332,7 @@ f"""<div>
 <div class="ap-tile"><p class="ap-tile-kicker">Diffusion</p><p class="ap-tile-mid">La Centrale et notre site.</p><p class="ap-tile-text">Photos soignées, annonce rédigée par nos soins.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Acheteurs</p><p class="ap-tile-mid">Appels, visites, essais.</p><p class="ap-tile-text">Nous gérons tout, sur notre parc de Villejuif.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Démarches</p><p class="ap-tile-mid">Carte grise et cession.</p><p class="ap-tile-text">Les papiers sont faits pour vous.</p></div>
-<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Rémunération</p><p class="ap-tile-mid">Uniquement si vendu.</p><p class="ap-tile-text">{COMMISSION}. Pas de vente, rien à payer.</p></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Rémunération</p><p class="ap-tile-mid">Uniquement si vendu.</p><p class="ap-tile-text">Commission de {COMMISSION}. Pas de vente, pas de commission.</p></div>
 </div>
 </div>
 </section>
@@ -402,9 +402,11 @@ f"""<div>
 <section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow ap-faq">
 <h2 class="ap-h2">Questions fréquentes.</h2>
-<details><summary>Combien de temps dure le mandat ?</summary><p>[DURÉE DU MANDAT]</p></details>
-<details><summary>Qui assure le véhicule pendant le dépôt ?</summary><p>[CONDITIONS D'ASSURANCE]</p></details>
-<details><summary>Puis-je reprendre mon véhicule en cours de mandat ?</summary><p>[CONDITIONS DE RETRAIT]</p></details>
+<details><summary>Combien coûte le dépôt-vente ?</summary><p>Notre commission est de 990 € pour un prix de vente inférieur à 25 000 €, et de 1 500 € au-delà. Elle n'est due qu'en cas de vente.</p></details>
+<details><summary>Combien de temps dure le mandat ?</summary><p>Le mandat est signé pour 2 mois, renouvelable si le véhicule n'est pas vendu.</p></details>
+<details><summary>Qui assure le véhicule pendant le dépôt ?</summary><p>Vous conservez votre assurance jusqu'à la vente. Le véhicule est stationné sur notre parc de Villejuif pendant toute la durée du dépôt.</p></details>
+<details><summary>Puis-je reprendre mon véhicule en cours de mandat ?</summary><p>Oui, à tout moment. Seuls les frais de diffusion de l'annonce, 49 € pour 2 mois, restent à votre charge.</p></details>
+<details><summary>Quand suis-je payé ?</summary><p>Sous 5 jours ouvrés après l'encaissement du paiement de l'acheteur.</p></details>
 <details><summary>La reprise est-elle possible sans acheter chez vous ?</summary><p>Oui, nous rachetons votre véhicule avec ou sans achat chez CANACARS.</p></details>
 </div>
 </section>

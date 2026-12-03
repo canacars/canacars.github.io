@@ -683,3 +683,9 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .vehicle-sold .gallery-main img { filter: grayscale(1); opacity: .75; }
 .car-card.is-sold .car-price { color: var(--red); }
 .vehicle-sold .price-big { color: var(--red); }
+
+/* Note Google */
+.stars { color: #F5A623; letter-spacing: 2px; }
+.ap-rating { margin: 0 0 8px; font-size: 28px; }
+.p-rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; color: #424245; text-decoration: none; }
+.p-rating:hover { color: #1D1D1F; text-decoration: underline; }

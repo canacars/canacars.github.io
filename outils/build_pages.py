@@ -7,8 +7,8 @@ PHONE = "06 95 96 76 86"
 TEL = "tel:+33695967686"
 EMAIL = "canacars.contact@gmail.com"
 ADDRESS = "15 rue des Halles, 75001 Paris"
-HOURS_WEEK = "[HORAIRES]"
-HOURS_SAT = "[HORAIRES]"
+HOURS_WEEK = "9h – 12h et 14h – 18h"
+HOURS_SAT = "Fermé"
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
 DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
@@ -34,7 +34,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -131,6 +131,15 @@ f"""<section class="cover">
 <div class="ap-tile"><p class="ap-tile-kicker">Reprise</p><p class="ap-tile-mid">Votre ancienne voiture.</p><p class="ap-tile-text">Estimée gratuitement et déduite de votre achat.</p></div>
 <div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Livraison</p><p class="ap-tile-mid">Chez vous.</p><p class="ap-tile-text">Votre véhicule livré à l'adresse de votre choix.</p></div>
 </div>
+</div>
+</section>
+
+<section class="ap-section">
+<div class="ap-wrap ap-narrow ap-center">
+<p class="ap-rating"><span class="stars" aria-hidden="true">★★★★★</span></p>
+<h2 class="ap-h2" style="margin-bottom:20px">4,9 sur 5.<br><span>96 avis Google.</span></h2>
+<p class="ap-lead" style="margin:0 auto 28px">Nos clients saluent un accueil disponible, des explications claires et un historique complet de chaque véhicule.</p>
+<div class="ap-ctas"><a class="ap-btn ap-btn-line" href="https://www.google.com/maps/place/?q=place_id:ChIJTcWQQ6Vv5kcRaFaNtY6rihQ" target="_blank" rel="noopener">Lire les avis sur Google</a></div>
 </div>
 </section>
 
@@ -268,6 +277,7 @@ f"""<div class="container" id="product">
 <a class="btn btn-pill btn-outline" href="{TEL}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6 6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{PHONE}</a>
 </div>
 <ul class="buy-perks"><li>Garantie 6 mois incluse</li><li>Carte grise réalisée par nos soins</li><li>Livraison possible</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
+<a class="p-rating" href="https://www.google.com/maps/place/?q=place_id:ChIJTcWQQ6Vv5kcRaFaNtY6rihQ" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 4,9/5 · 96 avis Google</a>
 </div>
 </aside>
 <form class="form-card dark" id="demande" data-form="vehicule" data-subject="Demande d'essai" aria-label="Demande d'essai sur ce véhicule">
@@ -441,8 +451,8 @@ f"""<section class="ap-page-head">
 <div><p class="ap-tile-kicker">Téléphone</p><p class="ap-card-title"><a href="{TEL}" style="color:inherit;text-decoration:none">{PHONE}</a></p></div>
 <div class="ap-contact-grid">
 <div><p class="ap-tile-kicker">E-mail</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
-<div><p class="ap-tile-kicker">Show-room</p><p>{ADDRESS}</p><p class="ap-dim">Accès : [MÉTRO / BUS / PARKING]</p></div>
-<div><p class="ap-tile-kicker">Horaires</p><p>Lundi – vendredi : {HOURS_WEEK}<br>Samedi : {HOURS_SAT}<br><span class="ap-dim">Dimanche : [Fermé / sur rendez-vous]</span></p></div>
+<div><p class="ap-tile-kicker">Show-room</p><p>{ADDRESS}</p></div>
+<div><p class="ap-tile-kicker">Horaires</p><p>Lundi – vendredi : {HOURS_WEEK}<br>Samedi : {HOURS_SAT}<br><span class="ap-dim">Dimanche : Fermé</span></p></div>
 </div>
 </div>
 </div>
@@ -487,6 +497,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=20"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=21"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

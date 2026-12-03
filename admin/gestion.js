@@ -244,11 +244,49 @@
       } else {
         f.date_debut.value = today();
       }
+      linkedAnnonce = m ? m.annonce_id || null : null;
+      fillAnnonceSelect();
       vp.sync();
       recalc(false);
       updateActions(m);
     }).catch(function (e) { if (!setupError(e)) status($('#gmf-status'), 'err', e.message); });
   }
+  /* Relier le mandat à une annonce déjà publiée */
+  var linkedAnnonce = null, annoncesCache = [];
+  var aSel = $('#gm-annonce');
+  function fillAnnonceSelect() {
+    aSel.innerHTML = '';
+    aSel.appendChild(el('option', { value: '', text: 'Chargement des annonces…' }));
+    api('/rest/v1/vehicules?select=id,marque,modele,version,annee,km,energie,boite,couleur,prix,mise_en_circulation,publie,historique&order=date_ajout.desc').then(function (rows) {
+      annoncesCache = rows || [];
+      var used = mandats.filter(function (m) { return m.annonce_id && m.id !== editingM; }).map(function (m) { return m.annonce_id; });
+      aSel.innerHTML = '';
+      aSel.appendChild(el('option', { value: '', text: '— Aucune : véhicule saisi à la main —' }));
+      annoncesCache.filter(function (v) { return used.indexOf(v.id) === -1; }).forEach(function (v) {
+        var sold = v.historique && v.historique.vendu;
+        aSel.appendChild(el('option', { value: v.id, text: [v.marque + ' ' + v.modele, v.version, v.annee, v.km != null ? fmtNum(v.km) + ' km' : null, v.prix ? fmtNum(v.prix) + ' €' : null].filter(Boolean).join(' · ') + (sold ? ' (vendu)' : !v.publie ? ' (retiré)' : '') }));
+      });
+      if (linkedAnnonce && !annoncesCache.some(function (v) { return v.id === linkedAnnonce; })) aSel.appendChild(el('option', { value: linkedAnnonce, text: 'Annonce ' + linkedAnnonce + ' (introuvable)' }));
+      aSel.value = linkedAnnonce || '';
+    }).catch(function () { aSel.innerHTML = ''; aSel.appendChild(el('option', { value: '', text: 'Annonces indisponibles' })); });
+  }
+  aSel.addEventListener('change', function () {
+    linkedAnnonce = aSel.value || null;
+    var v = annoncesCache.filter(function (x) { return x.id === aSel.value; })[0];
+    if (!v) return;
+    var f = mf.elements;
+    var set = { marque: v.marque, modele: v.modele, version: v.version, annee: v.annee, km: v.km, energie: v.energie, boite: v.boite, couleur: v.couleur };
+    Object.keys(set).forEach(function (k) {
+      var fe = f[k]; if (!fe || set[k] == null || set[k] === '') return;
+      if (fe.tagName === 'SELECT' && !Array.prototype.some.call(fe.options, function (o) { return o.value === String(set[k]); })) fe.appendChild(new Option(String(set[k]), String(set[k])));
+      fe.value = set[k];
+    });
+    var mec = (v.mise_en_circulation || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (mec && !f.date_mec.value) f.date_mec.value = mec[3] + '-' + mec[2] + '-' + mec[1];
+    if (v.prix) { f.prix_affiche.value = v.prix; f.net_vendeur.value = v.prix - commissionFor(v.prix); }
+    vp.sync(); recalc(false);
+    [f.marque, f.modele, f.km, f.prix_affiche, f.net_vendeur].forEach(function (x) { x.classList.add('autofilled'); setTimeout(function () { x.classList.remove('autofilled'); }, 1500); });
+  });
   var prixTouched = false;
   mf.elements.prix_affiche.addEventListener('input', function () { prixTouched = true; recalc(false); });
   mf.elements.net_vendeur.addEventListener('input', function () { prixTouched = false; recalc(true); });
@@ -289,7 +327,8 @@
       date_mec: dateOrNull(f.date_mec.value), km: int(f.km.value), energie: txt(f.energie.value), boite: txt(f.boite.value), couleur: txt(f.couleur.value),
       ct_date: dateOrNull(f.ct_date.value), ct_ok: f.ct_ok.checked,
       net_vendeur: int(f.net_vendeur.value), prix_affiche: int(f.prix_affiche.value), commission: int(f.commission.value), frais_diffusion: int(f.frais_diffusion.value) || 0,
-      date_debut: f.date_debut.value || today(), duree_mois: +f.duree_mois.value, statut: f.statut.value, date_vente: dateOrNull(f.date_vente.value), notes: txt(f.notes.value)
+      date_debut: f.date_debut.value || today(), duree_mois: +f.duree_mois.value, statut: f.statut.value, date_vente: dateOrNull(f.date_vente.value), notes: txt(f.notes.value),
+      annonce_id: linkedAnnonce
     };
   }
   mf.addEventListener('submit', function (e) {
@@ -305,6 +344,9 @@
       : api('/rest/v1/mandats', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify(d) });
     req.then(function (rows) {
       var m = rows && rows[0];
+      if (m && m.annonce_id && (!before || before.annonce_id !== m.annonce_id)) {
+        api('/rest/v1/vehicules?id=eq.' + encodeURIComponent(m.annonce_id), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ type: 'depot-vente' }) }).catch(function () {});
+      }
       // Mandat vendu : l'annonce liée passe en « Vendu » sur le site (et inversement)
       if (m && m.annonce_id && (!before || before.statut !== m.statut) && (m.statut === 'vendu' || (before && before.statut === 'vendu'))) {
         return syncAnnonce(m).then(function () { return m; });

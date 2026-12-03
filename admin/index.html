@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=38">
-<link rel="stylesheet" href="admin.css?v=38">
+<link rel="stylesheet" href="../style.css?v=39">
+<link rel="stylesheet" href="admin.css?v=39">
 </head>
 <body class="admin apple">
 
@@ -221,6 +221,7 @@
 <button type="button" class="btn btn-outline btn-sm" id="gmf-newclient" style="align-self:flex-start">+ Créer un nouveau client</button>
 </section>
 <section class="panel"><h2>2. Véhicule</h2>
+<label class="field g-link">Relier à une annonce déjà sur le site (facultatif)<select id="gm-annonce" class="g-sel"></select><span class="year-hint">Le véhicule et le prix sont repris de l'annonce ; le net vendeur est calculé (prix − commission).</span></label>
 <div class="form-grid">
 <label class="field">Marque *<select id="gm-marque" class="g-sel"></select><input name="marque" required hidden autocomplete="off" placeholder="Tapez la marque"></label>
 <label class="field">Modèle *<select id="gm-modele" class="g-sel" hidden></select><input name="modele" required autocomplete="off" placeholder="Choisissez d'abord la marque"></label>
@@ -308,11 +309,11 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=38"></script>
-<script src="modeles.js?v=38"></script>
-<script src="equipements.js?v=38"></script>
-<script src="admin.js?v=38"></script>
-<script src="gestion.js?v=38"></script>
+<script src="../config.js?v=39"></script>
+<script src="modeles.js?v=39"></script>
+<script src="equipements.js?v=39"></script>
+<script src="admin.js?v=39"></script>
+<script src="gestion.js?v=39"></script>
 <div id="print-area" aria-hidden="true"></div>
 </body>
 </html>

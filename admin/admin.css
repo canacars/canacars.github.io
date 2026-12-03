@@ -253,3 +253,4 @@ body.admin.apple { background: #F5F5F7; }
 .addr-list li:hover, .addr-list li.on { background: #F5F5F7; }
 .g-sel { font: inherit; font-size: 16px; padding: 12px; border: 1px solid #D2D2D7; border-radius: 12px; background: #fff; color: #1D1D1F; width: 100%; }
 .g-sel + input:not([hidden]) { margin-top: 8px; }
+.g-link { background: #F5F5F7; border-radius: 14px; padding: 14px 16px; }

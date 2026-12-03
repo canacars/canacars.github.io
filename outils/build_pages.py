@@ -33,7 +33,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -265,6 +265,7 @@ f"""<div class="container" id="product">
 <button class="gallery-open" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="gallery-count">Voir la galerie</span></button></div>
 <div class="thumbs"></div>
 </div>
+<div class="product-right">
 <aside class="buy-box">
 <p class="p-brand" data-p="brand"></p>
 <h1 class="p-title"><span data-p="title">…</span> <span class="p-version" data-p="version"></span></h1>
@@ -283,15 +284,6 @@ f"""<div class="container" id="product">
 <ul class="buy-perks"><li>Garantie 6 mois incluse</li><li>Carte grise réalisée par nos soins</li><li>Livraison possible</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
 </div>
 </aside>
-</div>
-<div class="product-details">
-<div class="product-main">
-<section><h2 class="label-caps">Description du véhicule</h2><p class="desc-text" data-p="desc"></p></section>
-<section><h2 class="label-caps">Historique et entretien</h2><div class="history-grid" data-p="history"></div></section>
-<section><h2 class="label-caps">Caractéristiques</h2><table class="spec-table"><tbody data-p="table"></tbody></table></section>
-<section><h2 class="label-caps">Équipements</h2><ul class="equip" data-p="equip"></ul></section>
-</div>
-<div class="product-aside">
 <form class="form-card dark" id="demande" data-form="vehicule" data-subject="Demande d'essai" aria-label="Demande d'essai sur ce véhicule">
 <h2 style="font-size:24px;font-weight:500">Ce véhicule vous intéresse ?</h2>
 <p style="font-size:14px;color:var(--grey-on-dark)">Laissez vos coordonnées : nous vous rappelons pour organiser un essai.</p>
@@ -308,6 +300,12 @@ f"""<div class="container" id="product">
 <p class="form-status"></p>
 <p style="font-size:13px;color:var(--grey-on-dark)">Ou appelez-nous : {PHONE} · <a data-p="mailto" href="mailto:{EMAIL}" style="color:#fff">écrire un e-mail</a></p>
 </form>
+</div>
+<div class="product-main">
+<section><h2 class="label-caps">Description du véhicule</h2><p class="desc-text" data-p="desc"></p></section>
+<section><h2 class="label-caps">Historique et entretien</h2><div class="history-grid" data-p="history"></div></section>
+<section><h2 class="label-caps">Caractéristiques</h2><table class="spec-table"><tbody data-p="table"></tbody></table></section>
+<section><h2 class="label-caps">Équipements</h2><ul class="equip" data-p="equip"></ul></section>
 </div>
 </div>
 </div>
@@ -484,6 +482,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=9"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=10"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

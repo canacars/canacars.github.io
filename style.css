@@ -397,3 +397,15 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .highlights ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .highlights li { font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px; background: #F6F6F8; border: 1px solid #E8E8EC; }
 .highlights li::before { content: "✓ "; color: var(--red); font-weight: 700; }
+
+/* Fiche : galerie + détails à gauche, prix + formulaire à droite (pas de vide sous les photos) */
+.product-top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto 1fr; grid-template-areas: "gal right" "main right"; gap: 48px 56px; align-items: start; }
+.product-top .gallery { grid-area: gal; }
+.product-right { grid-area: right; display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+.product-top .product-main { grid-area: main; padding-top: 8px; }
+@media (max-width: 960px) {
+  .product-top { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "gal" "buy" "main" "form"; }
+  .product-right { display: contents; }
+  .product-right .buy-box { grid-area: buy; }
+  .product-right .form-card { grid-area: form; }
+}

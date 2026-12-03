@@ -167,8 +167,8 @@
   function level(trim) {
     var t = trim.toLowerCase();
     if (/^(access|like|xr|urban|pro|rcz)$/.test(t)) return 'base';
-    if (/(gt|gti|rc|féline|sport|d-sign|black|r$|red carbon|peugeot sport|premium pack|business vip|roland|envy|signature|xy|crossway|asphalt|magnetic|brownstone)/.test(t)) return 'top';
-    if (/(allure|premium|executive|style|xs|quiksilver|business pack|roadtrip|outdoor|generation|pop art)/.test(t)) return 'high';
+    if (/(amg|fascination|motorsport|gt|gti|rc|féline|sport|d-sign|black|r$|red carbon|peugeot sport|premium pack|business vip|roland|envy|signature|xy|crossway|asphalt|magnetic|brownstone)/.test(t)) return 'top';
+    if (/(progressive|sensation|inspiration|elegance|avantgarde|allure|premium|executive|style|xs|quiksilver|business pack|roadtrip|outdoor|generation|pop art)/.test(t)) return 'high';
     return 'mid';
   }
 

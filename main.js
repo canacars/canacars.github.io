@@ -87,7 +87,7 @@
         el('span', { class: 'car-name' }, [document.createTextNode(v.marque + ' '), el('span', { class: 'car-model', text: v.modele })]),
         el('span', { class: 'car-version', text: versionText(v) || [v.energie, v.boite].filter(Boolean).join(' · ') }),
         el('span', { class: 'car-line' }, [el('span', { text: fmtKm(v) || '' }), el('span', { text: v.annee ? String(v.annee) : '' })]),
-        el('span', { class: 'car-price', text: fmtPrice(v) })
+        el('span', { class: 'car-price', text: isSold(v) ? 'Vendu' : fmtPrice(v) })
       ])
     ]);
   }
@@ -237,7 +237,8 @@
     setText('[data-p="crumb"]', title(v));
     var vt = versionText(v);
     setText('[data-p="version"]', vt);
-    setText('[data-p="price"]', fmtPrice(v));
+    setText('[data-p="price"]', isSold(v) ? 'Vendu' : fmtPrice(v));
+    if (isSold(v)) { var lbl = document.querySelector('.price-card .label-caps'); if (lbl) lbl.textContent = 'Statut'; }
     setText('[data-p="ref"]', 'Réf. ' + v.id);
     setText('[data-p="faq-dispo"]', 'Le véhicule ' + title(v) + ' ' + (v.annee || '') + ' est-il toujours disponible ?');
     setText('[data-p="desc"]', v.description || '');
@@ -393,7 +394,7 @@
 
     // Photos des défauts : bouton sous la galerie
     var defBox = document.querySelector('[data-p="defauts"]');
-    if (defBox && defauts.length) {
+    if (defBox && defauts.length && !isSold(v)) {
       var strip = defBox.querySelector('.def-strip');
       defauts.slice(0, 4).forEach(function (d, i) {
         var b = el('button', { type: 'button', 'aria-label': 'Voir le défaut ' + (i + 1) + (d.legende ? ' : ' + d.legende : '') }, [el('img', { src: d.url, alt: '', loading: 'lazy' })]);

@@ -681,3 +681,5 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .badge-sold, .apple .badge-sold { background: var(--red); color: var(--white); }
 .status-pill.is-sold { color: #8A0F22; background: #FDECEE; border-color: #F5C2CA; }
 .vehicle-sold .gallery-main img { filter: grayscale(1); opacity: .75; }
+.car-card.is-sold .car-price { color: var(--red); }
+.vehicle-sold .price-big { color: var(--red); }

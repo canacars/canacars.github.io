@@ -484,15 +484,20 @@
     if (!d.marque || !d.modele) { status(st, 'err', 'La marque et le modèle sont obligatoires.'); (d.marque ? (modelSelect.hidden ? form.elements.modele : modelSelect) : brandSelect).focus(); return; }
     var btn = $('#save-btn'); btn.disabled = true;
     var req;
+    function uniqueId(base, current) {
+      var id = base, n = 2;
+      while (all.some(function (x) { return x.id === id && x.id !== current; })) id = base + '-' + (n++);
+      return id;
+    }
     if (editing) {
+      // L'adresse de l'annonce suit la marque, le modèle, l'année et la couleur
+      var newId = uniqueId(slug([d.marque, d.modele, d.annee, d.couleur].filter(Boolean).join(' ')), editing);
+      if (newId && newId !== editing) d.id = newId;
       req = api('/rest/v1/vehicules?id=eq.' + encodeURIComponent(editing), {
         method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d)
       });
     } else {
-      var base = slug([d.marque, d.modele, d.annee, d.couleur].filter(Boolean).join(' '));
-      var id = base, n = 2;
-      while (all.some(function (x) { return x.id === id; })) id = base + '-' + (n++);
-      d.id = id; d.publie = true; d.date_ajout = new Date().toISOString().slice(0, 10);
+      d.id = uniqueId(slug([d.marque, d.modele, d.annee, d.couleur].filter(Boolean).join(' ')), null); d.publie = true; d.date_ajout = new Date().toISOString().slice(0, 10);
       req = api('/rest/v1/vehicules', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d)
       });

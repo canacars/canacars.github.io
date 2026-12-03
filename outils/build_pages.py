@@ -33,7 +33,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -321,87 +321,101 @@ f"""<div class="container" id="product">
 # ---------------------------------------------------------------- VENDRE
 pages["vendre.html"] = ("Dépôt-vente et reprise de véhicule – CANACARS Villejuif",
 "Vendez votre voiture au juste prix : dépôt-vente ou reprise immédiate à Villejuif. Estimation gratuite et sans engagement.",
-f"""<section class="bg-black hero">
-<div class="container hero-text">
-<p class="eyebrow on-dark">Vendre votre véhicule</p>
-<h1 style="font-size:56px">Le juste prix, sans annonces ni visites à gérer.</h1>
-<p class="hero-lead">Dépôt-vente pour obtenir le meilleur prix, ou reprise immédiate pour être payé rapidement. Nous vous présentons les deux options lors de l'estimation.</p>
-<div class="hero-actions"><a class="btn btn-red" href="#estimation">Demande de dépôt-vente</a><a class="btn btn-ghost-dark" href="#comparatif">Comparer les deux options</a></div>
+f"""<div class="apple">
+
+<section class="ap-hero">
+<p class="ap-eyebrow">Dépôt-vente</p>
+<h1>Vendez votre voiture.<br><span>Sans vous en occuper.</span></h1>
+<p class="ap-lead">Nous estimons, préparons, diffusons et vendons votre véhicule au juste prix. Vous n'avez plus qu'à recevoir le paiement.</p>
+<div class="ap-ctas"><a class="ap-btn" href="#estimation">Demander une estimation</a><a class="ap-link" href="#etapes">Comment ça marche ›</a></div>
+</section>
+
+<section class="ap-section ap-grey">
+<div class="ap-wrap">
+<h2 class="ap-h2">Tout est pris en charge.<br><span>Vraiment tout.</span></h2>
+<div class="ap-bento">
+<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Estimation</p><p class="ap-tile-big">Gratuite.</p><p class="ap-tile-text">Prix fixé ensemble, selon le marché actuel, l'historique et l'état du véhicule. Sans engagement.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Diffusion</p><p class="ap-tile-mid">La Centrale et notre site.</p><p class="ap-tile-text">Photos soignées, annonce rédigée par nos soins.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Acheteurs</p><p class="ap-tile-mid">Appels, visites, essais.</p><p class="ap-tile-text">Nous gérons tout, sur notre parc de Villejuif.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Démarches</p><p class="ap-tile-mid">Carte grise et cession.</p><p class="ap-tile-text">Les papiers sont faits pour vous.</p></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Rémunération</p><p class="ap-tile-mid">Uniquement si vendu.</p><p class="ap-tile-text">{COMMISSION}. Pas de vente, rien à payer.</p></div>
+</div>
 </div>
 </section>
 
-<section class="section">
-<div class="container">
-<div class="section-head"><p class="eyebrow">Le dépôt-vente</p><h2 class="section-title" style="font-size:40px">Quatre étapes, un seul interlocuteur.</h2></div>
-<ol class="steps">
-<li><span class="num">01</span><h3>Estimation</h3><p>Selon le marché actuel, l'historique et l'état du véhicule. Le prix de vente est fixé ensemble.</p></li>
-<li><span class="num">02</span><h3>Mandat et préparation</h3><p>Signature du mandat, nettoyage, photos et dépôt sur notre parc de Villejuif.</p></li>
-<li><span class="num">03</span><h3>Diffusion et visites</h3><p>Annonce sur notre site et La Centrale. Appels, visites et essais gérés par nous.</p></li>
-<li><span class="num">04</span><h3>Vente et paiement</h3><p>Encaissement sécurisé, démarches administratives, puis versement du prix convenu sous {DELAI_PAIEMENT}.</p></li>
+<section class="ap-section" id="etapes">
+<div class="ap-wrap">
+<h2 class="ap-h2">Quatre étapes.<br><span>Un seul interlocuteur.</span></h2>
+<ol class="ap-steps">
+<li><span>1</span><h3>Estimation</h3><p>Vous nous décrivez votre véhicule. Nous vous proposons un prix de vente réaliste.</p></li>
+<li><span>2</span><h3>Mandat</h3><p>Signature du mandat, préparation, photos et dépôt sur notre parc.</p></li>
+<li><span>3</span><h3>Vente</h3><p>Annonces, appels, visites et essais : nous nous occupons de tout.</p></li>
+<li><span>4</span><h3>Paiement</h3><p>Encaissement sécurisé, puis versement du prix convenu sous {DELAI_PAIEMENT}.</p></li>
 </ol>
 </div>
 </section>
 
-<section class="bg-grey section-sm" id="comparatif">
-<div class="container">
-<h2 class="section-title" style="font-size:36px;margin-bottom:32px" id="reprise">Dépôt-vente ou reprise ?</h2>
-<div class="table-wrap">
-<table class="compare">
-<thead><tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col" class="hl">Dépôt-vente</th><th scope="col">Reprise immédiate</th></tr></thead>
-<tbody>
-<tr><th scope="row">Prix obtenu</th><td>Proche du prix du marché</td><td class="alt">Plus bas, mais immédiat</td></tr>
-<tr><th scope="row">Délai</th><td>Le temps de trouver un acheteur</td><td class="alt">Paiement sous {DELAI_PAIEMENT}</td></tr>
-<tr><th scope="row">Annonces, appels, visites</th><td>Gérés par CANACARS</td><td class="alt">Aucun</td></tr>
-<tr><th scope="row">Notre rémunération</th><td>{COMMISSION}, uniquement si vendu</td><td class="alt">Incluse dans l'offre</td></tr>
-<tr><th scope="row">Idéal si</th><td><strong>Vous n'êtes pas pressé</strong></td><td><strong>Vous voulez vendre vite</strong></td></tr>
-</tbody>
-</table>
+<section class="ap-section ap-grey" id="comparatif">
+<div class="ap-wrap">
+<h2 class="ap-h2" id="reprise">Dépôt-vente ou reprise ?<br><span>À vous de choisir.</span></h2>
+<div class="ap-compare">
+<div class="ap-card ap-card-dark">
+<p class="ap-tile-kicker">Dépôt-vente</p>
+<p class="ap-card-title">Le meilleur prix.</p>
+<dl><dt>Prix obtenu</dt><dd>Proche du prix du marché</dd><dt>Délai</dt><dd>Le temps de trouver un acheteur</dd><dt>Annonces et visites</dt><dd>Gérées par CANACARS</dd><dt>Idéal si</dt><dd>Vous n'êtes pas pressé</dd></dl>
+<a class="ap-btn" href="#estimation">Demander une estimation</a>
+</div>
+<div class="ap-card">
+<p class="ap-tile-kicker">Reprise immédiate</p>
+<p class="ap-card-title">Le plus rapide.</p>
+<dl><dt>Prix obtenu</dt><dd>Plus bas, mais immédiat</dd><dt>Délai</dt><dd>Paiement sous {DELAI_PAIEMENT}</dd><dt>Annonces et visites</dt><dd>Aucune</dd><dt>Idéal si</dt><dd>Vous voulez vendre vite</dd></dl>
+<a class="ap-btn ap-btn-line" href="contact.html">Nous appeler</a>
+</div>
 </div>
 </div>
 </section>
 
-<section class="section" id="estimation">
-<div class="container" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
-<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px">
-<h2 class="section-title" style="font-size:40px">Demande de dépôt-vente</h2>
-<p class="muted" style="font-size:16px">Estimation gratuite, réponse sous {DELAI_REPONSE}, sans engagement.</p>
-<p style="font-size:15px">Plutôt une reprise immédiate ? <a href="contact.html">Appelez-nous</a>.</p>
-<div style="background:var(--grey-50);border-radius:10px;padding:20px">
-<p class="eyebrow" style="color:var(--grey-500);font-size:12px;margin-bottom:8px">Documents à prévoir</p>
-<ul style="margin:0;padding-left:18px;font-size:14px;color:var(--grey-600)"><li>Carte grise</li><li>Contrôle technique de moins de 6 mois</li><li>Carnet d'entretien et factures</li><li>Pièce d'identité</li><li>Double des clés</li></ul>
-</div>
-</div>
-<form class="form-card" style="flex:2 1 560px;min-width:0" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande de dépôt-vente">
+<section class="ap-section" id="estimation">
+<div class="ap-wrap ap-narrow">
+<h2 class="ap-h2">Demande d'estimation.<br><span>Réponse sous {DELAI_REPONSE}.</span></h2>
+<form class="ap-form" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande de dépôt-vente">
 <input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
 <input type="hidden" name="origine" value="Page Vendre">
 {HONEYPOT}
-<div class="form-grid">
-<label class="field">Plaque d'immatriculation<input type="text" name="plaque" placeholder="AB-123-CD" autocomplete="off"></label>
-<label class="field">Marque et modèle<input type="text" name="modele" required></label>
-<label class="field">Année<input type="text" name="annee" inputmode="numeric"></label>
-<label class="field">Kilométrage<input type="text" name="kilometrage" inputmode="numeric" required></label>
-<label class="field">Nom et prénom<input type="text" name="nom" required autocomplete="name"></label>
-<label class="field">Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label>
-<label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
-<label class="field">Prix souhaité (facultatif)<input type="text" name="prix_souhaite" inputmode="numeric"></label>
+<p class="ap-form-group">Votre véhicule</p>
+<div class="ap-grid">
+<label class="ap-field"><span>Marque et modèle</span><input type="text" name="modele" required></label>
+<label class="ap-field"><span>Immatriculation</span><input type="text" name="plaque" placeholder="AB-123-CD" autocomplete="off"></label>
+<label class="ap-field"><span>Année</span><input type="text" name="annee" inputmode="numeric"></label>
+<label class="ap-field"><span>Kilométrage</span><input type="text" name="kilometrage" inputmode="numeric" required></label>
 </div>
-<label class="field">Message (état, options, entretien…)<textarea name="message" rows="4"></textarea></label>
+<p class="ap-form-group">Vos coordonnées</p>
+<div class="ap-grid">
+<label class="ap-field"><span>Nom et prénom</span><input type="text" name="nom" required autocomplete="name"></label>
+<label class="ap-field"><span>Téléphone</span><input type="tel" name="telephone" required autocomplete="tel"></label>
+<label class="ap-field"><span>E-mail</span><input type="email" name="email" autocomplete="email"></label>
+<label class="ap-field"><span>Prix souhaité (facultatif)</span><input type="text" name="prix_souhaite" inputmode="numeric"></label>
+</div>
+<label class="ap-field"><span>Message : état, options, entretien…</span><textarea name="message" rows="4"></textarea></label>
 {CONSENT}
-<button class="btn btn-red btn-block" type="submit">Envoyer ma demande de dépôt-vente</button>
+<button class="ap-btn ap-btn-block" type="submit">Envoyer ma demande</button>
 <p class="form-status"></p>
+<p class="ap-note">À prévoir pour le dépôt : carte grise, contrôle technique de moins de 6 mois, carnet d'entretien et factures, pièce d'identité, double des clés.</p>
 </form>
 </div>
 </section>
 
-<section class="bg-grey section faq">
-<div class="narrow">
-<h2>Questions des vendeurs</h2>
+<section class="ap-section ap-grey">
+<div class="ap-wrap ap-narrow ap-faq">
+<h2 class="ap-h2">Questions fréquentes.</h2>
 <details><summary>Combien de temps dure le mandat ?</summary><p>[DURÉE DU MANDAT]</p></details>
 <details><summary>Qui assure le véhicule pendant le dépôt ?</summary><p>[CONDITIONS D'ASSURANCE]</p></details>
 <details><summary>Puis-je reprendre mon véhicule en cours de mandat ?</summary><p>[CONDITIONS DE RETRAIT]</p></details>
 <details><summary>La reprise est-elle possible sans acheter chez vous ?</summary><p>Oui, nous rachetons votre véhicule avec ou sans achat chez CANACARS.</p></details>
 </div>
 </section>
+
+</div>
 """)
 
 # ---------------------------------------------------------------- CONTACT
@@ -473,6 +487,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=12"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=13"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

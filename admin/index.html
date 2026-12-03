@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=26">
-<link rel="stylesheet" href="admin.css?v=26">
+<link rel="stylesheet" href="../style.css?v=27">
+<link rel="stylesheet" href="admin.css?v=27">
 </head>
 <body class="admin">
 
@@ -120,7 +120,8 @@
 <section class="panel">
 <div class="panel-head"><h2>3. Description</h2><button type="button" class="btn btn-outline btn-sm" id="suggest">Proposer un texte</button></div>
 <label class="field">Le mot du vendeur<textarea name="description" rows="12"></textarea></label>
-<label class="field">Équipements (un par ligne)<textarea name="equipements" rows="4" placeholder="Climatisation automatique&#10;GPS&#10;Radar de recul"></textarea></label>
+<label class="field">Équipements (un par ligne)<textarea name="equipements" rows="10" placeholder="Choisissez la version : les équipements de série de la finition s'affichent ici."></textarea></label>
+<p class="year-hint" id="equip-hint"></p>
 </section>
 
 <section class="panel">
@@ -161,8 +162,9 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=26"></script>
-<script src="modeles.js?v=26"></script>
-<script src="admin.js?v=26"></script>
+<script src="../config.js?v=27"></script>
+<script src="modeles.js?v=27"></script>
+<script src="equipements.js?v=27"></script>
+<script src="admin.js?v=27"></script>
 </body>
 </html>

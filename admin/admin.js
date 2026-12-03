@@ -187,7 +187,7 @@
   var DESCRIPTION_TYPE = "Le véhicule est visible sur rendez-vous dans notre parc de Villejuif. Nous restons à votre disposition pour toute question ou demande d'informations complémentaires (historique, factures d'entretien, photos supplémentaires).\n\nNos services :\n\n– Garantie 6 mois incluse\n– Extension de garantie possible jusqu'à 5 ans (en option, selon éligibilité du véhicule)\n– Contrôle technique de moins de 6 mois fourni\n– Reprise de votre véhicule possible\n– Démarches de carte grise prises en charge\n– Livraison possible, nous consulter\n\nHors frais de mise à la route";
 
   function openEditor(id) {
-    form.reset();
+    form.reset(); lastAutoEquip = ''; if ($('#equip-hint')) $('#equip-hint').textContent = '';
     status($('#save-status'), '', '');
     status($('#photo-status'), '', '');
     var v = id ? all.filter(function (x) { return x.id === id; })[0] : null;
@@ -363,14 +363,14 @@
         g.m.filter(function (e) { return (!energy || e[2] === energy) && (!gearbox || e[3] === gearbox); }).forEach(function (e) {
           var og = el('optgroup', { label: e[0] + ' \u00b7 ' + e[2] + ' \u00b7 ' + e[3] + (e[4] ? ' (' + e[4] + ')' : '') + period });
           (g.f && g.f.length ? g.f : ['']).forEach(function (t) {
-            versionList.push({ engine: e, trim: t });
+            versionList.push({ engine: e, trim: t, gen: g.de });
             og.appendChild(el('option', { value: String(versionList.length - 1), text: (shortEngine(e) + ' ' + t).trim() + ' \u00b7 ' + e[1] + ' ch \u00b7 ' + e[2] }));
           });
           versionSelect.appendChild(og);
         });
       } else {
         (g.f || []).forEach(function (t) {
-          versionList.push({ engine: null, trim: t });
+          versionList.push({ engine: null, trim: t, gen: g.de });
           versionSelect.appendChild(el('option', { value: String(versionList.length - 1), text: t }));
         });
       }
@@ -403,9 +403,27 @@
         f.puissance_ch.value = v.engine[1]; f.energie.value = v.engine[2]; f.boite.value = v.engine[3];
         [f.puissance_ch, f.energie, f.boite].forEach(function (x) { x.classList.add('autofilled'); setTimeout(function () { x.classList.remove('autofilled'); }, 1500); });
       }
+      fillEquipements(v);
     }
     refresh(); setDirty(true);
   });
+  /* Équipements de série de la finition choisie (sans écraser une liste saisie à la main) */
+  var lastAutoEquip = '';
+  function fillEquipements(v) {
+    var f = form.elements, hint = $('#equip-hint');
+    if (!window.CANACARS_EQUIPEMENTS || !v.trim) return;
+    var list = window.CANACARS_EQUIPEMENTS(brandKey(f.marque.value), f.modele.value.trim(), v.gen, v.trim);
+    if (!list.length) return;
+    var cur = f.equipements.value.trim();
+    if (cur && cur !== lastAutoEquip) {
+      if (hint) hint.textContent = 'Liste déjà saisie : non remplacée. Videz le champ puis rechoisissez la version pour la pré-remplir.';
+      return;
+    }
+    f.equipements.value = list.join('\n');
+    lastAutoEquip = f.equipements.value;
+    f.equipements.classList.add('autofilled'); setTimeout(function () { f.equipements.classList.remove('autofilled'); }, 1500);
+    if (hint) hint.textContent = 'Équipements de série de la finition ' + v.trim + ' pré-remplis : vérifiez-les et ajoutez les options du véhicule.';
+  }
   versionFree.addEventListener('input', function () { form.elements.version.value = versionFree.value.trim(); form.elements.motorisation.value = ''; });
   form.elements.modele.addEventListener('change', fillVersions);
   /* Années : menu déroulant, limité aux années de production du modèle quand on les connaît */

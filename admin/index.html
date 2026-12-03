@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=21">
-<link rel="stylesheet" href="admin.css?v=21">
+<link rel="stylesheet" href="../style.css?v=22">
+<link rel="stylesheet" href="admin.css?v=22">
 </head>
 <body class="admin">
 
@@ -85,7 +85,7 @@
 <div class="form-grid">
 <label class="field">Marque *<select id="marque-select"></select><input name="marque" required autocomplete="off" hidden placeholder="Tapez la marque"></label>
 <label class="field">Modèle *<select id="modele-select" hidden></select><input name="modele" required autocomplete="off" placeholder="Choisissez d'abord la marque"></label>
-<label class="field">Année *<input name="annee" inputmode="numeric" maxlength="4" placeholder="Ex. 2019"></label>
+<label class="field">Année *<select name="annee"><option value="">— Choisir l'année —</option></select></label>
 <span class="field year-hint" id="year-hint">Saisissez l'année pour ne voir que les versions de cette époque.</span>
 <label class="field field-wide">Version<select id="version-full"></select><input type="hidden" name="motorisation"><input type="hidden" name="version"><input id="version-free" autocomplete="off" hidden placeholder="Tapez la version (ex. 1.5 BlueHDi 130 GT)"></label>
 <label class="field">Kilométrage<input name="km" inputmode="numeric" placeholder="46 000"></label>
@@ -162,8 +162,8 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=21"></script>
-<script src="modeles.js?v=21"></script>
-<script src="admin.js?v=21"></script>
+<script src="../config.js?v=22"></script>
+<script src="modeles.js?v=22"></script>
+<script src="admin.js?v=22"></script>
 </body>
 </html>

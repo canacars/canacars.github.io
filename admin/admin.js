@@ -222,7 +222,7 @@
         status($('#save-status'), 'ok', 'Brouillon récupéré : vérifiez puis cliquez sur « Publier l\u2019annonce ».');
       }
     }
-    syncBrandSelect(); fillModels(); fillVersions();
+    syncBrandSelect(); fillModels(); fillYears(); fillVersions();
     renderPhotos(); refresh();
     dirty = false; $('#unsaved').hidden = true;
   }
@@ -291,7 +291,7 @@
     if (brandSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.focus(); }
     else { inp.hidden = true; inp.value = brandSelect.value; }
     form.elements.modele.value = ''; form.elements.version.value = ''; form.elements.motorisation.value = '';
-    fillModels(); fillVersions(); refresh(); setDirty(true);
+    fillModels(); fillYears(); fillVersions(); refresh(); setDirty(true);
     if (!modelSelect.hidden) modelSelect.focus();
   });
   function brandKey(v) {
@@ -317,7 +317,7 @@
     var inp = form.elements.modele;
     if (modelSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.placeholder = 'Tapez le modèle'; inp.focus(); }
     else { inp.hidden = true; inp.value = modelSelect.value; }
-    form.elements.motorisation.value = ''; fillVersions(); refresh(); setDirty(true);
+    form.elements.motorisation.value = ''; form.elements.version.value = ''; fillYears(); fillVersions(); refresh(); setDirty(true);
   });
   /* Version (comme Tech3h) : motorisation + puissance + finition sur une seule ligne.
      Le choix remplit énergie, puissance et boîte. */
@@ -401,7 +401,23 @@
   });
   versionFree.addEventListener('input', function () { form.elements.version.value = versionFree.value.trim(); form.elements.motorisation.value = ''; });
   form.elements.modele.addEventListener('change', fillVersions);
-  form.elements.annee.addEventListener('input', function () { if (String(form.elements.annee.value).length === 4 || !form.elements.annee.value) fillVersions(); });
+  /* Années : menu déroulant, limité aux années de production du modèle quand on les connaît */
+  function fillYears() {
+    var sel = form.elements.annee, cur = sel.value, now = new Date().getFullYear();
+    var brand = brandKey(form.elements.marque.value), gens = GAMMES[brand + '|' + form.elements.modele.value.trim()];
+    var from = 1995, to = now;
+    if (gens && gens.length) {
+      from = Math.min.apply(null, gens.map(function (g) { return g.de; }));
+      to = Math.min(now, Math.max.apply(null, gens.map(function (g) { return g.a; })));
+    }
+    sel.innerHTML = '';
+    sel.appendChild(el('option', { value: '', text: '— Choisir l\u2019année —' }));
+    for (var y = to; y >= from; y--) sel.appendChild(el('option', { value: String(y), text: String(y) }));
+    if (cur && (+cur < from || +cur > to)) sel.appendChild(el('option', { value: cur, text: cur + ' (hors production connue)' }));
+    sel.value = cur;
+  }
+  form.elements.annee.addEventListener('change', fillVersions);
+  form.elements.modele.addEventListener('change', fillYears);
 
 
   form.elements.marque.addEventListener('input', fillModels);

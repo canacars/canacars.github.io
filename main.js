@@ -376,6 +376,7 @@
       btn.querySelector('span').textContent = 'Voir les défauts (' + defauts.length + ')';
       btn.addEventListener('click', function () { openLb('defauts', 0); });
       defBox.hidden = false;
+      var sec = defBox.closest('.def-section'); if (sec) sec.hidden = false;
     }
 
     // Similaires

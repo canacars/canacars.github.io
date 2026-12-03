@@ -661,3 +661,4 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .lb-caption { color: var(--white); font-size: 17px; text-align: center; background: rgba(255,255,255,.1); padding: 8px 16px; border-radius: 980px; }
 .lb-caption[hidden] { display: none; }
 @media (max-width: 720px) { .lb-figure { max-width: 100%; } }
+.def-section[hidden] { display: none; }

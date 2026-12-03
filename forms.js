@@ -1,17 +1,15 @@
 /* ==========================================================================
-   CANACARS — Formulaires (envoi par Formspree vers canacars.contact@gmail.com)
+   CANACARS — Formulaire de demande de dépôt-vente (envoi par Formspree vers canacars.contact@gmail.com)
 
-   Chaque formulaire porte data-form="<clé>". Renseigner ci-dessous l'ID
-   Formspree correspondant (formspree.io/f/<ID>). Tant qu'un ID vaut
-   "A_CONFIGURER", le formulaire affiche un message invitant à appeler.
+   Le formulaire porte data-form="estimation". Renseigner ci-dessous l'ID
+   Formspree (formspree.io/f/<ID>). Tant qu'il vaut "A_CONFIGURER", le
+   formulaire affiche un message invitant à appeler.
    ========================================================================== */
 (function () {
   'use strict';
 
   var FORMSPREE = {
-    estimation: 'A_CONFIGURER', // dépôt-vente / reprise (vendre.html + bandeau accueil)
-    contact: 'A_CONFIGURER',    // contact.html
-    vehicule: 'A_CONFIGURER'    // demande d'essai depuis une fiche véhicule
+    estimation: 'A_CONFIGURER' // demande de dépôt-vente (vendre.html + bandeau de l'accueil)
   };
 
   document.querySelectorAll('form[data-form]').forEach(function (form) {
@@ -27,9 +25,7 @@
       var subject = form.elements._subject;
       if (subject && form.getAttribute('data-subject')) {
         var model = form.elements.modele ? form.elements.modele.value : '';
-        var choice = form.querySelector('input[name="solution"]:checked');
-        subject.value = form.getAttribute('data-subject') +
-          (choice ? ' (' + choice.value + ')' : '') + (model ? ' – ' + model : '');
+        subject.value = form.getAttribute('data-subject') + (model ? ' – ' + model : '');
       }
 
       var id = FORMSPREE[key];
@@ -64,10 +60,4 @@
     }
   });
 
-  // Choix de solution pré-sélectionné depuis l'URL (vendre.html?solution=reprise)
-  var sol = new URLSearchParams(window.location.search).get('solution');
-  if (sol) {
-    var radio = document.querySelector('input[name="solution"][value="' + (sol === 'reprise' ? 'Reprise immédiate' : 'Dépôt-vente') + '"]');
-    if (radio) radio.checked = true;
-  }
 })();

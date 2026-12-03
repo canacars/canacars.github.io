@@ -37,7 +37,7 @@
 <p class="eyebrow on-dark">Vendre votre véhicule</p>
 <h1 style="font-size:56px">Le juste prix, sans annonces ni visites à gérer.</h1>
 <p class="hero-lead">Dépôt-vente pour obtenir le meilleur prix, ou reprise immédiate pour être payé rapidement. Nous vous présentons les deux options lors de l'estimation.</p>
-<div class="hero-actions"><a class="btn btn-red" href="#estimation">Estimation gratuite</a><a class="btn btn-ghost-dark" href="#comparatif">Comparer les deux options</a></div>
+<div class="hero-actions"><a class="btn btn-red" href="#estimation">Demande de dépôt-vente</a><a class="btn btn-ghost-dark" href="#comparatif">Comparer les deux options</a></div>
 </div>
 </section>
 
@@ -74,15 +74,16 @@
 <section class="section" id="estimation">
 <div class="container" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
 <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px">
-<h2 class="section-title" style="font-size:40px">Estimation gratuite</h2>
-<p class="muted" style="font-size:16px">Réponse sous [DÉLAI DE RÉPONSE], sans engagement.</p>
+<h2 class="section-title" style="font-size:40px">Demande de dépôt-vente</h2>
+<p class="muted" style="font-size:16px">Estimation gratuite, réponse sous [DÉLAI DE RÉPONSE], sans engagement.</p>
+<p style="font-size:15px">Plutôt une reprise immédiate ? <a href="contact.html">Appelez-nous</a>.</p>
 <div style="background:var(--grey-50);border-radius:10px;padding:20px">
 <p class="eyebrow" style="color:var(--grey-500);font-size:12px;margin-bottom:8px">Documents à prévoir</p>
 <ul style="margin:0;padding-left:18px;font-size:14px;color:var(--grey-600)"><li>Carte grise</li><li>Contrôle technique de moins de 6 mois</li><li>Carnet d'entretien et factures</li><li>Pièce d'identité</li><li>Double des clés</li></ul>
 </div>
 </div>
-<form class="form-card" style="flex:2 1 560px;min-width:0" data-form="estimation" data-subject="Nouvelle demande dépôt-vente / reprise" aria-label="Demande d'estimation">
-<input type="hidden" name="_subject" value="Nouvelle demande dépôt-vente / reprise">
+<form class="form-card" style="flex:2 1 560px;min-width:0" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande de dépôt-vente">
+<input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
 <input type="hidden" name="origine" value="Page Vendre">
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="form-grid">
@@ -95,14 +96,9 @@
 <label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
 <label class="field">Prix souhaité (facultatif)<input type="text" name="prix_souhaite" inputmode="numeric"></label>
 </div>
-<fieldset class="radio-chips"><legend>Solution souhaitée</legend>
-<label><input type="radio" name="solution" value="Dépôt-vente"><span>Dépôt-vente</span></label>
-<label><input type="radio" name="solution" value="Reprise immédiate"><span>Reprise immédiate</span></label>
-<label><input type="radio" name="solution" value="Ne sait pas encore" checked><span>Je ne sais pas encore</span></label>
-</fieldset>
 <label class="field">Message (état, options, entretien…)<textarea name="message" rows="4"></textarea></label>
 <label class="check"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>.</span></label>
-<button class="btn btn-red btn-block" type="submit">Recevoir mon estimation</button>
+<button class="btn btn-red btn-block" type="submit">Envoyer ma demande de dépôt-vente</button>
 <p class="form-status"></p>
 </form>
 </div>

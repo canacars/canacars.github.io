@@ -151,14 +151,14 @@ f"""<section class="bg-black hero">
 <h3>Dépôt-vente</h3>
 <p>Nous vendons votre véhicule pour vous, au prix du marché. Vous restez propriétaire jusqu'à la vente.</p>
 <ul><li>Estimation et prix fixés ensemble</li><li>Photos, annonces, appels et visites gérés par nous</li><li>Paiement sécurisé et démarches incluses</li><li>Commission : {COMMISSION}, uniquement si vendu</li></ul>
-<a class="btn btn-red" href="vendre.html?solution=depot#estimation">Confier mon véhicule</a>
+<a class="btn btn-red" href="vendre.html#estimation">Confier mon véhicule</a>
 </div>
 <div class="offer offer-light">
 <span class="offer-tag">Le plus rapide</span>
 <h3>Reprise immédiate</h3>
 <p>Nous rachetons votre véhicule directement, avec ou sans achat chez nous.</p>
 <ul><li>Offre ferme après inspection</li><li>Paiement sous {DELAI_PAIEMENT}</li><li>Aucune annonce ni visite à gérer</li><li>Déductible de votre achat chez CANACARS</li></ul>
-<a class="btn btn-black" href="vendre.html?solution=reprise#estimation">Obtenir une offre</a>
+<a class="btn btn-black" href="contact.html">Nous appeler</a>
 </div>
 </div>
 </div>
@@ -166,9 +166,9 @@ f"""<section class="bg-black hero">
 
 <section class="bg-red estimate-band">
 <div class="container">
-<div class="intro"><h2>Estimation gratuite</h2><p>Réponse sous {DELAI_REPONSE}. Sans engagement.</p></div>
-<form class="inline-form" data-form="estimation" data-subject="Nouvelle demande d'estimation" aria-label="Demande d'estimation rapide">
-<input type="hidden" name="_subject" value="Nouvelle demande d'estimation">
+<div class="intro"><h2>Confiez-nous votre véhicule</h2><p>Demande de dépôt-vente : estimation gratuite, réponse sous {DELAI_REPONSE}.</p></div>
+<form class="inline-form" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande de dépôt-vente rapide">
+<input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
 <input type="hidden" name="origine" value="Bandeau page d'accueil">
 {HONEYPOT}
 <label>Marque et modèle<input type="text" name="modele" required autocomplete="off"></label>
@@ -271,7 +271,7 @@ f"""<div class="container" id="product">
 <div class="buy-actions">
 <a class="btn btn-red" href="#demande">Réserver un essai</a>
 <a class="btn btn-black" href="contact.html">Appeler : {PHONE}</a>
-<a class="btn btn-outline" href="vendre.html?solution=reprise#estimation">Faire estimer ma reprise</a>
+<a class="btn btn-outline" href="contact.html">Faire estimer ma reprise</a>
 </div>
 <ul class="buy-perks"><li>Garantie 6 mois incluse</li><li>Carte grise réalisée par nos soins</li><li>Livraison possible</li><li>Véhicule visible à Villejuif (94)</li></ul>
 </aside>
@@ -284,20 +284,13 @@ f"""<div class="container" id="product">
 <section><h2>Équipements</h2><ul class="equip" data-p="equip"></ul></section>
 </div>
 <div class="product-aside">
-<form class="form-card dark" id="demande" data-form="vehicule" aria-label="Demande sur ce véhicule">
+<div class="form-card dark" id="demande">
 <h2 style="font-size:24px;font-weight:900">Ce véhicule vous intéresse ?</h2>
-<p style="font-size:14px;color:var(--grey-on-dark)">Essai, disponibilité ou reprise : nous vous rappelons rapidement.</p>
-<input type="hidden" name="_subject" value="Demande sur un véhicule">
-<input type="hidden" name="vehicule" value="">
-{HONEYPOT}
-<label class="field">Nom et prénom<input type="text" name="nom" required autocomplete="name"></label>
-<label class="field">Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label>
-<label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
-<label class="field">Votre demande<select name="demande"><option>Réserver un essai</option><option>Connaître la disponibilité</option><option>Faire estimer ma reprise</option></select></label>
-{CONSENT}
-<button class="btn btn-red btn-block" type="submit">Envoyer ma demande</button>
-<p class="form-status"></p>
-</form>
+<p style="font-size:14px;color:var(--grey-on-dark)">Essai, disponibilité ou reprise de votre véhicule : appelez-nous ou écrivez-nous.</p>
+<a class="btn btn-red btn-block" href="contact.html">Appeler : {PHONE}</a>
+<a class="btn btn-white btn-block" data-p="mailto" href="mailto:{EMAIL}">Envoyer un e-mail</a>
+<p style="font-size:13px;color:var(--grey-on-dark)">Show-room : {ADDRESS}</p>
+</div>
 </div>
 </div>
 <section class="section"><h2 class="section-title" style="font-size:32px;margin-bottom:28px">Véhicules similaires</h2><div class="cars-grid" id="similar-cars"></div></section>
@@ -312,7 +305,7 @@ f"""<section class="bg-black hero">
 <p class="eyebrow on-dark">Vendre votre véhicule</p>
 <h1 style="font-size:56px">Le juste prix, sans annonces ni visites à gérer.</h1>
 <p class="hero-lead">Dépôt-vente pour obtenir le meilleur prix, ou reprise immédiate pour être payé rapidement. Nous vous présentons les deux options lors de l'estimation.</p>
-<div class="hero-actions"><a class="btn btn-red" href="#estimation">Estimation gratuite</a><a class="btn btn-ghost-dark" href="#comparatif">Comparer les deux options</a></div>
+<div class="hero-actions"><a class="btn btn-red" href="#estimation">Demande de dépôt-vente</a><a class="btn btn-ghost-dark" href="#comparatif">Comparer les deux options</a></div>
 </div>
 </section>
 
@@ -349,15 +342,16 @@ f"""<section class="bg-black hero">
 <section class="section" id="estimation">
 <div class="container" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
 <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:16px">
-<h2 class="section-title" style="font-size:40px">Estimation gratuite</h2>
-<p class="muted" style="font-size:16px">Réponse sous {DELAI_REPONSE}, sans engagement.</p>
+<h2 class="section-title" style="font-size:40px">Demande de dépôt-vente</h2>
+<p class="muted" style="font-size:16px">Estimation gratuite, réponse sous {DELAI_REPONSE}, sans engagement.</p>
+<p style="font-size:15px">Plutôt une reprise immédiate ? <a href="contact.html">Appelez-nous</a>.</p>
 <div style="background:var(--grey-50);border-radius:10px;padding:20px">
 <p class="eyebrow" style="color:var(--grey-500);font-size:12px;margin-bottom:8px">Documents à prévoir</p>
 <ul style="margin:0;padding-left:18px;font-size:14px;color:var(--grey-600)"><li>Carte grise</li><li>Contrôle technique de moins de 6 mois</li><li>Carnet d'entretien et factures</li><li>Pièce d'identité</li><li>Double des clés</li></ul>
 </div>
 </div>
-<form class="form-card" style="flex:2 1 560px;min-width:0" data-form="estimation" data-subject="Nouvelle demande dépôt-vente / reprise" aria-label="Demande d'estimation">
-<input type="hidden" name="_subject" value="Nouvelle demande dépôt-vente / reprise">
+<form class="form-card" style="flex:2 1 560px;min-width:0" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande de dépôt-vente">
+<input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
 <input type="hidden" name="origine" value="Page Vendre">
 {HONEYPOT}
 <div class="form-grid">
@@ -370,14 +364,9 @@ f"""<section class="bg-black hero">
 <label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
 <label class="field">Prix souhaité (facultatif)<input type="text" name="prix_souhaite" inputmode="numeric"></label>
 </div>
-<fieldset class="radio-chips"><legend>Solution souhaitée</legend>
-<label><input type="radio" name="solution" value="Dépôt-vente"><span>Dépôt-vente</span></label>
-<label><input type="radio" name="solution" value="Reprise immédiate"><span>Reprise immédiate</span></label>
-<label><input type="radio" name="solution" value="Ne sait pas encore" checked><span>Je ne sais pas encore</span></label>
-</fieldset>
 <label class="field">Message (état, options, entretien…)<textarea name="message" rows="4"></textarea></label>
 {CONSENT}
-<button class="btn btn-red btn-block" type="submit">Recevoir mon estimation</button>
+<button class="btn btn-red btn-block" type="submit">Envoyer ma demande de dépôt-vente</button>
 <p class="form-status"></p>
 </form>
 </div>
@@ -396,28 +385,21 @@ f"""<section class="bg-black hero">
 
 # ---------------------------------------------------------------- CONTACT
 pages["contact.html"] = ("Contact – CANACARS Villejuif",
-"Contactez CANACARS : show-room à Villejuif, téléphone, e-mail et formulaire. Essai, estimation, dépôt-vente.",
+"Contactez CANACARS : show-room à Villejuif, téléphone et e-mail. Essai, reprise, dépôt-vente.",
 f"""<section class="bg-black page-hero">
 <div class="container"><h1>Contact</h1><p>Une question, un essai, une estimation : nous vous répondons rapidement.</p></div>
 </section>
 <div class="container contact-layout">
-<form class="form-card" data-form="contact" aria-label="Formulaire de contact">
-<h2 style="font-size:24px;font-weight:900">Écrivez-nous</h2>
-<input type="hidden" name="_subject" value="Nouveau message depuis le site">
-{HONEYPOT}
-<div class="form-grid">
-<label class="field">Nom et prénom<input type="text" name="nom" required autocomplete="name"></label>
-<label class="field">Téléphone<input type="tel" name="telephone" required autocomplete="tel"></label>
+<div class="form-card" style="gap:20px">
+<h2 style="font-size:24px;font-weight:900">Comment pouvons-nous vous aider ?</h2>
+<div class="features" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+<div class="feature"><h3>Un véhicule vous intéresse</h3><p>Essai, disponibilité, reprise : appelez-nous.</p><a class="btn btn-black" href="#coordonnees">Appeler {PHONE}</a></div>
+<div class="feature"><h3>Vendre votre véhicule</h3><p>Dépôt-vente : estimation gratuite en quelques minutes.</p><a class="btn btn-red" href="vendre.html#estimation">Demande de dépôt-vente</a></div>
+<div class="feature"><h3>Une autre question</h3><p>Écrivez-nous, nous répondons rapidement.</p><a class="btn btn-outline" href="mailto:{EMAIL}">Envoyer un e-mail</a></div>
 </div>
-<label class="field">E-mail<input type="email" name="email" autocomplete="email"></label>
-<label class="field">Objet<select name="objet"><option>Un véhicule en stock</option><option>Dépôt-vente</option><option>Reprise de mon véhicule</option><option>Garantie / après-vente</option><option>Autre demande</option></select></label>
-<label class="field">Message<textarea name="message" rows="5" required></textarea></label>
-{CONSENT}
-<button class="btn btn-red btn-block" type="submit">Envoyer</button>
-<p class="form-status"></p>
-</form>
+</div>
 <aside class="contact-aside">
-<div class="info-card">
+<div class="info-card" id="coordonnees">
 <div><span class="label">Téléphone</span><span class="phone">{PHONE}</span></div>
 <div><span class="label">E-mail</span><a href="mailto:{EMAIL}">{EMAIL}</a></div>
 <div><span class="label">Show-room</span><span>{ADDRESS}</span></div>
@@ -450,7 +432,7 @@ pages["confidentialite.html"] = ("Politique de confidentialité – CANACARS", "
 f"""<div class="legal">
 <div><h1>Politique de confidentialité</h1><p class="muted" style="margin-top:8px">Dernière mise à jour : [DATE]</p></div>
 <section><h2>Responsable du traitement</h2><p>CANACARS, SASU, 15 rue des Halles, 75001 Paris, SIREN 898 738 570. Contact : {EMAIL}.</p></section>
-<section><h2>Données collectées</h2><p>Via les formulaires de contact, d'estimation et de demande d'essai : nom, prénom, téléphone, e-mail, informations sur votre véhicule (plaque, modèle, année, kilométrage) et le contenu de votre message.</p></section>
+<section><h2>Données collectées</h2><p>Via le formulaire de demande de dépôt-vente : nom, prénom, téléphone, e-mail, informations sur votre véhicule (plaque, modèle, année, kilométrage) et le contenu de votre message.</p></section>
 <section><h2>Finalités et base légale</h2><ul><li>Répondre à vos demandes et établir une estimation : mesures précontractuelles prises à votre demande.</li><li>Gérer la vente, le dépôt-vente ou la reprise : exécution du contrat.</li><li>Respecter nos obligations comptables et réglementaires : obligation légale.</li></ul></section>
 <section><h2>Durée de conservation</h2><p>Demandes sans suite : 3 ans à compter du dernier contact. Clients : durée de la relation commerciale, puis durées légales de conservation (10 ans pour les pièces comptables).</p></section>
 <section><h2>Destinataires et hébergement</h2><p>Vos données sont destinées à CANACARS et, si nécessaire, à ses prestataires techniques : GitHub, Inc. (hébergement du site) et Formspree, Inc. (transmission des formulaires par e-mail), situés aux États-Unis. Ces transferts sont encadrés par [GARANTIES APPLICABLES]. Vos données ne sont jamais vendues.</p></section>

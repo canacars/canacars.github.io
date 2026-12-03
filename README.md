@@ -10,7 +10,7 @@ Aucune dépendance, aucun build : HTML/CSS/JS pur, comme le site Dragée Paris. 
 index.html              Accueil (recherche rapide, derniers véhicules, dépôt-vente / reprise, estimation)
 vehicules.html          Stock complet avec filtres et tri
 vehicule.html?id=<id>   Fiche véhicule (générée depuis data/vehicules.json)
-vendre.html             Dépôt-vente et reprise + formulaire d'estimation (lead par e-mail)
+vendre.html             Dépôt-vente et reprise + formulaire de demande de dépôt-vente (lead par e-mail)
 contact.html            Contact
 mentions-legales.html   Mentions légales
 confidentialite.html    Politique de confidentialité
@@ -39,17 +39,13 @@ Tout se passe dans `data/vehicules.json` :
 
 Les véhicules sont triés du plus récent au plus ancien (`date_ajout`). L'accueil affiche les 6 derniers.
 
-## Formulaires (leads par e-mail)
+## Formulaire (lead dépôt-vente par e-mail)
 
-Les 3 formulaires envoient vers Formspree, qui transmet chaque demande à canacars.contact@gmail.com :
+Un seul formulaire : la demande de dépôt-vente (`vendre.html` + bandeau de l'accueil, clé `estimation` dans `forms.js`). Formspree transmet chaque demande à canacars.contact@gmail.com avec l'objet « Nouvelle demande de dépôt-vente – modèle ».
 
-| Clé dans `forms.js` | Formulaires | Objet du mail |
-|---|---|---|
-| `estimation` | `vendre.html` + bandeau de l'accueil | « Nouvelle demande dépôt-vente / reprise (choix) – modèle » |
-| `contact` | `contact.html` | « Nouveau message depuis le site » |
-| `vehicule` | fiche véhicule | « Demande sur Marque Modèle Année » |
+Les autres contacts (essai, question, reprise) passent par le téléphone ou un lien e-mail (la fiche véhicule pré-remplit l'objet avec le véhicule). Tant que l'ID vaut `A_CONFIGURER`, le formulaire affiche un message invitant à appeler. Anti-spam : champ piège `_gotcha`.
 
-Tant qu'un ID vaut `A_CONFIGURER`, le formulaire affiche un message invitant à appeler. Anti-spam : champ piège `_gotcha`.
+Les pages sont générées par `outils/build_pages.py` (en-tête et pied de page communs) : `python3 outils/build_pages.py .`
 
 ## Sécurité
 

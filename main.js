@@ -207,10 +207,8 @@
     setText('[data-p="version"]', [v.version, v.couleur].filter(Boolean).join(' · '));
     setText('[data-p="price"]', fmtPrice(v));
     setText('[data-p="desc"]', v.description || '');
-    var vehInput = document.querySelector('input[name="vehicule"]');
-    if (vehInput) vehInput.value = title(v) + ' ' + (v.annee || '') + ' – ' + (fmtKm(v) || '') + ' (réf. ' + v.id + ')';
-    var subj = document.querySelector('input[name="_subject"]');
-    if (subj) subj.value = 'Demande sur ' + title(v) + ' ' + (v.annee || '');
+    var mail = document.querySelector('[data-p="mailto"]');
+    if (mail) mail.href = mail.getAttribute('href') + '?subject=' + encodeURIComponent('Demande sur ' + title(v) + ' ' + (v.annee || '') + ' (réf. ' + v.id + ')');
 
     // Infos clés
     var specs = [

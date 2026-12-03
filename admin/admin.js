@@ -218,7 +218,7 @@
         status($('#save-status'), 'ok', 'Brouillon récupéré : vérifiez puis cliquez sur « Publier l\u2019annonce ».');
       }
     }
-    fillModels();
+    syncBrandSelect(); fillModels();
     renderPhotos(); refresh();
     dirty = false; $('#unsaved').hidden = true;
   }
@@ -269,11 +269,27 @@
   }
   /* Marques et modèles proposés */
   var MODELES = window.CANACARS_MODELES || {};
+  var brandSelect = $('#marque-select');
   (function () {
-    var dl = $('#marques');
+    brandSelect.appendChild(el('option', { value: '', text: '— Choisir une marque —' }));
     Object.keys(MODELES).sort(function (a, b) { return a.localeCompare(b, 'fr'); })
-      .forEach(function (m) { dl.appendChild(el('option', { value: m })); });
+      .forEach(function (m) { brandSelect.appendChild(el('option', { value: m, text: m })); });
+    brandSelect.appendChild(el('option', { value: '__autre', text: 'Autre marque (saisir)…' }));
   })();
+  function syncBrandSelect() {
+    var inp = form.elements.marque, key = brandKey(inp.value);
+    if (key) { brandSelect.value = key; inp.hidden = true; }
+    else if (inp.value.trim()) { brandSelect.value = '__autre'; inp.hidden = false; }
+    else { brandSelect.value = ''; inp.hidden = true; }
+  }
+  brandSelect.addEventListener('change', function () {
+    var inp = form.elements.marque;
+    if (brandSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.focus(); }
+    else { inp.hidden = true; inp.value = brandSelect.value; }
+    form.elements.modele.value = '';
+    fillModels(); refresh(); setDirty(true);
+    if (!modelSelect.hidden) modelSelect.focus();
+  });
   function brandKey(v) {
     var n = (v || '').trim().toLowerCase();
     return Object.keys(MODELES).filter(function (k) { return k.toLowerCase() === n; })[0];
@@ -405,7 +421,7 @@
     var st = $('#save-status');
     if (pending) { status(st, 'err', 'Attendez la fin de l’envoi des photos.'); return; }
     var d = collect();
-    if (!d.marque || !d.modele) { status(st, 'err', 'La marque et le modèle sont obligatoires.'); (d.marque && !modelSelect.hidden ? modelSelect : form.elements.marque).focus(); return; }
+    if (!d.marque || !d.modele) { status(st, 'err', 'La marque et le modèle sont obligatoires.'); (d.marque ? (modelSelect.hidden ? form.elements.modele : modelSelect) : brandSelect).focus(); return; }
     var btn = $('#save-btn'); btn.disabled = true;
     var req;
     if (editing) {

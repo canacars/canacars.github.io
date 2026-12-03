@@ -97,5 +97,5 @@ body.admin { background: var(--grey-50); }
 .unsaved { color: var(--red); font-weight: 600; font-size: 14px; }
 .unsaved[hidden] { display: none; }
 
-#modele-select { font: inherit; font-weight: 400; font-size: 15px; padding: 12px; border: 1px solid var(--grey-300); border-radius: 6px; background: var(--white); color: var(--black); width: 100%; }
-#modele-select + input:not([hidden]) { margin-top: 8px; }
+#marque-select, #modele-select { font: inherit; font-weight: 400; font-size: 15px; padding: 12px; border: 1px solid var(--grey-300); border-radius: 6px; background: var(--white); color: var(--black); width: 100%; }
+#marque-select + input:not([hidden]), #modele-select + input:not([hidden]) { margin-top: 8px; }

@@ -183,6 +183,9 @@
   function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
   window.addEventListener('beforeunload', function (e) { if (dirty || pending) { e.preventDefault(); e.returnValue = ''; } });
 
+  // Texte type pré-rempli pour chaque nouvelle annonce
+  var DESCRIPTION_TYPE = "Le véhicule est visible sur rendez-vous dans notre parc de Villejuif. Nous restons à votre disposition pour toute question ou demande d'informations complémentaires (historique, factures d'entretien, photos supplémentaires).\n\nNos services :\n\n– Garantie 6 mois incluse\n– Extension de garantie possible jusqu'à 5 ans (en option, selon éligibilité du véhicule)\n– Contrôle technique de moins de 6 mois fourni\n– Reprise de votre véhicule possible\n– Démarches de carte grise prises en charge\n– Livraison possible, nous consulter\n\nHors frais de mise à la route";
+
   function openEditor(id) {
     form.reset();
     status($('#save-status'), '', '');
@@ -205,6 +208,7 @@
       ['controle_technique', 'entretien', 'proprietaires', 'histovec'].forEach(function (k) { form.elements['h_' + k].value = h[k] || ''; });
     }
     if (!v) {
+      form.elements.description.value = DESCRIPTION_TYPE;
       var dr = loadDraft();
       if (dr && (dr.marque || dr.photos.length)) {
         draftId = dr._draftId || draftId;
@@ -404,8 +408,9 @@
     if (h.entretien) parts.push('Entretien : ' + h.entretien + '.');
     if (h.controle_technique) parts.push('Contrôle technique : ' + h.controle_technique + '.');
     if (d.equipements.length) parts.push('Équipements : ' + d.equipements.slice(0, 6).join(', ').toLowerCase() + '.');
-    parts.push(d.type === 'depot-vente' ? 'Véhicule en dépôt-vente, visible sur notre parc de Villejuif.' : 'Garantie 6 mois incluse. Carte grise et livraison possibles.');
-    form.elements.description.value = parts.join(' ');
+    var cur = form.elements.description.value.trim();
+    var base = cur && cur.indexOf(DESCRIPTION_TYPE.slice(0, 40)) !== -1 ? cur.slice(cur.indexOf(DESCRIPTION_TYPE.slice(0, 40))) : DESCRIPTION_TYPE;
+    form.elements.description.value = parts.join(' ') + '\n\n' + base;
     refresh();
   });
 

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.supabase.co https://data.geopf.fr; base-uri 'self'; object-src 'none'">
 <title>Espace pro – CANACARS</title>
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=36">
-<link rel="stylesheet" href="admin.css?v=36">
+<link rel="stylesheet" href="../style.css?v=37">
+<link rel="stylesheet" href="admin.css?v=37">
 </head>
 <body class="admin apple">
 
@@ -285,7 +285,7 @@
 <label class="field">Prénom<input name="prenom"></label>
 <label class="field g-pro">Société<input name="societe"></label>
 <label class="field g-pro">SIRET<input name="siret" inputmode="numeric"></label>
-<label class="field field-wide">Adresse<input name="adresse" autocomplete="off"></label>
+<label class="field field-wide g-addr">Adresse<input name="adresse" autocomplete="off" placeholder="Commencez à taper : 34 rue Camille…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="addr-list"><ul class="addr-list" id="addr-list" role="listbox" hidden></ul></label>
 <label class="field">Code postal<input name="code_postal" inputmode="numeric"></label>
 <label class="field">Ville<input name="ville"></label>
 <label class="field">Téléphone<input name="telephone" type="tel"></label>
@@ -306,11 +306,11 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=36"></script>
-<script src="modeles.js?v=36"></script>
-<script src="equipements.js?v=36"></script>
-<script src="admin.js?v=36"></script>
-<script src="gestion.js?v=36"></script>
+<script src="../config.js?v=37"></script>
+<script src="modeles.js?v=37"></script>
+<script src="equipements.js?v=37"></script>
+<script src="admin.js?v=37"></script>
+<script src="gestion.js?v=37"></script>
 <div id="print-area" aria-hidden="true"></div>
 </body>
 </html>

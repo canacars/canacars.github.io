@@ -305,6 +305,50 @@
   });
   $('#gcf-mandat').addEventListener('click', function () { presetNext = editingC; A.go('mandat'); });
 
+  /* ---------- adresse : suggestions (Base Adresse Nationale, service public gratuit) ---------- */
+  (function () {
+    var input = cf.elements.adresse, list = $('#addr-list'), timer = null, items = [], idx = -1, lastQ = '';
+    function close() { list.hidden = true; list.innerHTML = ''; items = []; idx = -1; input.setAttribute('aria-expanded', 'false'); }
+    function pick(p) {
+      input.value = p.name || p.label;
+      cf.elements.code_postal.value = p.postcode || '';
+      cf.elements.ville.value = p.city || '';
+      [cf.elements.code_postal, cf.elements.ville].forEach(function (x) { x.classList.add('autofilled'); setTimeout(function () { x.classList.remove('autofilled'); }, 1500); });
+      close();
+    }
+    function highlight() { $$('li', list).forEach(function (li, i) { li.classList.toggle('on', i === idx); li.setAttribute('aria-selected', i === idx ? 'true' : 'false'); }); }
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      var q = input.value.trim();
+      if (q.length < 4) { close(); return; }
+      timer = setTimeout(function () {
+        lastQ = q;
+        fetch('https://data.geopf.fr/geocodage/search?index=address&autocomplete=1&limit=6&lat=48.79&lon=2.36&q=' + encodeURIComponent(q))
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (q !== lastQ || input.value.trim() !== q) return;
+            items = (j.features || []).map(function (f) { return f.properties; });
+            list.innerHTML = '';
+            if (!items.length) { close(); return; }
+            items.forEach(function (p, i) {
+              var li = el('li', { role: 'option' }, [el('strong', { text: p.name || p.label }), el('span', { text: [p.postcode, p.city].filter(Boolean).join(' ') })]);
+              li.addEventListener('mousedown', function (e) { e.preventDefault(); pick(p); });
+              list.appendChild(li);
+            });
+            idx = -1; list.hidden = false; input.setAttribute('aria-expanded', 'true');
+          }).catch(close);
+      }, 250);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (list.hidden || !items.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); idx = (idx + 1) % items.length; highlight(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); idx = (idx - 1 + items.length) % items.length; highlight(); }
+      else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); pick(items[idx]); }
+      else if (e.key === 'Escape') close();
+    });
+    input.addEventListener('blur', function () { setTimeout(close, 150); });
+  })();
+
   /* ---------- impression ---------- */
   function printDoc(html, orientation) {
     var area = $('#print-area');

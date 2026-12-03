@@ -218,7 +218,7 @@
         status($('#save-status'), 'ok', 'Brouillon récupéré : vérifiez puis cliquez sur « Publier l\u2019annonce ».');
       }
     }
-    syncBrandSelect(); fillModels();
+    syncBrandSelect(); fillModels(); fillTrims();
     renderPhotos(); refresh();
     dirty = false; $('#unsaved').hidden = true;
   }
@@ -286,8 +286,8 @@
     var inp = form.elements.marque;
     if (brandSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.focus(); }
     else { inp.hidden = true; inp.value = brandSelect.value; }
-    form.elements.modele.value = '';
-    fillModels(); refresh(); setDirty(true);
+    form.elements.modele.value = ''; form.elements.version.value = '';
+    fillModels(); fillTrims(); refresh(); setDirty(true);
     if (!modelSelect.hidden) modelSelect.focus();
   });
   function brandKey(v) {
@@ -313,8 +313,31 @@
     var inp = form.elements.modele;
     if (modelSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.placeholder = 'Tapez le modèle'; inp.focus(); }
     else { inp.hidden = true; inp.value = modelSelect.value; }
+    fillTrims(); refresh(); setDirty(true);
+  });
+  /* Finitions proposées selon la marque et le modèle */
+  var FINITIONS = window.CANACARS_FINITIONS || {};
+  var versionSelect = $('#version-select');
+  function fillTrims() {
+    var inp = form.elements.version, brand = brandKey(form.elements.marque.value), model = form.elements.modele.value.trim();
+    var list = (brand && (FINITIONS[brand + '|' + model] || FINITIONS[brand])) || [];
+    var cur = inp.value.trim();
+    versionSelect.innerHTML = '';
+    versionSelect.appendChild(el('option', { value: '', text: list.length ? '— Choisir une finition —' : '— Aucune finition proposée —' }));
+    list.forEach(function (m) { versionSelect.appendChild(el('option', { value: m, text: m })); });
+    versionSelect.appendChild(el('option', { value: '__autre', text: 'Autre finition (saisir)…' }));
+    if (!cur) { versionSelect.value = ''; inp.hidden = true; }
+    else if (list.indexOf(cur) !== -1) { versionSelect.value = cur; inp.hidden = true; }
+    else { versionSelect.value = '__autre'; inp.hidden = false; }
+  }
+  versionSelect.addEventListener('change', function () {
+    var inp = form.elements.version;
+    if (versionSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.focus(); }
+    else { inp.hidden = true; inp.value = versionSelect.value; }
     refresh(); setDirty(true);
   });
+  form.elements.modele.addEventListener('change', fillTrims);
+
   form.elements.marque.addEventListener('input', fillModels);
   form.elements.marque.addEventListener('change', function () {
     fillModels();

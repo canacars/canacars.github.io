@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=11">
-<link rel="stylesheet" href="admin.css?v=11">
+<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="admin.css?v=12">
 </head>
 <body class="admin">
 
@@ -85,7 +85,7 @@
 <div class="form-grid">
 <label class="field">Marque *<select id="marque-select"></select><input name="marque" required autocomplete="off" hidden placeholder="Tapez la marque"></label>
 <label class="field">Modèle *<select id="modele-select" hidden></select><input name="modele" required autocomplete="off" placeholder="Choisissez d'abord la marque"></label>
-<label class="field">Finition / version<input name="version" placeholder="Ex. Pro Performance 58 kWh"></label>
+<label class="field">Finition<select id="version-select"></select><input name="version" autocomplete="off" hidden placeholder="Tapez la finition"></label>
 <label class="field">Année<input name="annee" inputmode="numeric" placeholder="2021"></label>
 <label class="field">Kilométrage<input name="km" inputmode="numeric" placeholder="46 000"></label>
 <label class="field">Prix de vente (€)<input name="prix" inputmode="numeric" placeholder="Vide = « Prix sur demande »"></label>
@@ -164,8 +164,8 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=11"></script>
-<script src="modeles.js?v=11"></script>
-<script src="admin.js?v=11"></script>
+<script src="../config.js?v=12"></script>
+<script src="modeles.js?v=12"></script>
+<script src="admin.js?v=12"></script>
 </body>
 </html>

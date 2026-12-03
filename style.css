@@ -390,3 +390,10 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .btn-pill.btn-outline { border-color: var(--grey-300); }
 .btn-pill.btn-outline:hover { border-color: var(--black); background: transparent; color: var(--black); }
 .btn-pill svg { flex-shrink: 0; }
+
+/* Points forts */
+.highlights { display: flex; flex-direction: column; gap: 14px; padding-bottom: 28px; border-bottom: 1px solid var(--grey-200); }
+.highlights[hidden] { display: none; }
+.highlights ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.highlights li { font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 999px; background: #F6F6F8; border: 1px solid #E8E8EC; }
+.highlights li::before { content: "✓ "; color: var(--red); font-weight: 700; }

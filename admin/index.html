@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=27">
-<link rel="stylesheet" href="admin.css?v=27">
+<link rel="stylesheet" href="../style.css?v=28">
+<link rel="stylesheet" href="admin.css?v=28">
 </head>
 <body class="admin">
 
@@ -122,6 +122,30 @@
 <label class="field">Le mot du vendeur<textarea name="description" rows="12"></textarea></label>
 <label class="field">Équipements (un par ligne)<textarea name="equipements" rows="10" placeholder="Choisissez la version : les équipements de série de la finition s'affichent ici."></textarea></label>
 <p class="year-hint" id="equip-hint"></p>
+<details class="opt-box" id="opt-box">
+<summary>Options à mettre en avant <span class="opt-count" id="opt-count"></span></summary>
+<p class="muted" style="font-size:13px;margin:4px 0 12px">Cochées, elles s'affichent en « Points forts » en haut de l'annonce.</p>
+<div class="opt-grid">
+<label class="opt-check"><input type="checkbox" name="opt_0" value="Caméra de recul"><span>Caméra de recul</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_1" value="Toit panoramique"><span>Toit panoramique</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_2" value="GPS"><span>GPS</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_3" value="Apple CarPlay / Android Auto"><span>Apple CarPlay / Android Auto</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_4" value="Radars de stationnement"><span>Radars de stationnement</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_5" value="Régulateur adaptatif"><span>Régulateur adaptatif</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_6" value="Sièges chauffants"><span>Sièges chauffants</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_7" value="Sellerie cuir"><span>Sellerie cuir</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_8" value="Accès et démarrage mains libres"><span>Accès et démarrage mains libres</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_9" value="Climatisation automatique"><span>Climatisation automatique</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_10" value="Phares LED / Full LED"><span>Phares LED / Full LED</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_11" value="Jantes alliage"><span>Jantes alliage</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_12" value="Affichage tête haute"><span>Affichage tête haute</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_13" value="Surveillance d&#39;angle mort"><span>Surveillance d'angle mort</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_14" value="Hayon électrique"><span>Hayon électrique</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_15" value="Attelage"><span>Attelage</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_16" value="Audio premium"><span>Audio premium</span></label>
+<label class="opt-check"><input type="checkbox" name="opt_17" value="7 places"><span>7 places</span></label>
+</div>
+</details>
 </section>
 
 <section class="panel">
@@ -162,9 +186,9 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=27"></script>
-<script src="modeles.js?v=27"></script>
-<script src="equipements.js?v=27"></script>
-<script src="admin.js?v=27"></script>
+<script src="../config.js?v=28"></script>
+<script src="modeles.js?v=28"></script>
+<script src="equipements.js?v=28"></script>
+<script src="admin.js?v=28"></script>
 </body>
 </html>

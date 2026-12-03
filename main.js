@@ -233,8 +233,16 @@
       grid.appendChild(el('div', {}, [el('span', { text: s[0] }), el('strong', { text: String(s[1]) })]));
     });
 
-    // Historique
+    // Points forts (options cochées dans l'espace pro)
     var h = v.historique || {};
+    var hl = document.querySelector('[data-p="highlights"]');
+    if (hl && h.options && h.options.length) {
+      var ul = hl.querySelector('ul');
+      h.options.forEach(function (o) { ul.appendChild(el('li', { text: o })); });
+      hl.hidden = false;
+    }
+
+    // Historique
     var hist = [
       ['Première main', h.proprietaires === '1re main' ? 'Oui' : h.proprietaires],
       ['Carnet d’entretien', h.entretien], ['Rapport Histovec', h.histovec || 'Disponible sur demande']

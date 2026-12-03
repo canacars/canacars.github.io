@@ -212,6 +212,9 @@
         }
         input.value = val;
       });
+      var known = h.options || [];
+      optionBoxes().forEach(function (c) { c.checked = known.indexOf(c.value) !== -1; });
+      if (known.length) $('#opt-box').open = true;
     }
     if (!v) {
       form.elements.description.value = DESCRIPTION_TYPE;
@@ -228,7 +231,7 @@
         status($('#save-status'), 'ok', 'Brouillon récupéré : vérifiez puis cliquez sur « Publier l\u2019annonce ».');
       }
     }
-    syncBrandSelect(); fillModels(); fillYears(); fillVersions();
+    syncBrandSelect(); fillModels(); fillYears(); fillVersions(); updateOptCount();
     renderPhotos(); refresh();
     dirty = false; $('#unsaved').hidden = true;
   }
@@ -250,7 +253,14 @@
     ['entretien', 'proprietaires', 'histovec'].forEach(function (k) {
       var val = txt(f['h_' + k].value); if (val) data.historique[k] = val;
     });
+    var opts = optionBoxes().filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+    if (opts.length) data.historique.options = opts;
     return data;
+  }
+  function optionBoxes() { return Array.prototype.slice.call(form.querySelectorAll('input[name^="opt_"]')); }
+  function updateOptCount() {
+    var n = optionBoxes().filter(function (c) { return c.checked; }).length;
+    var c = $('#opt-count'); if (c) c.textContent = n ? n + ' cochée' + (n > 1 ? 's' : '') : '';
   }
 
   function refresh() {
@@ -458,7 +468,7 @@
   });
 
   form.addEventListener('input', function () { refresh(); setDirty(true); });
-  form.addEventListener('change', function () { refresh(); setDirty(true); });
+  form.addEventListener('change', function () { updateOptCount(); refresh(); setDirty(true); });
 
   // En modification, les photos sont enregistrées tout de suite sur l'annonce
   function photosChanged() {
@@ -484,6 +494,7 @@
     var h = d.historique;
     if (h.proprietaires === '1re main') parts.push('Première main.');
     if (h.entretien === 'Oui') parts.push('Carnet d’entretien à jour.');
+    if (h.options && h.options.length) parts.push('Points forts : ' + h.options.join(', ') + '.');
     if (d.equipements.length) parts.push('Équipements : ' + d.equipements.slice(0, 6).join(', ').toLowerCase() + '.');
     var cur = form.elements.description.value.trim();
     var base = cur && cur.indexOf(DESCRIPTION_TYPE.slice(0, 40)) !== -1 ? cur.slice(cur.indexOf(DESCRIPTION_TYPE.slice(0, 40))) : DESCRIPTION_TYPE;

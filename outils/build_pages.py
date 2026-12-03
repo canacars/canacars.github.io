@@ -89,7 +89,7 @@ FOOTER = f"""</main>
 </footer>
 <script src="config.js?v=7"></script>
 <script src="main.js?v=20"></script>
-<script src="forms.js?v=7"></script>
+<script src="forms.js?v=8"></script>
 </body>
 </html>
 """
@@ -379,10 +379,11 @@ f"""<div>
 {HONEYPOT}
 <p class="ap-form-group">Votre véhicule</p>
 <div class="ap-grid">
-<label class="ap-field"><span>Marque et modèle</span><input type="text" name="modele" required></label>
-<label class="ap-field"><span>Immatriculation</span><input type="text" name="plaque" placeholder="AB-123-CD" autocomplete="off"></label>
+<label class="ap-field"><span>Marque et modèle</span><input type="text" name="modele" required placeholder="Peugeot 208"></label>
+<label class="ap-field"><span>Finition</span><input type="text" name="finition" placeholder="Allure, GT Line…"></label>
 <label class="ap-field"><span>Année</span><input type="text" name="annee" inputmode="numeric"></label>
 <label class="ap-field"><span>Kilométrage</span><input type="text" name="kilometrage" inputmode="numeric" required></label>
+<label class="ap-field" style="grid-column:1/-1"><span>Immatriculation</span><input type="text" name="plaque" placeholder="AB-123-CD" autocomplete="off"></label>
 </div>
 <p class="ap-form-group">Vos coordonnées</p>
 <div class="ap-grid">

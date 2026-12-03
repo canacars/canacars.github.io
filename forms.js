@@ -26,6 +26,7 @@
       var subject = form.elements._subject;
       if (subject && form.getAttribute('data-subject')) {
         var model = form.elements.modele ? form.elements.modele.value : (form.elements.vehicule ? form.elements.vehicule.value : '');
+        if (model && form.elements.finition && form.elements.finition.value.trim()) model += ' ' + form.elements.finition.value.trim();
         subject.value = form.getAttribute('data-subject') + (model ? ' – ' + model : '');
       }
 

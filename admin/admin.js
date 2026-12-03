@@ -768,7 +768,7 @@
     f.type.value = 'depot-vente';
     syncBrandSelect(); fillModels(); fillYears(); fillVersions(); refresh();
     setDirty(true);
-    status($('#save-status'), 'ok', 'Annonce pré-remplie depuis le mandat n° ' + m.numero + ' : ajoutez les photos et la description, puis publiez.');
+    status($('#save-status'), 'ok', 'Annonce pré-remplie depuis le mandat ' + [m.marque, m.modele].filter(Boolean).join(' ') + ' : ajoutez les photos et la description, puis publiez.');
   }
   window.CANACARS_ADMIN = { api: api, el: el, $: $, $$: $$, fmtNum: fmtNum, int: int, txt: txt, status: status, go: go,
     annonceFromMandat: annonceFromMandat, annonces: function () { return all; }, loadAnnonces: loadList };

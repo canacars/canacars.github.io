@@ -67,7 +67,7 @@
   segment('#gm-filter', function (f) { mFilter = f; renderMandats(); });
   $('#gm-search').addEventListener('input', renderMandats);
   function loadMandats() {
-    $('#gm-rows').innerHTML = '<tr><td colspan="6" class="muted">Chargement…</td></tr>';
+    $('#gm-rows').innerHTML = '<tr><td colspan="5" class="muted">Chargement…</td></tr>';
     loadAll().then(renderMandats).catch(function (e) {
       $('#gm-rows').innerHTML = '';
       if (!setupError(e)) status($('#gm-status'), 'err', 'Chargement impossible : ' + e.message);
@@ -86,12 +86,11 @@
       var c = clientById(m.client_id);
       return [m.marque, m.modele, m.version, m.immatriculation, clientName(c), c && c.telephone].join(' ').toLowerCase().indexOf(q) !== -1;
     });
-    if (!list.length) { tb.appendChild(el('tr', {}, [el('td', { colspan: '6', class: 'muted', text: mandats.length ? 'Aucun mandat ne correspond.' : 'Aucun mandat pour le moment. Cliquez sur « Nouveau mandat ».' })])); return; }
+    if (!list.length) { tb.appendChild(el('tr', {}, [el('td', { colspan: '5', class: 'muted', text: mandats.length ? 'Aucun mandat ne correspond.' : 'Aucun mandat pour le moment. Cliquez sur « Nouveau mandat ».' })])); return; }
     list.forEach(function (m) {
       var fin = addMonths(m.date_debut, m.duree_mois), late = m.statut === 'en_cours' && fin < today();
       var st = STATUTS[m.statut] || STATUTS.en_cours;
       var tr = el('tr', { class: 'g-row' + (m.statut === 'en_cours' ? '' : ' is-sold') }, [
-        el('td', { text: 'n° ' + m.numero }),
         el('td', {}, [el('strong', { text: [m.marque, m.modele].filter(Boolean).join(' ') }), el('span', { class: 'g-sub', text: [m.immatriculation, m.km != null ? fmtNum(m.km) + ' km' : null].filter(Boolean).join(' · ') })]),
         el('td', { text: clientName(clientById(m.client_id)) }),
         el('td', { text: eur(m.prix_affiche) }),
@@ -389,7 +388,7 @@
   segment('#gc-filter', function (f) { cFilter = f; renderClients(); });
   $('#gc-search').addEventListener('input', renderClients);
   function loadClients() {
-    $('#gc-rows').innerHTML = '<tr><td colspan="6" class="muted">Chargement…</td></tr>';
+    $('#gc-rows').innerHTML = '<tr><td colspan="5" class="muted">Chargement…</td></tr>';
     loadAll().then(renderClients).catch(function (e) {
       $('#gc-rows').innerHTML = '';
       if (!setupError(e)) status($('#gc-status'), 'err', 'Chargement impossible : ' + e.message);
@@ -402,7 +401,7 @@
       return !q || [c.nom, c.prenom, c.societe, c.telephone, c.email, c.ville].join(' ').toLowerCase().indexOf(q) !== -1;
     });
     $('#gc-count').textContent = clients.length + ' fiche' + (clients.length > 1 ? 's' : '') + ' · données privées.';
-    if (!list.length) { tb.appendChild(el('tr', {}, [el('td', { colspan: '6', class: 'muted', text: clients.length ? 'Aucun client ne correspond.' : 'Aucun client pour le moment.' })])); return; }
+    if (!list.length) { tb.appendChild(el('tr', {}, [el('td', { colspan: '5', class: 'muted', text: clients.length ? 'Aucun client ne correspond.' : 'Aucun client pour le moment.' })])); return; }
     list.forEach(function (c) {
       var n = mandats.filter(function (m) { return m.client_id === c.id; }).length;
       var tr = el('tr', { class: 'g-row' }, [
@@ -524,7 +523,7 @@
     var fin = addMonths(m.date_debut, m.duree_mois);
     return '<article class="doc">' +
       '<header class="doc-head"><div><strong class="doc-brand">' + SOCIETE.nom + '</strong><br>' + esc(SOCIETE.forme + ' · SIREN ' + SOCIETE.siren) + '<br>' + esc(SOCIETE.adresse) + '<br>' + esc(SOCIETE.tel + ' · ' + SOCIETE.email) + '</div>' +
-      '<div class="doc-ref">Mandat de vente n° ' + m.numero + '<br>Établi le ' + frDate(m.date_debut) + '</div></header>' +
+      '<div class="doc-ref">Établi le ' + frDate(m.date_debut) + '</div></header>' +
       '<h1>Mandat de vente sans exclusivité — dépôt-vente</h1>' +
       '<h2>Entre les soussignés</h2>' +
       '<p><strong>Le mandant (vendeur) :</strong> ' + esc([c.civilite, c.prenom, (c.nom || '')].filter(Boolean).join(' ')) + (c.societe ? ', ' + esc(c.societe) + (c.siret ? ' (SIRET ' + esc(c.siret) + ')' : '') : '') +

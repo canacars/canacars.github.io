@@ -211,7 +211,8 @@ body.admin.apple { background: #F5F5F7; }
   body.printing > *:not(#print-area) { display: none !important; }
   body.printing #print-area { display: block; }
   body.printing { background: #fff !important; }
-  @page { size: A4; margin: 14mm; }
+  @page { size: A4; margin: 0; }
+  body.printing #print-area .doc:not(.mv) { padding: 14mm; }
 }
 .doc { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; font-size: 10.5pt; line-height: 1.45; }
 .doc-head { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px solid #C8102E; padding-bottom: 10px; margin-bottom: 14px; font-size: 9pt; }
@@ -239,7 +240,7 @@ body.admin.apple { background: #F5F5F7; }
 .pb-perks { font-size: 16pt; margin-top: 8mm; }
 .pb-foot { font-size: 16pt; font-weight: 700; margin-top: 8mm; }
 @media print { body.printing #print-area.landscape { } }
-@page paysage { size: A4 landscape; margin: 10mm; }
+@page paysage { size: A4 landscape; margin: 0; }
 #print-area.landscape { page: paysage; }
 .g-setup[hidden], .panel[hidden] { display: none; }
 
@@ -258,7 +259,7 @@ body.admin.apple { background: #F5F5F7; }
 /* Mandat de vente — style du site (police SF Pro / système, épuré), 2 pages A4 */
 .mv { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Manrope", Arial, sans-serif; color: #1D1D1F; font-size: 8.6pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; letter-spacing: -0.005em; }
 .mv p { margin: 0; }
-.mv-page { min-height: 265mm; display: flex; flex-direction: column; gap: 10px; break-after: page; page-break-after: always; }
+.mv-page { box-sizing: border-box; height: 296mm; overflow: hidden; padding: 14mm 14mm 10mm; min-height: 0; display: flex; flex-direction: column; gap: 10px; break-after: page; page-break-after: always; }
 .mv-page:last-child { break-after: auto; page-break-after: auto; }
 .mv-head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 12px; border-bottom: 1px solid #D2D2D7; margin-bottom: 4px; }
 .mv-logo { display: flex; align-items: center; gap: 7px; font-size: 15pt; font-weight: 700; letter-spacing: .06em; }

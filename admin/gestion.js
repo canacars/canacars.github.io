@@ -380,8 +380,8 @@
     if (m.annonce_id) { window.open('../vehicule.html?id=' + encodeURIComponent(m.annonce_id), '_blank', 'noopener'); return; }
     A.annonceFromMandat(m);
   });
-  $('#ga-mandat').addEventListener('click', function () { var m = currentM(); if (m) printDoc(mandatHTML(m, clientById(m.client_id))); });
-  $('#ga-parebrise').addEventListener('click', function () { var m = currentM(); if (m) printDoc(parebriseHTML(m), 'landscape'); });
+  $('#ga-mandat').addEventListener('click', function () { var m = currentM(); if (m) printDoc(mandatHTML(m, clientById(m.client_id)), null, 'Mandat de vente - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' ')); });
+  $('#ga-parebrise').addEventListener('click', function () { var m = currentM(); if (m) printDoc(parebriseHTML(m), 'landscape', 'Fiche pare-brise - ' + [m.marque, m.modele].filter(Boolean).join(' ')); });
 
   /* ---------- clients ---------- */
   var cFilter = 'tous';
@@ -508,12 +508,13 @@
   })();
 
   /* ---------- impression ---------- */
-  function printDoc(html, orientation) {
-    var area = $('#print-area');
+  function printDoc(html, orientation, filename) {
+    var area = $('#print-area'), oldTitle = document.title;
+    if (filename) document.title = filename; // nom proposé pour le fichier PDF
     area.innerHTML = html;
     area.className = orientation === 'landscape' ? 'landscape' : '';
     document.body.classList.add('printing');
-    var done = function () { document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+    var done = function () { document.body.classList.remove('printing'); document.title = oldTitle; window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
     setTimeout(function () { window.print(); setTimeout(done, 1000); }, 50);
   }

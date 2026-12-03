@@ -231,7 +231,7 @@
       var m = id ? mandats.filter(function (x) { return x.id === id; })[0] : null;
       editingM = m ? m.id : null;
       fillClientSelect(m ? m.client_id : presetClient);
-      $('#gmf-title').textContent = m ? 'Mandat n° ' + m.numero + ' · ' + [m.marque, m.modele].filter(Boolean).join(' ') : 'Nouveau mandat';
+      $('#gmf-title').textContent = m ? [m.marque, m.modele].filter(Boolean).join(' ') : 'Nouveau mandat';
       var f = mf.elements;
       if (m) {
         ['marque', 'modele', 'version', 'annee', 'immatriculation', 'vin', 'date_mec', 'km', 'energie', 'boite', 'couleur', 'ct_date', 'net_vendeur', 'prix_affiche', 'commission', 'frais_diffusion', 'date_debut', 'duree_mois', 'statut', 'date_vente', 'notes']
@@ -357,7 +357,7 @@
       editingM = m.id;
       return loadAll().then(function () {
         var fresh = mandats.filter(function (x) { return x.id === m.id; })[0] || m;
-        $('#gmf-title').textContent = 'Mandat n° ' + fresh.numero + ' · ' + [fresh.marque, fresh.modele].filter(Boolean).join(' ');
+        $('#gmf-title').textContent = [fresh.marque, fresh.modele].filter(Boolean).join(' ');
         updateActions(fresh);
       });
     }).catch(function (e2) { if (!setupError(e2)) status(st, 'err', 'Enregistrement impossible : ' + e2.message); })

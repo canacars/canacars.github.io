@@ -333,7 +333,7 @@
         var g = el('optgroup', { label: e[0] + ' \u00b7 ' + e[2] + ' \u00b7 ' + e[3] + (e[4] ? ' (' + e[4] + ')' : '') });
         (trims.length ? trims : ['']).forEach(function (t) {
           versionList.push({ engine: e, trim: t });
-          g.appendChild(el('option', { value: String(versionList.length - 1), text: (shortEngine(e) + ' ' + t).trim() }));
+          g.appendChild(el('option', { value: String(versionList.length - 1), text: (shortEngine(e) + ' ' + t).trim() + ' \u00b7 ' + e[1] + ' ch \u00b7 ' + e[2] }));
         });
         versionSelect.appendChild(g);
       });

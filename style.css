@@ -1,6 +1,6 @@
 /* ==========================================================================
    CANACARS — feuille de style unique
-   Couleurs : rouge #C8102E, noir #0B0B0C, blanc. Polices : Archivo (titres), Inter (texte).
+   Couleurs : rouge #C8102E, noir #0B0B0C, blanc. Police : Manrope (titres et texte).
    ========================================================================== */
 
 :root {
@@ -19,8 +19,8 @@
   --line-dark: #2A2A2E;
   --radius: 10px;
   --max: 1240px;
-  --font-title: "Archivo", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-title: "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
 }
 
 /* ---------- BASE ---------- */
@@ -242,32 +242,6 @@ p { margin: 0; }
 .form-status.err { display: block; background: #FDECEE; color: #8A0F22; }
 .form-card.dark .form-status.ok { background: #14532D; color: var(--white); }
 
-/* ---------- FICHE VÉHICULE ---------- */
-.breadcrumb { font-size: 14px; color: var(--grey-500); padding: 24px 0; }
-.breadcrumb a { color: var(--grey-500); }
-.product-top { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
-.gallery { flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.gallery-main { aspect-ratio: 16 / 10; background: var(--grey-100); border-radius: 12px; overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; color: var(--grey-500); }
-.gallery-main img { width: 100%; height: 100%; object-fit: cover; }
-.gallery-count { position: absolute; bottom: 14px; right: 14px; background: var(--white); color: var(--black); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; }
-.gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--black); font-size: 20px; cursor: pointer; }
-.gallery-nav.prev { left: 12px; } .gallery-nav.next { right: 12px; }
-.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 10px; }
-.thumbs button { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; aspect-ratio: 4 / 3; background: var(--grey-100); }
-.thumbs button[aria-current="true"] { border-color: var(--red); }
-.thumbs img { width: 100%; height: 100%; object-fit: cover; }
-.buy-box { flex: 2 1 380px; min-width: 0; border: 1px solid #E4E4E7; border-radius: 12px; padding: 32px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 96px; }
-.buy-box h1 { font-size: 32px; font-weight: 700; line-height: 1.1; }
-.price-big { font-family: var(--font-title); font-size: 40px; font-weight: 700; color: var(--red); }
-.spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #E4E4E7; border: 1px solid #E4E4E7; border-radius: 8px; overflow: hidden; }
-.spec-grid div { background: var(--white); padding: 14px; display: flex; flex-direction: column; gap: 2px; }
-.spec-grid span { font-size: 12px; color: var(--grey-500); text-transform: uppercase; letter-spacing: 0.08em; }
-.spec-grid strong { font-weight: 600; }
-.buy-actions { display: flex; flex-direction: column; gap: 10px; }
-.buy-perks { margin: 0; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--grey-200); display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--grey-600); }
-.buy-perks li::before { content: "✓ "; color: var(--red); font-weight: 700; }
-@media (max-width: 960px) { .buy-box { position: static; } }
-
 .product-details { display: flex; flex-wrap: wrap; gap: 48px; padding: 72px 0 0; }
 .product-main { flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px; }
 .product-main h2 { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
@@ -331,3 +305,88 @@ p { margin: 0; }
 
 .flex-center { display: flex; justify-content: center; }
 .mt-48 { margin-top: 48px; }
+
+/* ==========================================================================
+   TYPO MANROPE — titres plus fins, esprit moderne
+   ========================================================================== */
+h1, h2, h3 { letter-spacing: -0.02em; }
+.hero h1, .page-hero h1, .section-title, .legal h1, .faq h2, .estimate-band h2, .experience h2, .offer h3 { font-weight: 500; }
+.feature h3, .steps h3, .entry-card strong, .compare thead th, .legal h2 { font-weight: 600; }
+.logo-text { font-weight: 800; letter-spacing: 0.06em; }
+.big-number { font-weight: 300; }
+.light-title { font-family: var(--font-title); font-size: 40px; font-weight: 300; letter-spacing: -0.03em; margin-bottom: 36px; }
+.label-caps { display: block; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--grey-500); font-family: var(--font-body); }
+@media (max-width: 720px) { .light-title { font-size: 30px; } }
+
+/* ---------- FICHE VÉHICULE ---------- */
+.breadcrumb { font-size: 14px; color: var(--grey-500); padding: 24px 0; }
+.breadcrumb a { color: var(--grey-500); }
+.product-top { display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+.gallery { flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.gallery-main { aspect-ratio: 4 / 3; background: var(--grey-100); border-radius: 22px; overflow: hidden; position: relative; }
+.gallery-photo { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
+.gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-main .badge { top: 16px; left: 16px; }
+.gallery-open { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; font-weight: 500; background: rgba(255,255,255,.94); color: var(--black); border: 0; border-radius: 12px; padding: 10px 16px; cursor: pointer; min-height: 44px; }
+.gallery-open:hover { background: var(--white); }
+.gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: var(--black); font-size: 22px; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.gallery-main:hover .gallery-nav, .gallery-nav:focus-visible { opacity: 1; }
+@media (hover: none) { .gallery-nav { opacity: 1; } }
+.gallery-nav.prev { left: 14px; } .gallery-nav.next { right: 14px; }
+.thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.thumbs:empty { display: none; }
+.thumbs button { position: relative; padding: 0; border: 2px solid transparent; border-radius: 14px; overflow: hidden; cursor: pointer; aspect-ratio: 4 / 3; background: var(--grey-100); }
+.thumbs button[aria-current="true"] { border-color: var(--black); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs .more { position: absolute; inset: 0; background: rgba(11,11,12,.55); color: var(--white); font-size: 20px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+
+.buy-box { flex: 2 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.p-brand { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #55555B; }
+.p-title { font-size: 38px; font-weight: 400; line-height: 1.22; letter-spacing: -0.02em; padding-bottom: 28px; border-bottom: 1px solid var(--grey-200); }
+.p-version { color: #6B6B72; font-weight: 300; }
+.spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; padding-bottom: 28px; border-bottom: 1px solid var(--grey-200); }
+.spec-grid div { display: flex; flex-direction: column; gap: 6px; }
+.spec-grid span { font-size: 12px; font-weight: 500; color: var(--grey-500); text-transform: uppercase; letter-spacing: 0.2em; }
+.spec-grid strong { font-size: 22px; font-weight: 400; }
+.status-pill { align-self: flex-start; font-size: 14px; font-weight: 500; color: #15803D; background: #F0FAF3; border: 1px solid #BBE5C8; border-radius: 999px; padding: 8px 18px; }
+.price-card { border: 1px solid var(--grey-200); border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 1px 3px rgba(0,0,0,.03); }
+.price-big { font-family: var(--font-title); font-size: 46px; font-weight: 500; letter-spacing: -0.03em; color: var(--black); line-height: 1.15; margin-top: 6px; }
+.p-ref { font-size: 13px; color: var(--grey-500); }
+.buy-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.btn-pill { border-radius: 16px; min-height: 58px; font-size: 16px; font-weight: 500; }
+.btn-grey { background: #5A5A60; color: var(--white); }
+.btn-grey:hover { background: #46464B; color: var(--white); }
+.buy-perks { margin: 14px 0 0; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--grey-200); display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--grey-600); }
+.buy-perks li::before { content: "✓ "; color: var(--red); font-weight: 700; }
+.product-main section h2.label-caps { font-size: 13px; font-weight: 500; letter-spacing: 0.24em; margin-bottom: 20px; }
+.faq summary { font-weight: 500; }
+.product-main { gap: 64px; }
+.desc-text { font-size: 16px; line-height: 1.75; color: #3A3A40; }
+@media (max-width: 720px) { .p-title { font-size: 28px; } .price-big { font-size: 38px; } .price-card { padding: 24px; } .thumbs { gap: 8px; } }
+
+/* Galerie plein écran */
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(11,11,12,.96); display: flex; align-items: center; justify-content: center; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: calc(100% - 140px); max-height: calc(100% - 120px); object-fit: contain; border-radius: 8px; }
+.lb-close, .lb-nav { position: absolute; border: 0; background: rgba(255,255,255,.12); color: var(--white); border-radius: 50%; width: 52px; height: 52px; font-size: 28px; cursor: pointer; }
+.lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,.24); }
+.lb-close { top: 20px; right: 20px; }
+.lb-nav.prev { left: 20px; } .lb-nav.next { right: 20px; }
+.lb-count { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); color: #C9C9CE; font-size: 14px; }
+@media (max-width: 720px) { .lightbox img { max-width: 100%; } .lb-nav { top: auto; bottom: 16px; } .lb-nav.prev { left: 16px; } .lb-nav.next { right: 16px; } }
+
+/* Cartes véhicules (style fiche) */
+.similar-band { background: #F6F6F8; padding: 80px 0; margin-top: 96px; }
+.cars-grid-4 { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.car-card { background: var(--white); border: 1px solid #E8E8EC; border-radius: 20px; overflow: hidden; gap: 0; transition: box-shadow .2s, transform .2s; }
+.car-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,.08); transform: translateY(-2px); }
+.car-photo { border-radius: 0; aspect-ratio: 4 / 3; }
+.car-info { padding: 20px 24px 24px; gap: 6px; }
+.car-name { font-size: 17px; font-weight: 600; letter-spacing: 0; text-transform: uppercase; }
+.car-name .car-model { text-transform: none; }
+.car-version { display: block; font-size: 14px; color: var(--grey-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.car-line { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--grey-500); margin-top: 8px; }
+.car-price { font-size: 19px; font-weight: 700; margin-top: 12px; }
+.btn-pill.btn-outline { border-color: var(--grey-300); }
+.btn-pill.btn-outline:hover { border-color: var(--black); background: transparent; color: var(--black); }
+.btn-pill svg { flex-shrink: 0; }

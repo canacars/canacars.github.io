@@ -68,14 +68,14 @@
   }
 
   /* ---------- 4. CARTE VÉHICULE ---------- */
+  function versionText(v) { return [v.motorisation, v.version].filter(Boolean).join(' '); }
   function card(v) {
     return el('a', { class: 'car-card', href: 'vehicule.html?id=' + encodeURIComponent(v.id) }, [
       el('span', { class: 'car-photo' }, [photoOrPlaceholder(v, 0), badgeFor(v)]),
       el('span', { class: 'car-info' }, [
-        el('span', {}, [
-          el('span', { class: 'car-name', text: title(v) }),
-          el('span', { class: 'car-meta', text: meta(v) })
-        ]),
+        el('span', { class: 'car-name' }, [document.createTextNode(v.marque + ' '), el('span', { class: 'car-model', text: v.modele })]),
+        el('span', { class: 'car-version', text: versionText(v) || [v.energie, v.boite].filter(Boolean).join(' · ') }),
+        el('span', { class: 'car-line' }, [el('span', { text: fmtKm(v) || '' }), el('span', { text: v.annee ? String(v.annee) : '' })]),
         el('span', { class: 'car-price', text: fmtPrice(v) })
       ])
     ]);
@@ -192,6 +192,7 @@
       var v = list.filter(function (x) { return x.id === id; })[0];
       if (!v) {
         product.innerHTML = '';
+        document.querySelectorAll('.similar-band, .faq').forEach(function (n) { (n.closest('section') || n).hidden = true; });
         product.appendChild(el('div', { class: 'empty-state' }, [
           el('p', { text: 'Ce véhicule n’est plus disponible. ' }),
           el('a', { href: 'vehicules.html', text: 'Voir tous nos véhicules' })
@@ -208,10 +209,14 @@
   }
   function fillProduct(v, list) {
     document.title = title(v) + ' ' + (v.annee || '') + ' – CANACARS';
-    setText('[data-p="title"]', title(v));
+    setText('[data-p="brand"]', v.marque);
+    setText('[data-p="title"]', v.modele);
     setText('[data-p="crumb"]', title(v));
-    setText('[data-p="version"]', [v.version, v.motorisation, v.couleur].filter(Boolean).join(' · '));
+    var vt = [versionText(v), v.couleur ? 'coloris ' + v.couleur.toLowerCase() : null, fmtKm(v)].filter(Boolean).join(', ');
+    setText('[data-p="version"]', vt);
     setText('[data-p="price"]', fmtPrice(v));
+    setText('[data-p="ref"]', 'Réf. ' + v.id);
+    setText('[data-p="faq-dispo"]', 'Le véhicule ' + title(v) + ' ' + (v.annee || '') + ' est-il toujours disponible ?');
     setText('[data-p="desc"]', v.description || '');
     var vehInput = document.querySelector('input[name="vehicule"]');
     if (vehInput) vehInput.value = title(v) + ' ' + (v.annee || '') + ', ' + (fmtKm(v) || '') + ' (réf. ' + v.id + ')';
@@ -221,7 +226,7 @@
     // Infos clés
     var specs = [
       ['Année', v.annee], ['Kilométrage', fmtKm(v)], ['Énergie', v.energie],
-      ['Boîte', v.boite], ['Puissance', v.puissance_ch ? v.puissance_ch + ' ch' : null], ['Crit’Air', v.critair]
+      ['Boîte', v.boite === 'Automatique' ? 'Boîte automatique' : v.boite === 'Manuelle' ? 'Boîte manuelle' : v.boite]
     ].filter(function (s) { return s[1]; });
     var grid = document.querySelector('[data-p="specs"]');
     specs.forEach(function (s) {
@@ -241,7 +246,7 @@
 
     // Caractéristiques
     var rows = [
-      ['Motorisation', v.motorisation], ['Première mise en circulation', v.mise_en_circulation], ['Carrosserie', [v.carrosserie, v.portes ? v.portes + ' portes' : null].filter(Boolean).join(' · ')],
+      ['Motorisation', v.motorisation], ['Finition', v.version], ['Puissance', v.puissance_ch ? v.puissance_ch + ' ch' : null], ['Crit’Air', v.critair], ['Première mise en circulation', v.mise_en_circulation], ['Carrosserie', [v.carrosserie, v.portes ? v.portes + ' portes' : null].filter(Boolean).join(' · ')],
       ['Couleur', v.couleur], ['Puissance fiscale', v.puissance_fiscale ? v.puissance_fiscale + ' CV' : null],
       ['Places', v.places], ['Référence', v.id]
     ].filter(function (r) { return r[1]; });
@@ -264,27 +269,70 @@
     var current = 0;
     var holder = document.querySelector('[data-p="photo"]');
     var count = document.querySelector('.gallery-count');
+    var openBtn = document.querySelector('.gallery-open');
     var thumbs = document.querySelector('.thumbs');
+    var lb = document.getElementById('lightbox');
+    var lbImg = lb.querySelector('img');
+    var lbCount = lb.querySelector('.lb-count');
+    var lastFocus = null;
     function show(i) {
       current = (i + photos.length) % photos.length;
       holder.innerHTML = '';
       holder.appendChild(photoOrPlaceholder(v, current));
-      count.textContent = (current + 1) + ' / ' + photos.length;
       thumbs.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-current', j === current ? 'true' : 'false'); });
+      if (!lb.hidden) lbShow();
+    }
+    function lbShow() {
+      lbImg.src = photos[current];
+      lbImg.alt = title(v) + ' – photo ' + (current + 1);
+      lbCount.textContent = (current + 1) + ' / ' + photos.length;
+    }
+    function openLb(i) {
+      if (i != null) current = i;
+      lastFocus = document.activeElement;
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      lbShow();
+      lb.querySelector('.lb-close').focus();
+    }
+    function closeLb() {
+      lb.hidden = true;
+      document.body.style.overflow = '';
+      show(current);
+      if (lastFocus) lastFocus.focus();
     }
     if (photos.length) {
-      photos.forEach(function (src, i) {
-        var b = el('button', { type: 'button', 'aria-label': 'Afficher la photo ' + (i + 1) }, [el('img', { src: src, alt: '', loading: 'lazy' })]);
-        b.addEventListener('click', function () { show(i); });
+      var MAX = 5;
+      photos.slice(0, MAX).forEach(function (src, i) {
+        var kids = [el('img', { src: src, alt: '', loading: 'lazy' })];
+        var extra = photos.length - MAX;
+        var isMore = i === MAX - 1 && extra > 0;
+        if (isMore) kids.push(el('span', { class: 'more', text: '+' + (extra + 1) }));
+        var b = el('button', { type: 'button', 'aria-label': isMore ? 'Voir les ' + photos.length + ' photos' : 'Afficher la photo ' + (i + 1) }, kids);
+        b.addEventListener('click', function () { if (isMore) openLb(i); else show(i); });
         thumbs.appendChild(b);
       });
+      count.textContent = 'Voir la galerie · ' + photos.length;
+      openBtn.addEventListener('click', function () { openLb(); });
+      holder.addEventListener('click', function () { openLb(); });
       document.querySelector('.gallery-nav.prev').addEventListener('click', function () { show(current - 1); });
       document.querySelector('.gallery-nav.next').addEventListener('click', function () { show(current + 1); });
+      lb.querySelector('.lb-close').addEventListener('click', closeLb);
+      lb.querySelector('.lb-nav.prev').addEventListener('click', function () { current = (current - 1 + photos.length) % photos.length; lbShow(); });
+      lb.querySelector('.lb-nav.next').addEventListener('click', function () { current = (current + 1) % photos.length; lbShow(); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') { current = (current - 1 + photos.length) % photos.length; lbShow(); }
+        else if (e.key === 'ArrowRight') { current = (current + 1) % photos.length; lbShow(); }
+      });
+      if (photos.length < 2) document.querySelectorAll('.gallery-nav').forEach(function (b) { b.hidden = true; });
       show(0);
     } else {
       holder.appendChild(photoOrPlaceholder(v, 0));
-      holder.appendChild(el('span', { class: 'sr-only', text: 'Photos bientôt disponibles' }));
-      count.textContent = 'Photos à venir';
+      holder.style.cursor = 'default';
+      openBtn.hidden = true;
       document.querySelectorAll('.gallery-nav').forEach(function (b) { b.hidden = true; });
     }
 
@@ -292,7 +340,7 @@
     var sim = document.getElementById('similar-cars');
     var others = list.filter(function (x) { return x.id !== v.id; })
       .sort(function (a, b) { return (a.carrosserie === v.carrosserie ? -1 : 0) - (b.carrosserie === v.carrosserie ? -1 : 0); })
-      .slice(0, 3);
+      .slice(0, 4);
     if (others.length) renderGrid(sim, others); else sim.closest('section').hidden = true;
   }
 })();

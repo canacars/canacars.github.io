@@ -32,8 +32,8 @@ def head(title, desc):
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -87,7 +87,7 @@ FOOTER = f"""</main>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
 <script src="config.js?v=7"></script>
-<script src="main.js?v=14"></script>
+<script src="main.js?v=15"></script>
 <script src="forms.js?v=7"></script>
 </body>
 </html>
@@ -259,34 +259,40 @@ f"""<div class="container" id="product">
 <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / <a href="vehicules.html">Nos véhicules</a> / <span data-p="crumb">…</span></nav>
 <div class="product-top">
 <div class="gallery">
-<div class="gallery-main"><div data-p="photo" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div>
+<div class="gallery-main"><div data-p="photo" class="gallery-photo"></div>
 <button class="gallery-nav prev" type="button" aria-label="Photo précédente">‹</button>
 <button class="gallery-nav next" type="button" aria-label="Photo suivante">›</button>
-<span class="gallery-count"></span></div>
+<button class="gallery-open" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="gallery-count">Voir la galerie</span></button></div>
 <div class="thumbs"></div>
 </div>
 <aside class="buy-box">
-<div><h1 data-p="title">…</h1><p class="muted" data-p="version"></p></div>
-<div><span class="price-big" data-p="price"></span></div>
+<p class="p-brand" data-p="brand"></p>
+<h1 class="p-title"><span data-p="title">…</span> <span class="p-version" data-p="version"></span></h1>
 <div class="spec-grid" data-p="specs"></div>
+<span class="status-pill">Disponible</span>
+<div class="price-card">
+<span class="label-caps">Prix de vente</span>
+<span class="price-big" data-p="price"></span>
+<span class="p-ref" data-p="ref"></span>
 <div class="buy-actions">
-<a class="btn btn-red" href="#demande">Réserver un essai</a>
-<a class="btn btn-black" href="contact.html">Appeler : {PHONE}</a>
-<a class="btn btn-outline" href="contact.html">Faire estimer ma reprise</a>
+<a class="btn btn-pill btn-black" href="#demande">Demander un essai</a>
+<a class="btn btn-pill btn-grey" href="vendre.html#reprise">Faire estimer ma reprise</a>
+<a class="btn btn-pill btn-outline" href="contact.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6 6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{PHONE}</a>
 </div>
-<ul class="buy-perks"><li>Garantie 6 mois incluse</li><li>Carte grise réalisée par nos soins</li><li>Livraison possible</li><li>Véhicule visible à Villejuif (94)</li></ul>
+<ul class="buy-perks"><li>Garantie 6 mois incluse</li><li>Carte grise réalisée par nos soins</li><li>Livraison possible</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
+</div>
 </aside>
 </div>
 <div class="product-details">
 <div class="product-main">
-<section><h2>Le mot du vendeur</h2><p class="desc-text" data-p="desc"></p></section>
-<section><h2>Historique et entretien</h2><div class="history-grid" data-p="history"></div></section>
-<section><h2>Caractéristiques</h2><table class="spec-table"><tbody data-p="table"></tbody></table></section>
-<section><h2>Équipements</h2><ul class="equip" data-p="equip"></ul></section>
+<section><h2 class="label-caps">Description du véhicule</h2><p class="desc-text" data-p="desc"></p></section>
+<section><h2 class="label-caps">Historique et entretien</h2><div class="history-grid" data-p="history"></div></section>
+<section><h2 class="label-caps">Caractéristiques</h2><table class="spec-table"><tbody data-p="table"></tbody></table></section>
+<section><h2 class="label-caps">Équipements</h2><ul class="equip" data-p="equip"></ul></section>
 </div>
 <div class="product-aside">
 <form class="form-card dark" id="demande" data-form="vehicule" data-subject="Demande d'essai" aria-label="Demande d'essai sur ce véhicule">
-<h2 style="font-size:24px;font-weight: 700">Ce véhicule vous intéresse ?</h2>
+<h2 style="font-size:24px;font-weight:500">Ce véhicule vous intéresse ?</h2>
 <p style="font-size:14px;color:var(--grey-on-dark)">Laissez vos coordonnées : nous vous rappelons pour organiser un essai.</p>
 <input type="hidden" name="_subject" value="Demande d'essai">
 <input type="hidden" name="vehicule" value="">
@@ -303,7 +309,22 @@ f"""<div class="container" id="product">
 </form>
 </div>
 </div>
-<section class="section"><h2 class="section-title" style="font-size:32px;margin-bottom:28px">Véhicules similaires</h2><div class="cars-grid" id="similar-cars"></div></section>
+</div>
+<section class="similar-band"><div class="container"><h2 class="light-title">Ces véhicules pourraient vous intéresser</h2><div class="cars-grid cars-grid-4" id="similar-cars"></div></div></section>
+<section class="section"><div class="container faq">
+<h2 class="light-title">Questions fréquentes</h2>
+<details><summary data-p="faq-dispo">Ce véhicule est-il toujours disponible ?</summary><p>Oui, tant que l'annonce est en ligne : elle est retirée dès la vente. Appelez-nous au {PHONE} ou demandez un essai ci-dessus pour le réserver.</p></details>
+<details><summary>Puis-je l'essayer avant d'acheter ?</summary><p>Oui, sur rendez-vous à Villejuif (94). Prévoyez votre permis de conduire.</p></details>
+<details><summary>Quelle garantie est incluse ?</summary><p>Tous nos véhicules sont vendus avec une garantie de 6 mois, incluse dans le prix affiché.</p></details>
+<details><summary>Reprenez-vous mon véhicule actuel ?</summary><p>Oui. Nous l'estimons gratuitement et déduisons la reprise du prix d'achat. Vous pouvez aussi nous le confier en dépôt-vente.</p></details>
+<details><summary>Vous occupez-vous de la carte grise et de la livraison ?</summary><p>Oui, nous réalisons la carte grise à votre nom et pouvons livrer le véhicule chez vous.</p></details>
+</div></section>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galerie photos">
+<button class="lb-close" type="button" aria-label="Fermer">×</button>
+<button class="lb-nav prev" type="button" aria-label="Photo précédente">‹</button>
+<img alt="">
+<button class="lb-nav next" type="button" aria-label="Photo suivante">›</button>
+<span class="lb-count"></span>
 </div>
 """)
 
@@ -462,6 +483,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=7"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=8"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

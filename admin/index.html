@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=8">
-<link rel="stylesheet" href="admin.css?v=8">
+<link rel="stylesheet" href="../style.css?v=9">
+<link rel="stylesheet" href="admin.css?v=9">
 </head>
 <body class="admin">
 
@@ -83,8 +83,8 @@
 <section class="panel">
 <h2>1. Informations</h2>
 <div class="form-grid">
-<label class="field">Marque *<input name="marque" required list="marques"></label>
-<label class="field">Modèle *<input name="modele" required></label>
+<label class="field">Marque *<input name="marque" required list="marques" autocomplete="off"></label>
+<label class="field">Modèle *<input name="modele" required list="modeles" autocomplete="off" placeholder="Choisissez d'abord la marque"></label>
 <label class="field">Finition / version<input name="version" placeholder="Ex. Pro Performance 58 kWh"></label>
 <label class="field">Année<input name="annee" inputmode="numeric" placeholder="2021"></label>
 <label class="field">Kilométrage<input name="km" inputmode="numeric" placeholder="46 000"></label>
@@ -100,7 +100,8 @@
 <label class="field">Places<input name="places" inputmode="numeric"></label>
 <label class="field">Crit'Air<input name="critair"></label>
 </div>
-<datalist id="marques"><option>Audi</option><option>BMW</option><option>Citroën</option><option>Dacia</option><option>DS</option><option>Fiat</option><option>Ford</option><option>Hyundai</option><option>Kia</option><option>Mercedes-Benz</option><option>Mini</option><option>Nissan</option><option>Opel</option><option>Peugeot</option><option>Renault</option><option>Seat</option><option>Skoda</option><option>Tesla</option><option>Toyota</option><option>Volkswagen</option><option>Volvo</option></datalist>
+<datalist id="marques"></datalist>
+<datalist id="modeles"></datalist>
 <fieldset class="radio-chips"><legend>Type d'annonce</legend>
 <label><input type="radio" name="type" value="stock" checked><span>Stock CANACARS</span></label>
 <label><input type="radio" name="type" value="depot-vente"><span>Dépôt-vente</span></label>
@@ -164,7 +165,8 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=8"></script>
-<script src="admin.js?v=8"></script>
+<script src="../config.js?v=9"></script>
+<script src="modeles.js?v=9"></script>
+<script src="admin.js?v=9"></script>
 </body>
 </html>

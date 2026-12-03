@@ -218,6 +218,7 @@
         status($('#save-status'), 'ok', 'Brouillon récupéré : vérifiez puis cliquez sur « Publier l\u2019annonce ».');
       }
     }
+    fillModels();
     renderPhotos(); refresh();
     dirty = false; $('#unsaved').hidden = true;
   }
@@ -266,6 +267,34 @@
       todo.appendChild(el('li', { class: t[1] ? 'done' : '', text: t[0] + (t[0].indexOf('Photos') === 0 ? ' : ' + photos.length : '') }));
     });
   }
+  /* Marques et modèles proposés */
+  var MODELES = window.CANACARS_MODELES || {};
+  (function () {
+    var dl = $('#marques');
+    Object.keys(MODELES).sort(function (a, b) { return a.localeCompare(b, 'fr'); })
+      .forEach(function (m) { dl.appendChild(el('option', { value: m })); });
+  })();
+  function brandKey(v) {
+    var n = (v || '').trim().toLowerCase();
+    return Object.keys(MODELES).filter(function (k) { return k.toLowerCase() === n; })[0];
+  }
+  function fillModels() {
+    var key = brandKey(form.elements.marque.value), dl = $('#modeles');
+    dl.innerHTML = '';
+    if (key) {
+      if (form.elements.marque.value !== key) form.elements.marque.value = key; // casse normalisée
+      MODELES[key].forEach(function (m) { dl.appendChild(el('option', { value: m })); });
+      form.elements.modele.placeholder = 'Ex. ' + MODELES[key].slice(0, 3).join(', ') + '…';
+    } else {
+      form.elements.modele.placeholder = 'Choisissez d\u2019abord la marque';
+    }
+  }
+  form.elements.marque.addEventListener('input', fillModels);
+  form.elements.marque.addEventListener('change', function () {
+    fillModels();
+    if (brandKey(form.elements.marque.value) && !form.elements.modele.value) form.elements.modele.focus();
+  });
+
   form.addEventListener('input', function () { refresh(); setDirty(true); });
   form.addEventListener('change', function () { refresh(); setDirty(true); });
 

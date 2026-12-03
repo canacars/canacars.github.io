@@ -409,3 +409,18 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   .product-right .buy-box { grid-area: buy; }
   .product-right .form-card { grid-area: form; }
 }
+
+/* ---------- ACCUEIL : grande couverture plein écran ---------- */
+.cover { position: relative; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); padding: 96px 24px;
+  background: linear-gradient(rgba(11,11,12,.62), rgba(11,11,12,.72)), url("images/hero.jpg") center / cover no-repeat, radial-gradient(ellipse at 50% 30%, #2A2A2E 0%, #0B0B0C 70%); }
+.cover-inner { max-width: 1200px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.cover h1 { font-size: clamp(40px, 7.2vw, 112px); font-weight: 300; line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; }
+.cover-lead { font-size: clamp(16px, 1.6vw, 22px); font-weight: 300; color: #E4E4E7; max-width: 720px; margin: 0; }
+.cover-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 12px; }
+.btn-cover { display: inline-flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 400; color: var(--white); text-decoration: none; padding: 18px 34px; border-radius: 999px; min-height: 56px; min-width: 200px; justify-content: center; transition: background .2s, border-color .2s; }
+.btn-cover:hover { color: var(--white); }
+.btn-cover-fill { background: rgba(120,120,126,.55); backdrop-filter: blur(6px); border: 1px solid transparent; }
+.btn-cover-fill:hover { background: var(--red); }
+.btn-cover-line { border: 1px solid rgba(255,255,255,.6); }
+.btn-cover-line:hover { background: rgba(255,255,255,.12); border-color: var(--white); }
+@media (max-width: 600px) { .btn-cover { min-width: 0; flex: 1 1 140px; padding: 16px 20px; } }

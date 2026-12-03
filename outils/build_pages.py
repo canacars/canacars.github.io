@@ -33,7 +33,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -101,22 +101,13 @@ pages = {}
 # ---------------------------------------------------------------- ACCUEIL
 pages["index.html"] = ("CANACARS – Véhicules d'occasion et dépôt-vente à Villejuif",
 "Véhicules d'occasion garantis 6 mois et dépôt-vente automobile à Villejuif (94). Estimation gratuite, reprise, carte grise et livraison.",
-f"""<section class="bg-black hero">
-<div class="container hero-inner">
-<div class="hero-text">
-<p class="eyebrow on-dark">Véhicules d'occasion · Villejuif (94)</p>
-<h1>Achetez votre prochaine voiture. Confiez-nous la vente de la vôtre.</h1>
-<p class="hero-lead">Des occasions sélectionnées et garanties 6 mois, et un dépôt-vente qui vend votre véhicule au juste prix, sans contrainte.</p>
-</div>
-<form class="quick-search" id="quick-search" aria-label="Recherche de véhicule">
-<label>Marque<select name="marque" id="qs-marque"><option value="">Toutes</option></select></label>
-<label>Budget max<select name="budget"><option value="">Indifférent</option><option value="8000">8 000 €</option><option value="10000">10 000 €</option><option value="12000">12 000 €</option><option value="15000">15 000 €</option><option value="20000">20 000 €</option></select></label>
-<label>Carrosserie<select name="carrosserie"><option value="">Toutes</option><option>Citadine</option><option>Compacte</option><option>SUV</option><option>Familiale</option></select></label>
-<button class="btn btn-red" type="submit">Rechercher</button>
-</form>
-<div class="dual-entry">
-<a class="entry-card" href="vehicules.html"><span><strong>Acheter</strong><span class="desc">Notre stock, garanti 6 mois, livré et immatriculé.</span></span><span class="arrow" aria-hidden="true">→</span></a>
-<a class="entry-card" href="vendre.html"><span><strong>Vendre</strong><span class="desc">Dépôt-vente ou reprise immédiate, estimation gratuite.</span></span><span class="arrow" aria-hidden="true">→</span></a>
+f"""<section class="cover">
+<div class="cover-inner">
+<h1>Votre voiture d'occasion<br>à Villejuif</h1>
+<p class="cover-lead">Des occasions sélectionnées et garanties 6 mois. Un dépôt-vente pour vendre la vôtre au juste prix.</p>
+<div class="cover-actions">
+<a class="btn-cover btn-cover-fill" href="vehicules.html">Acheter <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="btn-cover btn-cover-line" href="vendre.html">Vendre <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
 </div>
 </section>
@@ -482,6 +473,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=10"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=11"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

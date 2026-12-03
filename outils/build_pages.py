@@ -10,7 +10,7 @@ ADDRESS = "15 rue des Halles, 75001 Paris"
 HOURS_WEEK = "[HORAIRES]"
 HOURS_SAT = "[HORAIRES]"
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
-DELAI_PAIEMENT = "5 jours ouvrés"
+DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
@@ -147,7 +147,7 @@ f"""<section class="cover">
 <div class="ap-card">
 <p class="ap-tile-kicker">Reprise immédiate</p>
 <p class="ap-card-title">Le plus rapide.</p>
-<dl><dt>Principe</dt><dd>Nous rachetons votre véhicule, avec ou sans achat chez nous</dd><dt>Paiement</dt><dd>Sous {DELAI_PAIEMENT}</dd><dt>Annonces et visites</dt><dd>Aucune</dd></dl>
+<dl><dt>Principe</dt><dd>Nous rachetons votre véhicule, avec ou sans achat chez nous</dd><dt>Paiement</dt><dd>Par virement instantané, le jour de la vente</dd><dt>Annonces et visites</dt><dd>Aucune</dd></dl>
 <a class="ap-btn ap-btn-line" href="{TEL}">Nous appeler</a>
 </div>
 </div>
@@ -345,7 +345,7 @@ f"""<div>
 <li><span>1</span><h3>Estimation</h3><p>Vous nous décrivez votre véhicule. Nous vous proposons un prix de vente réaliste.</p></li>
 <li><span>2</span><h3>Mandat</h3><p>Signature du mandat, préparation, photos et dépôt sur notre parc.</p></li>
 <li><span>3</span><h3>Vente</h3><p>Annonces, appels, visites et essais : nous nous occupons de tout.</p></li>
-<li><span>4</span><h3>Paiement</h3><p>Encaissement sécurisé, puis versement du prix convenu sous {DELAI_PAIEMENT}.</p></li>
+<li><span>4</span><h3>Paiement</h3><p>Le jour de la vente, vous recevez le prix convenu par virement instantané.</p></li>
 </ol>
 </div>
 </section>
@@ -363,7 +363,7 @@ f"""<div>
 <div class="ap-card">
 <p class="ap-tile-kicker">Reprise immédiate</p>
 <p class="ap-card-title">Le plus rapide.</p>
-<dl><dt>Prix obtenu</dt><dd>Plus bas, mais immédiat</dd><dt>Délai</dt><dd>Paiement sous {DELAI_PAIEMENT}</dd><dt>Annonces et visites</dt><dd>Aucune</dd><dt>Idéal si</dt><dd>Vous voulez vendre vite</dd></dl>
+<dl><dt>Prix obtenu</dt><dd>Plus bas, mais immédiat</dd><dt>Délai</dt><dd>Virement instantané le jour de la vente</dd><dt>Annonces et visites</dt><dd>Aucune</dd><dt>Idéal si</dt><dd>Vous voulez vendre vite</dd></dl>
 <a class="ap-btn ap-btn-line" href="{TEL}">Nous appeler</a>
 </div>
 </div>
@@ -408,7 +408,7 @@ f"""<div>
 <details><summary>Combien de temps dure le mandat ?</summary><p>Le mandat est signé pour 2 mois, renouvelable si le véhicule n'est pas vendu.</p></details>
 <details><summary>Qui assure le véhicule pendant le dépôt ?</summary><p>Vous conservez votre assurance jusqu'à la vente. Le véhicule est stationné sur notre parc de Villejuif pendant toute la durée du dépôt.</p></details>
 <details><summary>Puis-je reprendre mon véhicule en cours de mandat ?</summary><p>Oui, à tout moment. Seuls les frais de diffusion de l'annonce, 49 € pour 2 mois, restent à votre charge.</p></details>
-<details><summary>Quand suis-je payé ?</summary><p>Sous 5 jours ouvrés après l'encaissement du paiement de l'acheteur.</p></details>
+<details><summary>Quand suis-je payé ?</summary><p>Le jour même de la vente, par virement instantané.</p></details>
 <details><summary>La reprise est-elle possible sans acheter chez vous ?</summary><p>Oui, nous rachetons votre véhicule avec ou sans achat chez CANACARS.</p></details>
 </div>
 </section>

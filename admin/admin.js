@@ -187,7 +187,7 @@
   var DESCRIPTION_TYPE = "Le véhicule est visible sur rendez-vous dans notre parc de Villejuif. Nous restons à votre disposition pour toute question ou demande d'informations complémentaires (historique, factures d'entretien, photos supplémentaires).\n\nNos services :\n\n– Garantie 6 mois incluse\n– Extension de garantie possible jusqu'à 5 ans (en option, selon éligibilité du véhicule)\n– Contrôle technique de moins de 6 mois fourni\n– Reprise de votre véhicule possible\n– Démarches de carte grise prises en charge\n– Livraison possible, nous consulter\n\nHors frais de mise à la route";
 
   function openEditor(id) {
-    form.reset(); lastAutoEquip = ''; if ($('#equip-hint')) $('#equip-hint').textContent = '';
+    form.reset(); lastAutoEquip = ''; lastAutoCV = ''; if ($('#cv-hint')) $('#cv-hint').textContent = ''; if ($('#equip-hint')) $('#equip-hint').textContent = '';
     status($('#save-status'), '', '');
     status($('#photo-status'), '', '');
     var v = id ? all.filter(function (x) { return x.id === id; })[0] : null;
@@ -424,9 +424,37 @@
         [f.puissance_ch, f.energie, f.boite].forEach(function (x) { x.classList.add('autofilled'); setTimeout(function () { x.classList.remove('autofilled'); }, 1500); });
       }
       fillEquipements(v);
+      fillCV();
     }
     refresh(); setDirty(true);
   });
+  /* Puissance fiscale (CV) estimée — formule française : CV = CO2/45 + (P kW / 40)^1,6,
+     avec un CO2 moyen estimé selon l'énergie, la puissance, l'année et la boîte.
+     À vérifier sur la carte grise (case P.6). */
+  var lastAutoCV = '';
+  function estimateCV(ch, energie, annee, boite) {
+    if (!ch) return null;
+    var kw = ch * 0.7355, co2;
+    if (energie === 'Électrique') co2 = 0;
+    else if (energie === 'Hybride') co2 = 35 + 0.12 * ch;
+    else if (energie === 'Diesel') co2 = 80 + 0.22 * ch;
+    else co2 = 80 + 0.3 * ch;
+    if (co2 && annee && annee < 2010) co2 *= 1.15;
+    if (co2 && boite === 'Automatique') co2 *= 1.05;
+    return Math.max(1, Math.round(co2 / 45 + Math.pow(kw / 40, 1.6)));
+  }
+  function fillCV(force) {
+    var f = form.elements, hint = $('#cv-hint');
+    var cv = estimateCV(int(f.puissance_ch.value), f.energie.value, int(f.annee.value), f.boite.value);
+    if (!cv) return;
+    var cur = f.puissance_fiscale.value.trim();
+    if (cur && cur !== lastAutoCV && !force) return; // valeur saisie à la main : on n'y touche pas
+    f.puissance_fiscale.value = String(cv); lastAutoCV = String(cv);
+    f.puissance_fiscale.classList.add('autofilled'); setTimeout(function () { f.puissance_fiscale.classList.remove('autofilled'); }, 1500);
+    if (hint) hint.textContent = 'Estimée : vérifiez la case P.6 de la carte grise.';
+  }
+  form.elements.puissance_ch.addEventListener('change', function () { fillCV(); });
+
   /* Équipements de série de la finition choisie (sans écraser une liste saisie à la main) */
   var lastAutoEquip = '';
   function fillEquipements(v) {

@@ -256,7 +256,7 @@
   function fillAnnonceSelect() {
     aSel.innerHTML = '';
     aSel.appendChild(el('option', { value: '', text: 'Chargement des annonces…' }));
-    api('/rest/v1/vehicules?select=id,marque,modele,version,annee,km,energie,boite,couleur,prix,mise_en_circulation,publie,historique,puissance_ch,puissance_fiscale&order=date_ajout.desc').then(function (rows) {
+    api('/rest/v1/vehicules?select=id,marque,modele,version,annee,km,energie,boite,couleur,prix,mise_en_circulation,publie,historique,puissance_ch,puissance_fiscale,critair&order=date_ajout.desc').then(function (rows) {
       annoncesCache = rows || [];
       var used = mandats.filter(function (m) { return m.annonce_id && m.id !== editingM; }).map(function (m) { return m.annonce_id; });
       aSel.innerHTML = '';
@@ -583,14 +583,35 @@
     return '<article class="mv">' + p1 + p2 + '</article>';
   }
   function parebriseHTML(m) {
-    var km = m.km != null ? fmtNum(m.km) + ' km' : '';
-    return '<article class="doc pb">' +
-      '<div class="pb-brand">' + SOCIETE.nom + '</div>' +
-      '<div class="pb-title">' + esc([m.marque, m.modele].filter(Boolean).join(' ')) + '</div>' +
-      '<div class="pb-version">' + esc(m.version || '') + '</div>' +
-      '<div class="pb-specs"><span>' + esc(m.annee || (m.date_mec ? m.date_mec.slice(0, 4) : '')) + '</span><span>' + esc(km) + '</span><span>' + esc(m.energie || '') + '</span><span>' + esc(m.boite || '') + '</span></div>' +
-      '<div class="pb-price">' + eur(m.prix_affiche) + '</div>' +
-      '<div class="pb-perks">Garantie 6 mois · Reprise possible · Carte grise et démarches incluses</div>' +
-      '<div class="pb-foot">' + esc(SOCIETE.tel) + ' · ' + esc(SOCIETE.site) + '</div></article>';
+    var an = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};
+    var h = an.historique || {};
+    var annee = m.annee || (m.date_mec ? m.date_mec.slice(0, 4) : '');
+    var specs = [
+      ['Année', annee], ['Kilométrage', m.km != null ? fmtNum(m.km) + ' km' : ''], ['Énergie', m.energie],
+      ['Boîte', m.boite], ['Puissance', [an.puissance_ch ? an.puissance_ch + ' ch' : null, an.puissance_fiscale ? an.puissance_fiscale + ' CV' : null].filter(Boolean).join(' · ')],
+      ['Couleur', m.couleur]
+    ].filter(function (x) { return x[1]; });
+    var opts = (h.options || []).slice(0, 6);
+    var crit = an.critair || '';
+    var critN = /vert|électrique/i.test(crit) ? '0' : (crit.match(/[1-5]/) || [''])[0];
+    var perks = ['Garantie 6 mois incluse', 'Reprise de votre véhicule', 'Carte grise faite pour vous', 'Historique et entretien sur demande'];
+    return '<article class="pbx">' +
+      '<header class="pbx-head"><div class="mv-logo"><i></i>CANACARS</div><div class="pbx-tag">Véhicule d’occasion sélectionné</div></header>' +
+      '<div class="pbx-main">' +
+        '<div class="pbx-left">' +
+          '<p class="pbx-brand">' + esc(m.marque || '') + '</p>' +
+          '<h1 class="pbx-model">' + esc(m.modele || '') + '</h1>' +
+          '<p class="pbx-version">' + esc(m.version || '') + '</p>' +
+          '<div class="pbx-specs">' + specs.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><strong>' + esc(x[1]) + '</strong></div>'; }).join('') + '</div>' +
+          (opts.length ? '<div class="pbx-opts">' + opts.map(function (o) { return '<span>✓ ' + esc(o) + '</span>'; }).join('') + '</div>' : '') +
+        '</div>' +
+        '<div class="pbx-right">' +
+          '<div class="pbx-pricebox"><span>Prix</span><strong>' + (m.prix_affiche != null ? fmtNum(m.prix_affiche) + ' €' : '—') + '</strong>' +
+            (critN ? '<em class="pbx-crit critair-' + critN + '"><b>' + critN + '</b>Crit’Air ' + critN + '</em>' : '') + '</div>' +
+          '<ul class="pbx-perks">' + perks.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '</div>' +
+      '</div>' +
+      '<footer class="pbx-foot"><div><span>Renseignements et essai</span><strong>' + esc(SOCIETE.tel) + '</strong></div><div class="pbx-site">canacars-automobiles.fr</div></footer>' +
+    '</article>';
   }
 })();

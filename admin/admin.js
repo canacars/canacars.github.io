@@ -194,7 +194,7 @@
     $('#edit-title').textContent = v ? 'Modifier : ' + v.marque + ' ' + v.modele : 'Ajouter un véhicule';
     $('#save-btn').textContent = v ? 'Enregistrer' : 'Publier l’annonce';
     if (v) {
-      ['marque', 'modele', 'version', 'annee', 'km', 'prix', 'energie', 'boite', 'carrosserie', 'couleur', 'puissance_ch',
+      ['marque', 'modele', 'version', 'motorisation', 'annee', 'km', 'prix', 'energie', 'boite', 'carrosserie', 'couleur', 'puissance_ch',
         'puissance_fiscale', 'mise_en_circulation', 'portes', 'places', 'critair', 'description'].forEach(function (k) {
         if (form.elements[k] && v[k] != null) form.elements[k].value = v[k];
       });
@@ -218,7 +218,7 @@
         status($('#save-status'), 'ok', 'Brouillon récupéré : vérifiez puis cliquez sur « Publier l\u2019annonce ».');
       }
     }
-    syncBrandSelect(); fillModels(); fillTrims();
+    syncBrandSelect(); fillModels(); fillTrims(); fillEngines();
     renderPhotos(); refresh();
     dirty = false; $('#unsaved').hidden = true;
   }
@@ -230,7 +230,7 @@
       annee: int(f.annee.value), km: int(f.km.value), prix: int(f.prix.value),
       energie: txt(f.energie.value), boite: txt(f.boite.value), carrosserie: txt(f.carrosserie.value),
       couleur: txt(f.couleur.value), puissance_ch: int(f.puissance_ch.value), puissance_fiscale: int(f.puissance_fiscale.value),
-      mise_en_circulation: txt(f.mise_en_circulation.value), portes: int(f.portes.value), places: int(f.places.value),
+      mise_en_circulation: txt(f.mise_en_circulation.value), motorisation: txt(f.motorisation.value), portes: int(f.portes.value), places: int(f.places.value),
       critair: txt(f.critair.value), description: txt(f.description.value),
       type: form.querySelector('input[name="type"]:checked').value,
       nouveaute: f.nouveaute.checked,
@@ -286,8 +286,8 @@
     var inp = form.elements.marque;
     if (brandSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.focus(); }
     else { inp.hidden = true; inp.value = brandSelect.value; }
-    form.elements.modele.value = ''; form.elements.version.value = '';
-    fillModels(); fillTrims(); refresh(); setDirty(true);
+    form.elements.modele.value = ''; form.elements.version.value = ''; form.elements.motorisation.value = '';
+    fillModels(); fillTrims(); fillEngines(); refresh(); setDirty(true);
     if (!modelSelect.hidden) modelSelect.focus();
   });
   function brandKey(v) {
@@ -313,7 +313,7 @@
     var inp = form.elements.modele;
     if (modelSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.placeholder = 'Tapez le modèle'; inp.focus(); }
     else { inp.hidden = true; inp.value = modelSelect.value; }
-    fillTrims(); refresh(); setDirty(true);
+    form.elements.motorisation.value = ''; fillTrims(); fillEngines(); refresh(); setDirty(true);
   });
   /* Finitions proposées selon la marque et le modèle */
   var FINITIONS = window.CANACARS_FINITIONS || {};
@@ -338,6 +338,46 @@
     refresh(); setDirty(true);
   });
   form.elements.modele.addEventListener('change', fillTrims);
+
+  /* Versions (motorisations) : remplissent puissance, énergie et boîte */
+  var MOTEURS = window.CANACARS_MOTORISATIONS || {};
+  var motorSelect = $('#moteur-select');
+  function engineLabel(e) { return e[0] + ' \u00b7 ' + e[2] + ' \u00b7 ' + e[3] + (e[4] ? ' (' + e[4] + ')' : ''); }
+  function fillEngines() {
+    var inp = form.elements.motorisation, brand = brandKey(form.elements.marque.value), model = form.elements.modele.value.trim();
+    var list = (brand && MOTEURS[brand + '|' + model]) || [];
+    var cur = inp.value.trim();
+    motorSelect.innerHTML = '';
+    motorSelect.appendChild(el('option', { value: '', text: list.length ? '— Choisir la version —' : '— Pas encore de liste pour ce modèle —' }));
+    var groups = {};
+    list.forEach(function (e, i) {
+      var g = groups[e[2]] || (groups[e[2]] = el('optgroup', { label: e[2] }));
+      g.appendChild(el('option', { value: String(i), text: engineLabel(e) }));
+    });
+    Object.keys(groups).forEach(function (k) { motorSelect.appendChild(groups[k]); });
+    motorSelect.appendChild(el('option', { value: '__autre', text: 'Autre version (saisir)…' }));
+    var idx = list.map(function (e) { return e[0]; }).indexOf(cur);
+    if (!cur) { motorSelect.value = ''; inp.hidden = true; }
+    else if (idx !== -1) { motorSelect.value = String(idx); inp.hidden = true; }
+    else { motorSelect.value = '__autre'; inp.hidden = false; }
+    motorSelect._list = list;
+  }
+  motorSelect.addEventListener('change', function () {
+    var inp = form.elements.motorisation, f = form.elements;
+    if (motorSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.focus(); }
+    else if (motorSelect.value === '') { inp.hidden = true; inp.value = ''; }
+    else {
+      var e = motorSelect._list[+motorSelect.value];
+      inp.hidden = true; inp.value = e[0];
+      f.puissance_ch.value = e[1];
+      f.energie.value = e[2];
+      f.boite.value = e[3];
+      [f.puissance_ch, f.energie, f.boite].forEach(function (x) { x.classList.add('autofilled'); setTimeout(function () { x.classList.remove('autofilled'); }, 1500); });
+    }
+    refresh(); setDirty(true);
+  });
+  form.elements.modele.addEventListener('change', fillEngines);
+
 
   form.elements.marque.addEventListener('input', fillModels);
   form.elements.marque.addEventListener('change', function () {
@@ -461,6 +501,16 @@
         method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d)
       });
     }
+    req = req.catch(function (err) {
+      // Si la colonne « motorisation » n'existe pas encore dans Supabase, on enregistre sans elle
+      if (/motorisation/.test(err.message) && 'motorisation' in d) {
+        delete d.motorisation;
+        return editing
+          ? api('/rest/v1/vehicules?id=eq.' + encodeURIComponent(editing), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d) })
+          : api('/rest/v1/vehicules', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(d) });
+      }
+      throw err;
+    });
     req.then(function () {
       dirty = false; $('#unsaved').hidden = true; if (!editing) clearDraft();
       status(st, 'ok', editing ? 'Modifications enregistrées.' : 'Annonce publiée sur le site.');

@@ -210,7 +210,7 @@
     document.title = title(v) + ' ' + (v.annee || '') + ' – CANACARS';
     setText('[data-p="title"]', title(v));
     setText('[data-p="crumb"]', title(v));
-    setText('[data-p="version"]', [v.version, v.couleur].filter(Boolean).join(' · '));
+    setText('[data-p="version"]', [v.version, v.motorisation, v.couleur].filter(Boolean).join(' · '));
     setText('[data-p="price"]', fmtPrice(v));
     setText('[data-p="desc"]', v.description || '');
     var vehInput = document.querySelector('input[name="vehicule"]');
@@ -241,7 +241,7 @@
 
     // Caractéristiques
     var rows = [
-      ['Première mise en circulation', v.mise_en_circulation], ['Carrosserie', [v.carrosserie, v.portes ? v.portes + ' portes' : null].filter(Boolean).join(' · ')],
+      ['Motorisation', v.motorisation], ['Première mise en circulation', v.mise_en_circulation], ['Carrosserie', [v.carrosserie, v.portes ? v.portes + ' portes' : null].filter(Boolean).join(' · ')],
       ['Couleur', v.couleur], ['Puissance fiscale', v.puissance_fiscale ? v.puissance_fiscale + ' CV' : null],
       ['Places', v.places], ['Référence', v.id]
     ].filter(function (r) { return r[1]; });

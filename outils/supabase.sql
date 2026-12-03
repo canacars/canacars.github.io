@@ -82,3 +82,6 @@ on conflict (id) do nothing;
 drop policy if exists "Equipe : lecture photos" on storage.objects;
 create policy "Equipe : lecture photos" on storage.objects
   for select to authenticated using (bucket_id = 'photos');
+
+-- Version / motorisation (ex. « 1.2 PureTech 82 ch »)
+alter table public.vehicules add column if not exists motorisation text;

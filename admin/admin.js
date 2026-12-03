@@ -278,21 +278,31 @@
     var n = (v || '').trim().toLowerCase();
     return Object.keys(MODELES).filter(function (k) { return k.toLowerCase() === n; })[0];
   }
+  var modelSelect = $('#modele-select');
   function fillModels() {
-    var key = brandKey(form.elements.marque.value), dl = $('#modeles');
-    dl.innerHTML = '';
-    if (key) {
-      if (form.elements.marque.value !== key) form.elements.marque.value = key; // casse normalisée
-      MODELES[key].forEach(function (m) { dl.appendChild(el('option', { value: m })); });
-      form.elements.modele.placeholder = 'Ex. ' + MODELES[key].slice(0, 3).join(', ') + '…';
-    } else {
-      form.elements.modele.placeholder = 'Choisissez d\u2019abord la marque';
-    }
+    var key = brandKey(form.elements.marque.value), inp = form.elements.modele;
+    modelSelect.innerHTML = '';
+    if (!key) { modelSelect.hidden = true; inp.hidden = false; inp.placeholder = 'Choisissez d\u2019abord la marque'; return; }
+    if (form.elements.marque.value !== key) form.elements.marque.value = key; // casse normalisée
+    var list = MODELES[key], cur = inp.value.trim();
+    modelSelect.appendChild(el('option', { value: '', text: '— Choisir un modèle ' + key + ' —' }));
+    list.forEach(function (m) { modelSelect.appendChild(el('option', { value: m, text: m })); });
+    modelSelect.appendChild(el('option', { value: '__autre', text: 'Autre modèle (saisir)…' }));
+    modelSelect.hidden = false;
+    if (!cur) { modelSelect.value = ''; inp.hidden = true; }
+    else if (list.indexOf(cur) !== -1) { modelSelect.value = cur; inp.hidden = true; }
+    else { modelSelect.value = '__autre'; inp.hidden = false; }
   }
+  modelSelect.addEventListener('change', function () {
+    var inp = form.elements.modele;
+    if (modelSelect.value === '__autre') { inp.hidden = false; inp.value = ''; inp.placeholder = 'Tapez le modèle'; inp.focus(); }
+    else { inp.hidden = true; inp.value = modelSelect.value; }
+    refresh(); setDirty(true);
+  });
   form.elements.marque.addEventListener('input', fillModels);
   form.elements.marque.addEventListener('change', function () {
     fillModels();
-    if (brandKey(form.elements.marque.value) && !form.elements.modele.value) form.elements.modele.focus();
+    if (!modelSelect.hidden && !form.elements.modele.value) modelSelect.focus();
   });
 
   form.addEventListener('input', function () { refresh(); setDirty(true); });
@@ -395,7 +405,7 @@
     var st = $('#save-status');
     if (pending) { status(st, 'err', 'Attendez la fin de l’envoi des photos.'); return; }
     var d = collect();
-    if (!d.marque || !d.modele) { status(st, 'err', 'La marque et le modèle sont obligatoires.'); form.elements.marque.focus(); return; }
+    if (!d.marque || !d.modele) { status(st, 'err', 'La marque et le modèle sont obligatoires.'); (d.marque && !modelSelect.hidden ? modelSelect : form.elements.marque).focus(); return; }
     var btn = $('#save-btn'); btn.disabled = true;
     var req;
     if (editing) {

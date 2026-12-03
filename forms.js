@@ -9,7 +9,7 @@
   'use strict';
 
   var FORMSPREE = {
-    estimation: 'A_CONFIGURER' // demande de dépôt-vente (vendre.html + bandeau de l'accueil)
+    estimation: 'mppdvgkq' // demande de dépôt-vente (vendre.html + bandeau de l'accueil)
   };
 
   document.querySelectorAll('form[data-form]').forEach(function (form) {

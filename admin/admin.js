@@ -320,10 +320,11 @@
   var versionSelect = $('#version-select');
   function fillTrims() {
     var inp = form.elements.version, brand = brandKey(form.elements.marque.value), model = form.elements.modele.value.trim();
-    var list = (brand && (FINITIONS[brand + '|' + model] || FINITIONS[brand])) || [];
+    var specific = brand && FINITIONS[brand + '|' + model];
+    var list = specific || (brand && FINITIONS[brand]) || [];
     var cur = inp.value.trim();
     versionSelect.innerHTML = '';
-    versionSelect.appendChild(el('option', { value: '', text: list.length ? '— Choisir une finition —' : '— Aucune finition proposée —' }));
+    versionSelect.appendChild(el('option', { value: '', text: specific ? '— Finitions ' + brand + ' ' + model + ' —' : (list.length ? '— Finitions ' + brand + ' (toutes) —' : '— Aucune finition proposée —') }));
     list.forEach(function (m) { versionSelect.appendChild(el('option', { value: m, text: m })); });
     versionSelect.appendChild(el('option', { value: '__autre', text: 'Autre finition (saisir)…' }));
     if (!cur) { versionSelect.value = ''; inp.hidden = true; }

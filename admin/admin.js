@@ -276,7 +276,7 @@
       return chain.then(function () {
         return resize(f).then(function (blob) {
           var path = draftId + '/' + Date.now() + '-' + i + '.jpg';
-          return api('/storage/v1/object/' + BUCKET + '/' + path, { method: 'POST', headers: { 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: blob })
+          return api('/storage/v1/object/' + BUCKET + '/' + path, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob })
             .then(function () { photos.push(URL_ + '/storage/v1/object/public/' + BUCKET + '/' + path); });
         }).catch(function (e) { status($('#photo-status'), 'err', 'Une photo n’a pas pu être envoyée : ' + e.message); })
           .then(function () { pending--; renderPhotos(); refresh(); });

@@ -77,3 +77,8 @@ values ('volkswagen-id3-2021-gris', true, 'stock', true, '2026-12-03', 'Volkswag
         'Volkswagen ID.3 de 2021, 46 000 km, coloris gris. 100 % électrique, boîte automatique.',
         '{"histovec": "Disponible sur demande"}'::jsonb)
 on conflict (id) do nothing;
+
+-- Correctif : l'équipe doit pouvoir relire les photos qu'elle envoie
+drop policy if exists "Equipe : lecture photos" on storage.objects;
+create policy "Equipe : lecture photos" on storage.objects
+  for select to authenticated using (bucket_id = 'photos');

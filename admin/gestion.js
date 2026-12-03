@@ -521,14 +521,14 @@
   /* Mandat de vente : modèle CANACARS (recto : conditions particulières ; verso : conditions générales) */
   var CG = [["1. Objet.", "Le mandant confie au mandataire, qui l’accepte, la mission de rechercher un acquéreur et de vendre en son nom et pour son compte le véhicule désigné ci-dessus, aux prix et conditions du présent mandat. Le mandataire agit en qualité d’intermédiaire et informe par écrit tout acquéreur, avant la vente, que le vendeur est le mandant."], ["2. Prix et rémunération.", "Le prix affiché est fixé d’un commun accord. Le mandant perçoit le prix net vendeur indiqué ; la rémunération du mandataire correspond à la commission indiquée et n’est due qu’en cas de vente conclue pendant la durée du mandat avec un acquéreur présenté par le mandataire. Toute modification du prix requiert l’accord écrit du mandant (courrier, e-mail ou SMS)."], ["3. Durée et exclusivité.", "Le mandat est conclu pour la durée indiquée. Pendant la période d’exclusivité éventuelle, le mandant s’interdit de vendre le véhicule directement ou par un autre intermédiaire ; à défaut, il doit au mandataire une indemnité égale à la commission prévue. Hors exclusivité, chaque partie peut mettre fin au mandat par écrit avec un préavis de huit jours."], ["4. Engagements du mandant.", "Le mandant déclare être propriétaire du véhicule ou agir avec l’accord de tous les cotitulaires ; que le véhicule n’est ni gagé, ni frappé d’opposition, ni soumis à une procédure de véhicule endommagé non levée ; et il déclare les antécédents dont il a connaissance (sinistres, réparations importantes, usage antérieur). Il remet le certificat d’immatriculation, le procès-verbal de contrôle technique de moins de six mois si le véhicule a plus de quatre ans, le carnet et les factures d’entretien et le double des clés."], ["5. Engagements du mandataire.", "Le mandataire diffuse le véhicule sur ses supports, organise les visites et les essais, vérifie l’identité des acquéreurs et la réalité des paiements, prépare les documents de cession et rend compte de sa mission. Il est tenu d’une obligation de moyens."], ["6. Garde du véhicule.", "Lorsque le véhicule est déposé au parc du mandataire, celui-ci en assure la garde jusqu’à la vente ou la restitution, dans les conditions des articles 1927 et suivants du code civil. Les essais ont lieu en présence d’un collaborateur du mandataire, après vérification du permis de conduire de l’essayeur. Les contraventions relevées pendant la garde sont à la charge du mandataire, que le mandant peut désigner comme conducteur."], ["7. Propriété, risques et responsabilité.", "Le véhicule reste la propriété du mandant jusqu’à la vente. Le mandataire n’en est ni le propriétaire ni le vendeur et ne garantit pas son état, son fonctionnement ni sa conformité. Le mandant conserve la charge des risques liés au véhicule et maintient, jusqu’à la vente, une assurance couvrant au minimum sa responsabilité civile, le vol et l’incendie étant recommandés. Le mandataire ne répond pas des pannes, défauts, vices ou usures affectant le véhicule, qu’ils existent avant le dépôt ou apparaissent pendant celui-ci sans faute de sa part, de la dégradation normale liée à l’immobilisation (batterie, pneumatiques, freins), des dommages résultant d’un cas de force majeure, ni des objets personnels laissés dans le véhicule. Il répond des seuls dommages causés par sa faute ou celle de ses préposés, notamment pendant la garde et les essais. Le mandant garantit le mandataire contre toute réclamation de l’acquéreur ou d’un tiers fondée sur l’inexactitude de ses déclarations ou sur un défaut du véhicule dont il avait connaissance."], ["8. Paiement.", "La vente est conclue directement entre le mandant et l’acquéreur. Le prix est payé par l’acquéreur exclusivement par virement sur un compte séquestre ouvert auprès d’un prestataire de paiement sécurisé ; le mandataire n’encaisse pas le prix de vente. Les fonds sont libérés à la signature du certificat de cession et à la remise du véhicule : le prix net vendeur est versé au mandant ; la commission du mandataire, qui fait l’objet d’une facture, est réglée sur ces fonds ou directement par le mandant."], ["9. Garanties dues à l’acquéreur.", "La vente est conclue directement entre le mandant et l’acquéreur. Le mandant, en sa qualité de vendeur, est seul tenu des garanties légales dues à l’acquéreur, notamment la garantie des vices cachés (articles 1641 et suivants du code civil). Lorsque le mandant n’est pas un professionnel, la garantie légale de conformité du code de la consommation ne s’applique pas. Toute garantie commerciale proposée par le mandataire fait l’objet d’un contrat distinct, qui précise son garant."], ["10. Rétractation.", "Lorsque le mandat est signé hors établissement, le mandant dispose d’un délai de quatorze jours pour se rétracter (articles L. 221-18 et suivants du code de la consommation)."], ["11. Données et médiation.", "Les données du mandant sont utilisées pour l’exécution du mandat et les formalités de cession. En cas de litige, le mandant peut recourir gratuitement au médiateur de la consommation : Médiateur de Mobilians, 43 bis route de Vaugirard, CS 80016, 92197 Meudon Cedex, mediateur@mediateur-mobilians.fr, www.mediateur-mobilians.fr."]];
   function docHead(title, sub) {
-    return '<header class="mv-head"><div><div class="mv-logo">CANACAR<span>S</span></div><div class="mv-logo-sub">AUTOMOBILES</div>' +
-      '<div class="mv-addr">CANACARS Automobiles<br>Parc et show-room : 94800 Villejuif<br>' + esc(SOCIETE.email) + ' | canacars-automobiles.fr</div></div>' +
-      '<div class="mv-title"><h1>' + title + '</h1>' + (sub ? '<div>' + sub + '</div>' : '') + '</div></header>';
+    return '<header class="mv-head"><div class="mv-brand"><div class="mv-logo"><i></i>CANACARS</div>' +
+      '<div class="mv-addr">CANACARS Automobiles · Parc et show-room : 94800 Villejuif<br>' + esc(SOCIETE.email) + ' · canacars-automobiles.fr</div></div>' +
+      '<div class="mv-title"><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></header>';
   }
-  function docFoot(n) { return '<footer class="mv-foot"><span>CANACARS SASU – Siège : 15 rue des Halles, 75001 Paris – SIREN 898 738 570 – RCS Paris – TVA FR36898738570</span><span>' + n + '/2</span></footer>'; }
+  function docFoot(n) { return '<footer class="mv-foot"><span>CANACARS SASU – Siège : 15 rue des Halles, 75001 Paris – SIREN 898 738 570 – RCS Paris – TVA FR36898738570</span><span>' + n + ' / 2</span></footer>'; }
   function eur2(n) { return n == null ? '—' : Number(n).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
-  function kv(k, v) { return '<tr><th>' + esc(k) + '</th><td>' + (v == null || v === '' ? '—' : esc(v)) + '</td></tr>'; }
-  function box(t) { return '<span class="mv-box"></span>' + esc(t); }
+  function cell(k, v) { return '<div class="mv-cell"><span>' + esc(k) + '</span><strong>' + (v == null || v === '' ? '—' : esc(v)) + '</strong></div>'; }
+  function box(t) { return '<span class="mv-check"><i></i>' + esc(t) + '</span>'; }
   function mandatHTML(m, c) {
     c = c || {};
     var fin = addMonths(m.date_debut, m.duree_mois);
@@ -536,45 +536,50 @@
     var puiss = [annonce.puissance_fiscale ? annonce.puissance_fiscale + ' CV' : null, annonce.puissance_ch ? annonce.puissance_ch + ' ch' : null].filter(Boolean).join(', ');
     var nomClient = c.type === 'professionnel' && c.societe ? c.societe : [c.civilite, (c.prenom || '').toUpperCase(), (c.nom || '').toUpperCase()].filter(Boolean).join(' ');
     var mec = m.date_mec ? m.date_mec.slice(5, 7) + '/' + m.date_mec.slice(0, 4) : (m.annee || '');
-    var p1 = '<section class="mv-page">' + docHead('Mandat de vente', 'Dépôt-vente, le ' + frDate(m.date_debut)) +
-      '<div class="mv-grid2">' +
-        '<div class="mv-card"><h2>Le mandant <small>propriétaire</small></h2><strong>' + esc(nomClient) + '</strong><br>' +
+    var p1 = '<section class="mv-page">' + docHead('Mandat de vente', 'Dépôt-vente · ' + frDate(m.date_debut)) +
+      '<div class="mv-parties">' +
+        '<div class="mv-panel"><p class="mv-label">Le mandant <em>propriétaire</em></p><p class="mv-name">' + esc(nomClient) + '</p><p>' +
           esc([c.adresse, [c.ville, c.code_postal ? '(' + c.code_postal + ')' : ''].filter(Boolean).join(' ')].filter(Boolean).join(', ')) + '<br>' +
-          esc([c.telephone, c.email].filter(Boolean).join(' | ')) + (c.siret ? '<br>SIRET ' + esc(c.siret) : '') + '</div>' +
-        '<div class="mv-card"><h2>Le mandataire</h2><strong>CANACARS</strong><br>15 rue des Halles, 75001 Paris<br>SIREN 898738570, RCS Paris</div>' +
+          esc([c.telephone, c.email].filter(Boolean).join(' · ')) + (c.siret ? '<br>SIRET ' + esc(c.siret) : '') + '</p></div>' +
+        '<div class="mv-panel"><p class="mv-label">Le mandataire</p><p class="mv-name">CANACARS</p><p>15 rue des Halles, 75001 Paris<br>SIREN 898738570, RCS Paris</p></div>' +
       '</div>' +
-      '<div class="mv-card"><h2>Véhicule</h2><div class="mv-grid2 mv-tight"><table class="mv-kv">' +
-        kv('Marque, modèle', [m.marque, m.modele].filter(Boolean).join(' ')) + kv('Immatriculation', m.immatriculation) + kv('1re mise en circulation', mec) +
-        kv('Énergie, boîte', [m.energie, m.boite].filter(Boolean).join(', ')) + kv('Couleur', m.couleur) +
-      '</table><table class="mv-kv">' +
-        kv('Version', m.version) + kv('N° VIN (E)', m.vin) + kv('Kilométrage', m.km != null ? fmtNum(m.km) + ' km (non garanti)' : null) +
-        kv('Puissance', puiss) + kv('Genre, type (D.2)', null) +
-      '</table></div></div>' +
-      '<div class="mv-grid2">' +
-        '<div class="mv-card"><h2>Conditions particulières</h2><table class="mv-money">' +
-          '<tr><th>Prix de vente affiché TTC</th><td><strong>' + eur2(m.prix_affiche) + '</strong></td></tr>' +
-          '<tr><th>Prix net vendeur</th><td><strong>' + eur2(m.net_vendeur) + '</strong></td></tr>' +
-          '<tr><th>Commission du mandataire TTC</th><td>' + eur2(m.commission) + '</td></tr>' +
-          '<tr><th>Frais de dossier TTC (diffusion du véhicule)</th><td>' + eur2(m.frais_diffusion) + '</td></tr>' +
-        '</table><table class="mv-kv">' +
-          kv('Durée', m.duree_mois + ' mois, du ' + frDate(m.date_debut) + ' au ' + frDate(fin)) + kv('Exclusivité', 'Sans exclusivité') + kv('Garde du véhicule', 'Conservé par le mandant') +
-        '</table></div>' +
-        '<div class="mv-card"><h2>Déclarations du mandant</h2><p class="mv-checks">' + box('Aucun sinistre connu') + ' ' + box('Sinistre(s) :') + '</p>' +
-          '<p class="mv-checks">' + box('Véhicule non gagé') + ' ' + box('Aucune procédure VE / VEI') + '</p>' +
-          '<p>Défauts connus :</p><p class="mv-dots"></p>' +
-          '<h2 style="margin-top:12px">Documents et éléments remis</h2><div class="mv-docs">' +
-          ['Certificat d’immatriculation', 'Carnet et factures', 'Contrôle technique < 6 mois', 'Double des clés', 'Certificat de non-gage', 'Manuel d’utilisation'].map(function (d) { return '<span>' + box(d) + '</span>'; }).join('') +
+      '<div class="mv-block"><div class="mv-block-head"><p class="mv-label">Véhicule</p><p class="mv-car">' + esc([m.marque, m.modele].filter(Boolean).join(' ')) + ' <span>' + esc(m.version || '') + '</span></p></div>' +
+        '<div class="mv-cells">' +
+          cell('Marque, modèle', [m.marque, m.modele].filter(Boolean).join(' ')) + cell('Version', m.version) +
+          cell('Immatriculation', m.immatriculation) + cell('N° VIN (E)', m.vin) +
+          cell('1re mise en circulation', mec) + cell('Kilométrage', m.km != null ? fmtNum(m.km) + ' km (non garanti)' : null) +
+          cell('Énergie, boîte', [m.energie, m.boite].filter(Boolean).join(', ')) + cell('Puissance', puiss) +
+          cell('Couleur', m.couleur) + cell('Genre, type (D.2)', null) +
         '</div></div>' +
+      '<div class="mv-cols">' +
+        '<div class="mv-block"><p class="mv-label">Conditions particulières</p>' +
+          '<div class="mv-price"><span>Prix de vente affiché TTC</span><strong>' + eur2(m.prix_affiche) + '</strong></div>' +
+          '<div class="mv-rows">' +
+            '<div><span>Prix net vendeur</span><strong>' + eur2(m.net_vendeur) + '</strong></div>' +
+            '<div><span>Commission du mandataire TTC</span><b>' + eur2(m.commission) + '</b></div>' +
+            '<div><span>Frais de dossier TTC (diffusion du véhicule)</span><b>' + eur2(m.frais_diffusion) + '</b></div>' +
+          '</div>' +
+          '<div class="mv-rows mv-rows-soft">' +
+            '<div><span>Durée</span><b>' + m.duree_mois + ' mois, du ' + frDate(m.date_debut) + ' au ' + frDate(fin) + '</b></div>' +
+            '<div><span>Exclusivité</span><b>Sans exclusivité</b></div>' +
+            '<div><span>Garde du véhicule</span><b>Conservé par le mandant</b></div>' +
+          '</div></div>' +
+        '<div class="mv-block"><p class="mv-label">Déclarations du mandant</p>' +
+          '<div class="mv-checks">' + box('Aucun sinistre connu') + box('Sinistre(s) :') + box('Véhicule non gagé') + box('Aucune procédure VE / VEI') + '</div>' +
+          '<p class="mv-fill">Défauts connus :</p><p class="mv-line"></p>' +
+          '<p class="mv-label" style="margin-top:12px">Documents et éléments remis</p>' +
+          '<div class="mv-checks">' + ['Certificat d’immatriculation', 'Carnet et factures', 'Contrôle technique < 6 mois', 'Double des clés', 'Certificat de non-gage', 'Manuel d’utilisation'].map(box).join('') + '</div>' +
+        '</div>' +
       '</div>' +
-      '<p class="mv-small">Le mandant reconnaît avoir pris connaissance des conditions générales du mandat figurant au verso et en accepter les termes.</p>' +
-      '<p>Fait à <strong>Villejuif</strong>, le <strong>' + frDate(m.date_debut) + '</strong>, en deux exemplaires.</p>' +
-      '<div class="mv-grid2 mv-sign"><div class="mv-card"><h2>Le mandant</h2><small>Mention « Bon pour mandat » et signature</small></div><div class="mv-card"><h2>Le mandataire</h2><small>Nom, qualité, cachet et signature</small></div></div>' +
+      '<p class="mv-note">Le mandant reconnaît avoir pris connaissance des conditions générales du mandat figurant au verso et en accepter les termes.</p>' +
+      '<p class="mv-place">Fait à <strong>Villejuif</strong>, le <strong>' + frDate(m.date_debut) + '</strong>, en deux exemplaires.</p>' +
+      '<div class="mv-signs"><div><p class="mv-label">Le mandant</p><small>Mention « Bon pour mandat » et signature</small></div><div><p class="mv-label">Le mandataire</p><small>Nom, qualité, cachet et signature</small></div></div>' +
       docFoot(1) + '</section>';
-    var p2 = '<section class="mv-page">' + docHead('Conditions générales du mandat', '') +
-      '<div class="mv-cg">' + CG.map(function (x) { return '<p><strong>' + esc(x[0]) + '</strong> ' + esc(x[1]) + '</p>'; }).join('') + '</div>' +
-      '<div class="mv-grid2 mv-sign mv-paraphe"><div class="mv-card"><h2>Paraphe du mandant</h2></div><div class="mv-card"><h2>Paraphe du mandataire</h2></div></div>' +
+    var p2 = '<section class="mv-page">' + docHead('Conditions générales du mandat', 'Mandat de vente · dépôt-vente') +
+      '<div class="mv-cg">' + CG.map(function (x) { var n = x[0].match(/^(\d+)\.\s*(.*)$/); return '<p><b class="mv-num">' + n[1] + '</b><strong>' + esc(n[2]) + '</strong> ' + esc(x[1]) + '</p>'; }).join('') + '</div>' +
+      '<div class="mv-signs mv-paraphe"><div><p class="mv-label">Paraphe du mandant</p></div><div><p class="mv-label">Paraphe du mandataire</p></div></div>' +
       docFoot(2) + '</section>';
-    return '<article class="doc mv">' + p1 + p2 + '</article>';
+    return '<article class="mv">' + p1 + p2 + '</article>';
   }
   function parebriseHTML(m) {
     var km = m.km != null ? fmtNum(m.km) + ' km' : '';

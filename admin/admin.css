@@ -255,38 +255,57 @@ body.admin.apple { background: #F5F5F7; }
 .g-sel + input:not([hidden]) { margin-top: 8px; }
 .g-link { background: #F5F5F7; border-radius: 14px; padding: 14px 16px; }
 
-/* Mandat de vente (modèle CANACARS, 2 pages A4) */
-.mv { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1D1D1F; font-size: 8.6pt; line-height: 1.4; }
-.mv-page { position: relative; min-height: 269mm; display: flex; flex-direction: column; gap: 9px; page-break-after: always; break-after: page; }
-.mv-page:last-child { page-break-after: auto; break-after: auto; }
-.mv-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1.5px solid #1D1D1F; padding-bottom: 10px; margin-bottom: 6px; }
-.mv-logo { font-size: 19pt; letter-spacing: .14em; font-weight: 500; line-height: 1; }
-.mv-logo span { color: #C8102E; }
-.mv-logo-sub { font-size: 6pt; letter-spacing: .5em; color: #555; margin: 3px 0 8px; }
-.mv-addr { font-size: 7.5pt; color: #444; }
-.mv-title { text-align: right; font-size: 8pt; color: #444; }
-.mv-title h1 { font-size: 15pt; margin: 0 0 4px; color: #1D1D1F; }
-.mv-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.mv-tight { gap: 20px; }
-.mv-card { border: 1px solid #D2D2D7; border-radius: 6px; padding: 9px 11px; }
-.mv-card h2 { font-size: 9.5pt; margin: 0 0 6px; color: #1D1D1F; }
-.mv-card h2 small { color: #C8102E; font-weight: 400; font-size: 7.5pt; margin-left: 4px; }
-.mv-kv { width: 100%; border-collapse: collapse; }
-.mv-kv th { text-align: left; font-weight: 400; color: #6E6E73; padding: 2px 8px 2px 0; width: 44%; vertical-align: top; }
-.mv-kv td { font-weight: 600; padding: 2px 0; }
-.mv-money { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
-.mv-money th, .mv-money td { border-bottom: 1px solid #E5E5EA; padding: 5px 4px; text-align: left; font-weight: 400; }
-.mv-money td { text-align: right; white-space: nowrap; }
-.mv-checks { display: flex; gap: 14px; flex-wrap: wrap; margin: 0 0 5px; }
-.mv-box { display: inline-block; width: 9px; height: 9px; border: 1px solid #555; margin-right: 5px; vertical-align: -1px; }
-.mv-dots { border-bottom: 1px dotted #888; height: 14px; margin: 0 0 4px; }
-.mv-docs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 7.8pt; }
-.mv-small { font-size: 7.5pt; margin: 2px 0 0; }
-.mv-sign .mv-card { height: 74px; }
-.mv-sign small { color: #6E6E73; font-size: 7pt; }
-.mv-cg { column-count: 2; column-gap: 18px; font-size: 7.8pt; text-align: justify; }
-.mv-cg p { margin: 0 0 6px; break-inside: avoid-column; }
+/* Mandat de vente — style du site (police SF Pro / système, épuré), 2 pages A4 */
+.mv { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "Manrope", Arial, sans-serif; color: #1D1D1F; font-size: 8.6pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; letter-spacing: -0.005em; }
+.mv p { margin: 0; }
+.mv-page { min-height: 265mm; display: flex; flex-direction: column; gap: 10px; break-after: page; page-break-after: always; }
+.mv-page:last-child { break-after: auto; page-break-after: auto; }
+.mv-head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 12px; border-bottom: 1px solid #D2D2D7; margin-bottom: 4px; }
+.mv-logo { display: flex; align-items: center; gap: 7px; font-size: 15pt; font-weight: 700; letter-spacing: .06em; }
+.mv-logo i { display: inline-block; width: 5px; height: 17px; background: #C8102E; }
+.mv-addr { font-size: 7.2pt; color: #6E6E73; margin-top: 6px; }
+.mv-title { text-align: right; }
+.mv-title h1 { font-size: 20pt; font-weight: 600; letter-spacing: -0.03em; margin: 0; line-height: 1.05; }
+.mv-title p { font-size: 8pt; color: #6E6E73; margin-top: 3px; }
+.mv-label { font-size: 7.4pt; font-weight: 600; color: #6E6E73; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 6px !important; }
+.mv-label em { font-style: normal; color: #C8102E; text-transform: none; letter-spacing: 0; font-weight: 500; margin-left: 3px; }
+.mv-parties { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mv-panel { background: #F5F5F7; border-radius: 12px; padding: 11px 14px; }
+.mv-name { font-size: 10.5pt; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 2px !important; }
+.mv-block { border: 1px solid #E5E5EA; border-radius: 12px; padding: 11px 14px; }
+.mv-block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.mv-car { font-size: 11pt; font-weight: 600; letter-spacing: -0.015em; }
+.mv-car span { color: #86868B; font-weight: 500; }
+.mv-cells { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+.mv-cell { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid #F0F0F2; }
+.mv-cell:nth-last-child(-n+2) { border-bottom: 0; }
+.mv-cell span { color: #6E6E73; }
+.mv-cell strong { font-weight: 600; text-align: right; }
+.mv-cols { display: grid; grid-template-columns: 1.05fr 1fr; gap: 10px; }
+.mv-price { display: flex; justify-content: space-between; align-items: baseline; background: #F5F5F7; border-radius: 10px; padding: 9px 12px; margin-bottom: 6px; }
+.mv-price strong { font-size: 15pt; font-weight: 700; letter-spacing: -0.03em; color: #C8102E; }
+.mv-rows > div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 2px; border-bottom: 1px solid #F0F0F2; }
+.mv-rows > div:last-child { border-bottom: 0; }
+.mv-rows span { color: #424245; }
+.mv-rows strong { font-weight: 700; font-size: 9.6pt; }
+.mv-rows b { font-weight: 600; text-align: right; }
+.mv-rows-soft { margin-top: 6px; padding-top: 4px; border-top: 1px solid #E5E5EA; }
+.mv-rows-soft span { color: #6E6E73; }
+.mv-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.mv-check { display: flex; align-items: flex-start; gap: 6px; }
+.mv-check i { flex: 0 0 9px; height: 9px; border: 1px solid #86868B; border-radius: 2.5px; margin-top: 1.5px; }
+.mv-fill { margin-top: 8px !important; color: #424245; }
+.mv-line { border-bottom: 1px dotted #A1A1A6; height: 16px; }
+.mv-note { font-size: 7.6pt; color: #6E6E73; margin-top: 2px !important; }
+.mv-place { font-size: 9pt; }
+.mv-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mv-signs > div { border: 1px solid #D2D2D7; border-radius: 12px; padding: 10px 14px; height: 80px; }
+.mv-signs small { color: #86868B; font-size: 7.2pt; }
+.mv-cg { column-count: 2; column-gap: 20px; font-size: 7.9pt; line-height: 1.5; color: #1D1D1F; text-align: justify; hyphens: manual; }
+.mv-cg p { margin: 0 0 7px; break-inside: avoid-column; }
+.mv-num { display: inline-block; min-width: 14px; color: #C8102E; font-weight: 700; }
+.mv-cg strong { font-weight: 600; }
 .mv-paraphe { margin-top: auto; }
-.mv-paraphe .mv-card { height: 62px; }
-.mv-foot { display: flex; justify-content: space-between; border-top: 1px solid #D2D2D7; padding-top: 5px; font-size: 6.5pt; color: #6E6E73; margin-top: auto; }
-.mv-page > .mv-sign { margin-bottom: 8px; }
+.mv-paraphe > div { height: 60px; }
+.mv-foot { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #E5E5EA; padding-top: 6px; font-size: 6.6pt; color: #86868B; margin-top: auto; }
+.mv-page > .mv-signs:not(.mv-paraphe) { margin-bottom: 6px; }

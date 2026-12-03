@@ -326,27 +326,48 @@
   var versionSelect = $('#version-full'), versionFree = $('#version-free');
   var versionList = [];
   function shortEngine(e) { return e[0].replace(/ ch\b/, ''); } // « 1.5 BlueHDi 130 ch EAT8 » -> « 1.5 BlueHDi 130 EAT8 »
+  var GAMMES = window.CANACARS_GAMMES || {};
   function fillVersions() {
     var f = form.elements, brand = brandKey(f.marque.value), model = f.modele.value.trim();
-    var trims = (brand && (FINITIONS[brand + '|' + model] || FINITIONS[brand])) || [];
-    var engines = (brand && MOTEURS[brand + '|' + model]) || [];
+    var year = int(f.annee.value);
+    var key = brand + '|' + model;
+    // sources par génération (années) si disponibles, sinon listes simples
+    var gens = GAMMES[key];
+    if (!gens) {
+      var tr = (brand && (FINITIONS[key] || FINITIONS[brand])) || [];
+      var en = (brand && MOTEURS[key]) || [];
+      gens = (tr.length || en.length) ? [{ de: null, a: null, f: tr, m: en }] : [];
+    }
+    var shown = gens.filter(function (g) { return !year || g.de == null || (year >= g.de && year <= g.a); });
+    var hint = $('#year-hint');
+    if (hint) {
+      if (!brand || !model) hint.textContent = '';
+      else if (GAMMES[key] && !year) hint.textContent = 'Saisissez l\u2019année : la liste ne montrera que les versions de cette génération.';
+      else if (GAMMES[key] && year && !shown.length) hint.textContent = 'Aucune génération connue pour ' + year + ' : vérifiez l\u2019année ou utilisez « Autre version ».';
+      else if (GAMMES[key] && year) hint.textContent = 'Versions de la génération ' + shown.map(function (g) { return g.de + '–' + (g.a >= 2026 ? 'aujourd\u2019hui' : g.a); }).join(' / ') + '.';
+      else hint.textContent = '';
+    }
     versionSelect.innerHTML = ''; versionList = [];
     versionSelect.appendChild(el('option', { value: '', text: brand && model ? '— Choisir la version —' : '— Choisissez d\u2019abord la marque et le modèle —' }));
-    if (engines.length) {
-      engines.forEach(function (e) {
-        var g = el('optgroup', { label: e[0] + ' \u00b7 ' + e[2] + ' \u00b7 ' + e[3] + (e[4] ? ' (' + e[4] + ')' : '') });
-        (trims.length ? trims : ['']).forEach(function (t) {
-          versionList.push({ engine: e, trim: t });
-          g.appendChild(el('option', { value: String(versionList.length - 1), text: (shortEngine(e) + ' ' + t).trim() + ' \u00b7 ' + e[1] + ' ch \u00b7 ' + e[2] }));
+    var multi = shown.length > 1;
+    shown.forEach(function (g) {
+      var period = g.de != null && multi ? ' (' + g.de + '–' + (g.a >= 2026 ? 'auj.' : g.a) + ')' : '';
+      if (g.m && g.m.length) {
+        g.m.forEach(function (e) {
+          var og = el('optgroup', { label: e[0] + ' \u00b7 ' + e[2] + ' \u00b7 ' + e[3] + (e[4] ? ' (' + e[4] + ')' : '') + period });
+          (g.f && g.f.length ? g.f : ['']).forEach(function (t) {
+            versionList.push({ engine: e, trim: t });
+            og.appendChild(el('option', { value: String(versionList.length - 1), text: (shortEngine(e) + ' ' + t).trim() + ' \u00b7 ' + e[1] + ' ch \u00b7 ' + e[2] }));
+          });
+          versionSelect.appendChild(og);
         });
-        versionSelect.appendChild(g);
-      });
-    } else {
-      trims.forEach(function (t) {
-        versionList.push({ engine: null, trim: t });
-        versionSelect.appendChild(el('option', { value: String(versionList.length - 1), text: t }));
-      });
-    }
+      } else {
+        (g.f || []).forEach(function (t) {
+          versionList.push({ engine: null, trim: t });
+          versionSelect.appendChild(el('option', { value: String(versionList.length - 1), text: t }));
+        });
+      }
+    });
     versionSelect.appendChild(el('option', { value: '__autre', text: 'Autre version (saisir)…' }));
     // resélectionner la version enregistrée
     var curE = f.motorisation.value.trim(), curT = f.version.value.trim(), found = -1;
@@ -380,6 +401,7 @@
   });
   versionFree.addEventListener('input', function () { form.elements.version.value = versionFree.value.trim(); form.elements.motorisation.value = ''; });
   form.elements.modele.addEventListener('change', fillVersions);
+  form.elements.annee.addEventListener('input', function () { if (String(form.elements.annee.value).length === 4 || !form.elements.annee.value) fillVersions(); });
 
 
   form.elements.marque.addEventListener('input', fillModels);

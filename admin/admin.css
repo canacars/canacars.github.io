@@ -105,3 +105,5 @@ body.admin { background: var(--grey-50); }
 .field-wide { grid-column: 1 / -1; }
 #version-free { margin-top: 8px; }
 #version-full optgroup { font-weight: 600; color: #4A4A50; }
+
+.year-hint { font-size: 13px; font-weight: 400; color: var(--grey-500); align-self: end; padding-bottom: 12px; }

@@ -412,18 +412,10 @@
       body: hello + '\n\nVotre ' + car + ' est en vente chez nous depuis ' + days + ' jours, au prix de ' + fmtNum(prix) + ' €.' +
         '\n\nAu vu des annonces comparables actuellement en ligne, nous vous proposons d’ajuster le prix affiché à ' + fmtNum(sp) + ' €, afin d’accélérer la vente. Votre net vendeur serait alors de ' + fmtNum(newNet) + ' €.' +
         '\n\nSi vous êtes d’accord, il vous suffit de répondre à ce mail en confirmant ce nouveau prix : nous mettrons l’annonce à jour le jour même.' + end });
-    list.push({ label: 'Faire un point sur la vente', subject: 'Votre ' + car + ' : point sur la vente',
-      body: hello + '\n\nNous vous faisons un point sur la vente de votre ' + car + ', en ligne depuis ' + days + ' jours au prix de ' + fmtNum(prix) + ' €.' +
-        '\n\n[Nombre d’appels, de visites et d’essais, retours des acheteurs]' +
-        '\n\nNous continuons la diffusion et vous tenons informé de toute offre sérieuse.' + end });
     list.push({ label: 'Mandat bientôt terminé', subject: 'Votre ' + car + ' : renouvellement du mandat',
       body: hello + '\n\nLe mandat de vente de votre ' + car + ' arrive à échéance le ' + frDate(fin) + '.' +
         '\n\nNous vous proposons de le renouveler pour ' + m.duree_mois + ' mois aux mêmes conditions' + (sp ? ', éventuellement avec un prix ajusté à ' + fmtNum(sp) + ' € pour accélérer la vente (net vendeur : ' + fmtNum(newNet) + ' €)' : '') + '.' +
         '\n\nMerci de nous indiquer votre choix en réponse à ce mail.' + end });
-    list.push({ label: 'Véhicule vendu', subject: 'Votre ' + car + ' : vente conclue',
-      body: hello + '\n\nBonne nouvelle : votre ' + car + ' a trouvé acquéreur.' +
-        '\n\nNous vous contactons pour fixer le rendez-vous de signature de la cession. Le prix net convenu de ' + fmtNum(m.net_vendeur) + ' € vous sera versé par virement instantané le jour de la vente.' +
-        '\n\nPensez à vous munir de votre pièce d’identité et du double des clés.' + end });
     return list;
   }
   var menuEl = null;

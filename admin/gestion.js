@@ -33,6 +33,7 @@
 
   /* ---------- navigation ---------- */
   window.CANACARS_GESTION = {
+    mailMenuForAnnonce: function (btn, v) { mailMenuForAnnonce(btn, v); },
     hideAll: function () { Object.keys(VIEWS).forEach(function (k) { $(VIEWS[k]).hidden = true; }); $('#g-setup').hidden = true; },
     show: function (view, id) {
       $(VIEWS[view]).hidden = false;
@@ -314,7 +315,7 @@
     ct.className = f.ct_ok.checked ? 'g-ok' : '';
   }
   function updateActions(m) {
-    ['#ga-mandat', '#ga-parebrise', '#ga-publier'].forEach(function (s) { $(s).disabled = !m; });
+    ['#ga-mandat', '#ga-parebrise', '#ga-publier', '#ga-mail'].forEach(function (s) { $(s).disabled = !m; });
     $('#ga-note').hidden = !!m;
     $('#ga-publier').textContent = m && m.annonce_id ? 'Voir l’annonce sur le site ↗' : 'Publier l’annonce sur le site';
   }
@@ -385,6 +386,80 @@
   });
   $('#ga-mandat').addEventListener('click', function () { var m = currentM(); if (m) printDoc(mandatHTML(m, clientById(m.client_id)), null, 'Mandat de vente - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' ')); });
   $('#ga-parebrise').addEventListener('click', function () { var m = currentM(); if (m) printDoc(parebriseHTML(m), 'landscape', 'Fiche pare-brise - ' + [m.marque, m.modele].filter(Boolean).join(' ')); });
+
+  /* ---------- Mails pré-rédigés au vendeur (dépôt-vente) ---------- */
+  var GMAIL_ACCOUNT = 'canacars.contact@gmail.com';
+  function gmailUrl(to, subject, body) {
+    return 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(GMAIL_ACCOUNT) + '&view=cm&fs=1&to=' + encodeURIComponent(to || '') +
+      '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  function politeName(c) {
+    if (!c) return 'Bonjour,';
+    if (c.type === 'professionnel' && c.societe && !c.nom) return 'Bonjour,';
+    var nom = (c.nom || '').toLowerCase().replace(/(^|[\s-])\S/g, function (x) { return x.toUpperCase(); });
+    return 'Bonjour ' + (c.civilite ? c.civilite + ' ' + nom : [c.prenom, nom].filter(Boolean).join(' ')) + ',';
+  }
+  function vendorMails(m, c, prixActuel) {
+    var car = [m.marque, m.modele].filter(Boolean).join(' ');
+    var prix = prixActuel || m.prix_affiche;
+    var AG = window.CANACARS_AGE, days = AG ? AG.days(m.date_debut) : null;
+    var sp = AG && prix ? AG.suggest(prix) : null;
+    var newNet = sp ? sp - commissionFor(sp) : null;
+    var fin = addMonths(m.date_debut, m.duree_mois);
+    var hello = politeName(c), end = '\n\nNous restons à votre disposition au ' + SOCIETE.tel + '.\n\nBien cordialement,';
+    var list = [];
+    if (sp) list.push({ label: 'Proposer une baisse de prix', subject: 'Votre ' + car + ' : proposition d’ajustement du prix',
+      body: hello + '\n\nVotre ' + car + ' est en vente chez nous depuis ' + days + ' jours, au prix de ' + fmtNum(prix) + ' €.' +
+        '\n\nAu vu des annonces comparables actuellement en ligne, nous vous proposons d’ajuster le prix affiché à ' + fmtNum(sp) + ' €, afin d’accélérer la vente. Votre net vendeur serait alors de ' + fmtNum(newNet) + ' €.' +
+        '\n\nSi vous êtes d’accord, il vous suffit de répondre à ce mail en confirmant ce nouveau prix : nous mettrons l’annonce à jour le jour même.' + end });
+    list.push({ label: 'Faire un point sur la vente', subject: 'Votre ' + car + ' : point sur la vente',
+      body: hello + '\n\nNous vous faisons un point sur la vente de votre ' + car + ', en ligne depuis ' + days + ' jours au prix de ' + fmtNum(prix) + ' €.' +
+        '\n\n[Nombre d’appels, de visites et d’essais, retours des acheteurs]' +
+        '\n\nNous continuons la diffusion et vous tenons informé de toute offre sérieuse.' + end });
+    list.push({ label: 'Mandat bientôt terminé', subject: 'Votre ' + car + ' : renouvellement du mandat',
+      body: hello + '\n\nLe mandat de vente de votre ' + car + ' arrive à échéance le ' + frDate(fin) + '.' +
+        '\n\nNous vous proposons de le renouveler pour ' + m.duree_mois + ' mois aux mêmes conditions' + (sp ? ', éventuellement avec un prix ajusté à ' + fmtNum(sp) + ' € pour accélérer la vente (net vendeur : ' + fmtNum(newNet) + ' €)' : '') + '.' +
+        '\n\nMerci de nous indiquer votre choix en réponse à ce mail.' + end });
+    list.push({ label: 'Véhicule vendu', subject: 'Votre ' + car + ' : vente conclue',
+      body: hello + '\n\nBonne nouvelle : votre ' + car + ' a trouvé acquéreur.' +
+        '\n\nNous vous contactons pour fixer le rendez-vous de signature de la cession. Le prix net convenu de ' + fmtNum(m.net_vendeur) + ' € vous sera versé par virement instantané le jour de la vente.' +
+        '\n\nPensez à vous munir de votre pièce d’identité et du double des clés.' + end });
+    return list;
+  }
+  var menuEl = null;
+  function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; } }
+  document.addEventListener('click', function (e) { if (menuEl && !e.target.closest('.mail-menu') && !e.target.closest('.btn-mail')) closeMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  function showMailMenu(btn, m, c, prixActuel) {
+    closeMenu();
+    if (!c || !c.email) { window.alert('Pas d’adresse e-mail pour ce vendeur : ajoutez-la dans sa fiche client.'); return; }
+    menuEl = el('div', { class: 'mail-menu', role: 'menu' }, [el('p', { class: 'mail-menu-title', text: 'Mail à ' + clientName(c) })]);
+    vendorMails(m, c, prixActuel).forEach(function (t) {
+      var a = el('a', { role: 'menuitem', href: gmailUrl(c.email, t.subject, t.body), target: '_blank', rel: 'noopener', text: t.label });
+      a.addEventListener('click', function () { setTimeout(closeMenu, 50); });
+      menuEl.appendChild(a);
+    });
+    menuEl.appendChild(el('p', { class: 'mail-menu-note', text: 'S’ouvre dans Gmail (' + GMAIL_ACCOUNT + '), prêt à relire avant envoi.' }));
+    document.body.appendChild(menuEl);
+    var r = btn.getBoundingClientRect();
+    menuEl.style.top = (window.scrollY + r.bottom + 6) + 'px';
+    menuEl.style.left = Math.max(12, Math.min(window.scrollX + r.right - menuEl.offsetWidth, window.innerWidth - menuEl.offsetWidth - 12)) + 'px';
+  }
+  function mailMenuForAnnonce(btn, v) {
+    if (menuEl) { closeMenu(); return; }
+    btn.disabled = true;
+    loadAll().then(function () {
+      var m = mandats.filter(function (x) { return x.annonce_id === v.id && x.statut === 'en_cours'; })[0] || mandats.filter(function (x) { return x.annonce_id === v.id; })[0];
+      if (!m) { window.alert('Cette annonce n’est reliée à aucun mandat. Créez le mandat du vendeur (Gestion > Mandats) et reliez-le à l’annonce pour retrouver son e-mail.'); return; }
+      showMailMenu(btn, m, clientById(m.client_id), v.prix);
+    }).catch(function (e) { window.alert('Impossible de charger le mandat : ' + e.message); })
+      .then(function () { btn.disabled = false; });
+  }
+  $('#ga-mail').addEventListener('click', function () {
+    var m = currentM(); if (!m) return;
+    if (menuEl) { closeMenu(); return; }
+    showMailMenu($('#ga-mail'), m, clientById(m.client_id), m.prix_affiche);
+  });
 
   /* ---------- clients ---------- */
   var cFilter = 'tous';

@@ -379,3 +379,11 @@ body.admin.apple { background: #F5F5F7; }
 .veh-cell .age { display: flex; width: max-content; margin-top: 6px; }
 .veh-cell span { display: block; }
 .nowrap { white-space: nowrap; }
+
+/* Menu des mails pré-rédigés */
+.mail-menu { position: absolute; z-index: 60; width: 300px; background: #fff; border: 1px solid #D2D2D7; border-radius: 14px; box-shadow: 0 14px 40px rgba(0,0,0,.16); padding: 8px; }
+.mail-menu-title { margin: 4px 8px 6px; font-size: 12px; font-weight: 600; color: #6E6E73; text-transform: uppercase; letter-spacing: .06em; }
+.mail-menu a { display: block; padding: 10px 10px; border-radius: 9px; color: #1D1D1F; text-decoration: none; font-size: 14px; }
+.mail-menu a:hover, .mail-menu a:focus { background: #F5F5F7; color: var(--red); outline: none; }
+.mail-menu-note { margin: 6px 8px 2px; font-size: 11.5px; color: #86868B; }
+.btn-mail { white-space: nowrap; }

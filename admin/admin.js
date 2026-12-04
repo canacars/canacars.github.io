@@ -133,7 +133,7 @@
   function ageLevel(days) { return days == null ? null : days >= AGE_OLD ? 'old' : days >= AGE_WATCH ? 'watch' : 'new'; }
   var AGE_TXT = { 'new': 'Récente', watch: 'À surveiller', old: 'À baisser' };
   function suggestedPrice(p) { if (!p) return null; var s = Math.floor(p * 0.97 / 100) * 100 - 10; return s > 0 && s < p ? s : null; }
-  window.CANACARS_AGE = { days: ageDays, level: ageLevel, label: AGE_TXT };
+  window.CANACARS_AGE = { days: ageDays, level: ageLevel, label: AGE_TXT, suggest: suggestedPrice };
   $('#stat-old-btn').addEventListener('click', function () { onlyOld = !onlyOld; renderList(); });
   $('#age-filter-off').addEventListener('click', function () { onlyOld = false; renderList(); });
   function renderList() {
@@ -190,7 +190,7 @@
       if (lvl) ageBadge = el('em', { class: 'age age-' + lvl, title: 'En ligne depuis ' + days + ' jour' + (days > 1 ? 's' : ''), text: AGE_TXT[lvl] + ' · ' + days + ' j' });
       if (lvl === 'old' && v.prix) {
         var sp = suggestedPrice(v.prix);
-        if (v.type === 'depot-vente') priceHelp = el('span', { class: 'price-hint', text: 'Proposer une baisse au vendeur' + (sp ? ' (' + fmtNum(sp) + ' €)' : '') });
+        if (v.type === 'depot-vente') priceHelp = el('span', { class: 'price-hint', text: 'Baisse à proposer au vendeur' + (sp ? ' (' + fmtNum(sp) + ' €)' : '') });
         else if (sp) {
           var bDown = el('button', { type: 'button', class: 'btn-drop', text: '↓ Baisser à ' + fmtNum(sp) + ' €' });
           bDown.addEventListener('click', function () {
@@ -201,6 +201,11 @@
           });
           priceHelp = bDown;
         }
+      }
+      if (v.type === 'depot-vente' && !sold && v.publie) {
+        var bMail = el('button', { type: 'button', class: 'btn btn-outline btn-sm btn-mail', text: '✉ Écrire au vendeur' });
+        bMail.addEventListener('click', function () { if (window.CANACARS_GESTION) window.CANACARS_GESTION.mailMenuForAnnonce(bMail, v); });
+        actions.unshift(bMail);
       }
       var statut = !v.publie ? ['pill-off', 'Retiré du site'] : sold ? ['pill-sold', 'Vendu (visible)'] : ['pill-on', 'En ligne'];
       var row = el('tr', { class: 'row-click' + (v.publie && !sold ? '' : ' is-sold'), title: 'Cliquer pour modifier l\u2019annonce' }, [

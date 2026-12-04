@@ -154,8 +154,6 @@
     }
     (onlyOld ? olds : all).forEach(function (v) {
       var thumb = v.photos && v.photos[0] ? el('img', { class: 'veh-thumb', src: v.photos[0], alt: '' }) : el('span', { class: 'veh-thumb' });
-      var edit = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Modifier' });
-      edit.addEventListener('click', function () { go('edit', v.id); });
       function patch(body, btn) {
         btn.disabled = true;
         body.updated_at = new Date().toISOString();
@@ -168,7 +166,7 @@
         if (val) h.vendu = new Date().toISOString().slice(0, 10); else delete h.vendu;
         return h;
       }
-      var sold = isSold(v), actions = [edit];
+      var sold = isSold(v), actions = [];
       if (v.publie && !sold) {
         var bSold = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Marquer vendu' });
         bSold.addEventListener('click', function () { patch({ historique: withVendu(true) }, bSold); });
@@ -205,17 +203,19 @@
         }
       }
       var statut = !v.publie ? ['pill-off', 'Retiré du site'] : sold ? ['pill-sold', 'Vendu (visible)'] : ['pill-on', 'En ligne'];
-      tb.appendChild(el('tr', { class: v.publie && !sold ? '' : 'is-sold' }, [
+      var row = el('tr', { class: 'row-click' + (v.publie && !sold ? '' : ' is-sold'), title: 'Cliquer pour modifier l\u2019annonce' }, [
         el('td', {}, [el('div', { class: 'veh-cell' }, [thumb, el('div', {}, [
           el('strong', { text: v.marque + ' ' + v.modele }),
           el('span', { text: [v.annee, v.km != null ? fmtNum(v.km) + ' km' : null, v.energie].filter(Boolean).join(' · ') }),
           ageBadge
         ])])]),
-        el('td', {}, [el('div', { text: v.prix ? fmtNum(v.prix) + ' €' : 'Sur demande' }), priceHelp]),
-        el('td', { text: v.type === 'depot-vente' ? 'Dépôt-vente' : 'Stock' }),
+        el('td', {}, [el('div', { class: 'nowrap', text: v.prix ? fmtNum(v.prix) + ' €' : 'Sur demande' }), priceHelp]),
+        el('td', { class: 'nowrap', text: v.type === 'depot-vente' ? 'Dépôt-vente' : 'Stock' }),
         el('td', {}, [el('span', { class: 'pill ' + statut[0], text: statut[1] })]),
         el('td', { class: 'right' }, [el('span', { class: 'row-actions' }, actions)])
-      ]));
+      ]);
+      row.addEventListener('click', function (e) { if (e.target.closest('button, a')) return; go('edit', v.id); });
+      tb.appendChild(row);
     });
   }
   function alertRow(e) { $('#hello').textContent = 'Erreur : ' + e.message; }

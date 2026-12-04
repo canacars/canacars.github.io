@@ -90,11 +90,14 @@
     list.forEach(function (m) {
       var fin = addMonths(m.date_debut, m.duree_mois), late = m.statut === 'en_cours' && fin < today();
       var st = STATUTS[m.statut] || STATUTS.en_cours;
+      var AG = window.CANACARS_AGE, days = AG && m.statut === 'en_cours' ? AG.days(m.date_debut) : null, lvl = days == null ? null : AG.level(days);
+      var ageBadge = lvl ? el('em', { class: 'age age-' + lvl, text: AG.label[lvl] + ' · ' + days + ' j' }) : null;
+      var left = Math.ceil((new Date(fin + 'T12:00:00') - Date.now()) / 864e5), soon = m.statut === 'en_cours' && !late && left <= 7;
       var tr = el('tr', { class: 'g-row' + (m.statut === 'en_cours' ? '' : ' is-sold') }, [
-        el('td', {}, [el('strong', { text: [m.marque, m.modele].filter(Boolean).join(' ') }), el('span', { class: 'g-sub', text: [m.immatriculation, m.km != null ? fmtNum(m.km) + ' km' : null].filter(Boolean).join(' · ') })]),
+        el('td', {}, [el('strong', { text: [m.marque, m.modele].filter(Boolean).join(' ') }), el('span', { class: 'g-sub', text: [m.immatriculation, m.km != null ? fmtNum(m.km) + ' km' : null].filter(Boolean).join(' · ') }), ageBadge]),
         el('td', { text: clientName(clientById(m.client_id)) }),
-        el('td', { text: eur(m.prix_affiche) }),
-        el('td', { class: late ? 'g-late' : '', text: frDate(fin) + (late ? ' · dépassé' : '') }),
+        el('td', {}, [el('div', { text: eur(m.prix_affiche) }), lvl === 'old' ? el('span', { class: 'price-hint', text: 'Proposer une baisse au vendeur' }) : null]),
+        el('td', { class: late ? 'g-late' : soon ? 'g-soon' : '', text: frDate(fin) + (late ? ' · dépassé' : soon ? ' · dans ' + left + ' j' : '') }),
         el('td', {}, [el('span', { class: 'pill ' + st[0], text: st[1] })])
       ]);
       tr.addEventListener('click', function () { A.go('mandat', m.id); });

@@ -351,3 +351,23 @@ body.admin.apple { background: #F5F5F7; }
 .pr-info .muted { font-size: 14px; }
 .pr-acts { display: flex; gap: 8px; flex-wrap: wrap; }
 .pr-acts .btn { padding: 10px 16px; min-height: 40px; font-size: 14px; }
+/* Ancienneté des annonces */
+.age { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 980px; margin-top: 4px; white-space: nowrap; }
+.age::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.veh-cell .age, .g-row td .age { display: inline-flex; }
+.age-new { color: #1E7B3E; background: #EAF7EE; }
+.age-watch { color: #A35A00; background: #FFF4E0; }
+.age-old { color: #B00D26; background: #FDECEE; }
+.age-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -8px 0 0; font-size: 13px; }
+.age-legend .age { margin: 0; }
+.age-filter { font-size: 13px; color: #6E6E73; margin-left: auto; }
+.age-filter button { font: inherit; border: 0; background: none; color: var(--red); cursor: pointer; text-decoration: underline; padding: 0; }
+.stat-alert { font: inherit; text-align: left; border: 0; cursor: pointer; transition: box-shadow .15s; }
+.stat-alert.has strong { color: var(--red); }
+.stat-alert[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--red); }
+.stat-alert small { font-size: 11px; color: #86868B; }
+.btn-drop { display: inline-block; margin-top: 6px; font: inherit; font-size: 12px; font-weight: 600; color: var(--red); background: #FDECEE; border: 0; border-radius: 980px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+.btn-drop:hover { background: #F9D5DB; }
+.btn-drop:disabled { opacity: .5; }
+.price-hint { display: block; margin-top: 4px; font-size: 12px; color: #A35A00; max-width: 180px; }
+.g-soon { color: #A35A00; font-weight: 600; }

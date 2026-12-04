@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=46">
-<link rel="stylesheet" href="admin.css?v=47">
+<link rel="stylesheet" href="../style.css?v=48">
+<link rel="stylesheet" href="admin.css?v=48">
 </head>
 <body class="admin apple">
 
@@ -67,7 +67,9 @@
 <div class="stat"><span>En ligne</span><strong id="stat-online">–</strong></div>
 <div class="stat"><span>Vendus ou retirés</span><strong id="stat-sold">–</strong></div>
 <div class="stat"><span>Dépôt-vente</span><strong id="stat-depot">–</strong></div>
+<button type="button" class="stat stat-alert" id="stat-old-btn" aria-pressed="false"><span>À baisser <small>(+ de 30 jours)</small></span><strong id="stat-old">–</strong></button>
 </div>
+<p class="age-legend"><span class="age age-new">Récente · 0–14 j</span><span class="age age-watch">À surveiller · 15–30 j</span><span class="age age-old">Ancienne · + de 30 j</span><span class="age-filter" id="age-filter" hidden>Filtre actif : annonces à baisser · <button type="button" id="age-filter-off">Tout afficher</button></span></p>
 <div class="table-card">
 <table class="admin-table">
 <thead><tr><th scope="col">Véhicule</th><th scope="col">Prix</th><th scope="col">Type</th><th scope="col">Statut</th><th scope="col" class="right">Actions</th></tr></thead>
@@ -329,12 +331,12 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=46"></script>
-<script src="modeles.js?v=46"></script>
-<script src="equipements.js?v=46"></script>
-<script src="admin.js?v=47"></script>
-<script src="gestion.js?v=46"></script>
-<script src="prospection.js?v=47"></script>
+<script src="../config.js?v=48"></script>
+<script src="modeles.js?v=48"></script>
+<script src="equipements.js?v=48"></script>
+<script src="admin.js?v=48"></script>
+<script src="gestion.js?v=48"></script>
+<script src="prospection.js?v=48"></script>
 <div id="print-area" aria-hidden="true"></div>
 </body>
 </html>

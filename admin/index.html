@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css?v=46">
-<link rel="stylesheet" href="admin.css?v=46">
+<link rel="stylesheet" href="admin.css?v=47">
 </head>
 <body class="admin apple">
 
@@ -48,6 +48,8 @@
 <span class="nav-group">Gestion · privé</span>
 <button type="button" class="admin-link" data-go="mandats">Mandats</button>
 <button type="button" class="admin-link" data-go="clients">Clients</button>
+<span class="nav-group">Prospection</span>
+<button type="button" class="admin-link" data-go="prospection">Leboncoin</button>
 <a class="admin-link" href="../index.html" target="_blank" rel="noopener">Voir le site ↗</a>
 <span class="spacer"></span>
 <button type="button" class="admin-link subtle" id="logout">Se déconnecter</button>
@@ -300,6 +302,24 @@
 </form>
 </section>
 
+<!-- ================= PROSPECTION ================= -->
+<section id="view-prospection" hidden>
+<div class="admin-head"><div><h1>Prospection Leboncoin</h1><p class="muted">Vos recherches enregistrées : un clic ouvre Leboncoin avec les critères déjà réglés.</p></div></div>
+<div id="pr-local" class="panel g-setup" hidden><h2>Recherches gardées sur cet ordinateur</h2><p>Pour les retrouver sur tous vos ordinateurs, ouvrez Supabase &gt; SQL Editor, collez le contenu du fichier <strong>outils/prospection.sql</strong> du site et cliquez sur « Run ». C'est à faire une seule fois ; vos recherches seront alors transférées automatiquement.</p></div>
+<div id="pr-list" class="pr-list"></div>
+<form id="pr-form" class="panel" novalidate>
+<h2 id="pr-form-title">Ajouter une recherche</h2>
+<p class="muted" style="font-size:14px">Sur Leboncoin, réglez vos filtres (voitures, particuliers, secteur, prix, km…), puis copiez l'adresse de la page dans la barre du navigateur et collez-la ici.</p>
+<div class="form-grid">
+<label class="field">Nom<input name="nom" placeholder="Ex. : SUV de particuliers · 94 · moins de 15 000 €" autocomplete="off"></label>
+<label class="field">Adresse Leboncoin<input name="url" type="url" placeholder="https://www.leboncoin.fr/recherche?…" autocomplete="off"></label>
+<label class="field field-wide">Note (facultatif)<input name="notes" autocomplete="off"></label>
+</div>
+<div class="pr-acts"><button class="btn btn-red" type="submit">Enregistrer</button><button class="btn btn-outline" type="button" id="pr-cancel" hidden>Annuler</button></div>
+<p class="form-status" id="pr-status"></p>
+</form>
+</section>
+
 <div id="g-setup" class="panel g-setup" hidden><h2>Une étape avant de commencer</h2><p>Les tables « clients » et « mandats » n'existent pas encore dans votre base Supabase. Ouvrez Supabase &gt; SQL Editor, collez le contenu du fichier <strong>outils/gestion.sql</strong> du site et cliquez sur « Run ». C'est à faire une seule fois.</p></div>
 </main>
 </div>
@@ -312,8 +332,9 @@
 <script src="../config.js?v=46"></script>
 <script src="modeles.js?v=46"></script>
 <script src="equipements.js?v=46"></script>
-<script src="admin.js?v=46"></script>
+<script src="admin.js?v=47"></script>
 <script src="gestion.js?v=46"></script>
+<script src="prospection.js?v=47"></script>
 <div id="print-area" aria-hidden="true"></div>
 </body>
 </html>

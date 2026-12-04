@@ -64,11 +64,13 @@
   function go(view, id) {
     var isG = G_VIEWS.indexOf(view) !== -1;
     $('#view-list').hidden = view !== 'list';
-    $('#view-edit').hidden = view === 'list' || isG;
+    $('#view-edit').hidden = view === 'list' || isG || view === 'prospection';
     if (window.CANACARS_GESTION) window.CANACARS_GESTION.hideAll();
+    if (window.CANACARS_PROSPECTION) window.CANACARS_PROSPECTION.hide();
     var navKey = view === 'mandat' ? 'mandats' : view === 'client' ? 'clients' : view;
     $$('.admin-link[data-go]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-go') === navKey); });
     if (view === 'list') loadList();
+    else if (view === 'prospection') { if (window.CANACARS_PROSPECTION) window.CANACARS_PROSPECTION.show(); }
     else if (isG) { if (window.CANACARS_GESTION) window.CANACARS_GESTION.show(view, id); }
     else openEditor(id);
     window.scrollTo(0, 0);

@@ -135,14 +135,16 @@
     });
   }
   /* Ancienneté des annonces : pastilles et baisse de prix suggérée */
-  var AGE_WATCH = 15, AGE_OLD = 31, onlyOld = false;
+  var AGE_WATCH = 15, AGE_OLD = 31, ageFilter = null;
   function ageDays(d) { if (!d) return null; return Math.max(0, Math.floor((Date.now() - new Date(d + 'T12:00:00')) / 864e5)); }
   function ageLevel(days) { return days == null ? null : days >= AGE_OLD ? 'old' : days >= AGE_WATCH ? 'watch' : 'new'; }
   var AGE_TXT = { 'new': 'Récente', watch: 'À surveiller', old: 'À baisser' };
   function suggestedPrice(p) { if (!p) return null; var s = Math.floor(p * 0.97 / 100) * 100 - 10; return s > 0 && s < p ? s : null; }
   window.CANACARS_AGE = { days: ageDays, level: ageLevel, label: AGE_TXT, suggest: suggestedPrice };
-  $('#stat-old-btn').addEventListener('click', function () { onlyOld = !onlyOld; renderList(); });
-  $('#age-filter-off').addEventListener('click', function () { onlyOld = false; renderList(); });
+  $('#stat-old-btn').addEventListener('click', function () { ageFilter = ageFilter === 'old' ? null : 'old'; renderList(); });
+  $('#age-filter-off').addEventListener('click', function () { ageFilter = null; renderList(); });
+  $$('[data-age]').forEach(function (b) { b.addEventListener('click', function () { var a = b.getAttribute('data-age'); ageFilter = ageFilter === a ? null : a; renderList(); }); });
+  var AGE_FILTER_TXT = { 'new': 'Annonces récentes', watch: 'Annonces à surveiller', old: 'Annonces anciennes, à baisser' };
   function renderList() {
     var tb = $('#rows'); tb.innerHTML = '';
     function isSold(v) { return !!(v.historique && v.historique.vendu); }
@@ -150,8 +152,13 @@
     var olds = all.filter(function (v) { return isLive(v) && ageLevel(ageDays(v.date_ajout)) === 'old'; });
     $('#stat-old').textContent = olds.length;
     $('#stat-old-btn').classList.toggle('has', olds.length > 0);
-    $('#stat-old-btn').setAttribute('aria-pressed', onlyOld ? 'true' : 'false');
-    $('#age-filter').hidden = !onlyOld;
+    var byAge = { 'new': [], watch: [], old: olds };
+    all.forEach(function (v) { var l = isLive(v) ? ageLevel(ageDays(v.date_ajout)) : null; if (l === 'new' || l === 'watch') byAge[l].push(v); });
+    $$('[data-age]').forEach(function (b) { var a = b.getAttribute('data-age'); b.setAttribute('aria-pressed', ageFilter === a ? 'true' : 'false'); b.classList.toggle('dim', !!ageFilter && ageFilter !== a); });
+    $$('[data-age-count]').forEach(function (c) { c.textContent = byAge[c.getAttribute('data-age-count')].length; });
+    $('#stat-old-btn').setAttribute('aria-pressed', ageFilter === 'old' ? 'true' : 'false');
+    $('#age-filter').hidden = !ageFilter;
+    $('#age-filter-txt').textContent = ageFilter ? AGE_FILTER_TXT[ageFilter] + ' (' + byAge[ageFilter].length + ')' : '';
     $('#stat-online').textContent = all.filter(function (v) { return v.publie && !isSold(v); }).length;
     $('#stat-sold').textContent = all.filter(function (v) { return isSold(v) || !v.publie; }).length;
     $('#stat-depot').textContent = all.filter(function (v) { return v.publie && !isSold(v) && v.type === 'depot-vente'; }).length;
@@ -159,7 +166,7 @@
       tb.appendChild(el('tr', {}, [el('td', { colspan: '5', text: 'Aucune annonce pour le moment. Cliquez sur « Ajouter un véhicule ».' })]));
       return;
     }
-    (onlyOld ? olds : all).forEach(function (v) {
+    (ageFilter ? byAge[ageFilter] : all).forEach(function (v) {
       var thumb = v.photos && v.photos[0] ? el('img', { class: 'veh-thumb', src: v.photos[0], alt: '' }) : el('span', { class: 'veh-thumb' });
       function patch(body, btn) {
         btn.disabled = true;

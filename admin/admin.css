@@ -417,3 +417,10 @@ body.admin.apple { background: #F5F5F7; }
 .cost-summary.ok { color: #1E7B3C; }
 .cost-summary.warn { color: #B25E00; }
 @media (max-width: 640px) { .dash-chart { gap: 4px; height: 150px; } .dash-m { font-size: 10px; } }
+
+/* Pastilles d'ancienneté cliquables (filtre de la liste) */
+.age-legend button.age { font-family: inherit; border: 1px solid transparent; cursor: pointer; padding: 5px 11px; transition: opacity .15s, border-color .15s; }
+.age-legend button.age b { font-weight: 700; margin-left: 4px; }
+.age-legend button.age:hover { border-color: currentColor; }
+.age-legend button.age[aria-pressed="true"] { border-color: currentColor; box-shadow: 0 0 0 1px currentColor inset; }
+.age-legend button.age.dim { opacity: .45; }

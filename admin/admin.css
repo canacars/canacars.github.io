@@ -442,3 +442,43 @@ body.admin.apple { background: #F5F5F7; }
 .sell-res.neg .big strong { color: var(--red); }
 .sell-actions { display: flex; justify-content: flex-end; gap: 10px; }
 @media (max-width: 560px) { .sell-grid, .sell-res { grid-template-columns: 1fr 1fr !important; } .sell-form { padding: 20px; } }
+
+/* ---------- Touches de couleur (thème CANACARS : rouge, noir, gris Apple) ---------- */
+/* Titres de sections numérotées : pastille rouge */
+.apple .panel h2 .h-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-right: 12px; border-radius: 50%; background: var(--red); color: #fff; font-size: 15px; font-weight: 700; letter-spacing: 0; vertical-align: 3px; }
+/* Récapitulatif (mandat, aperçu) : carte sombre qui ressort */
+.apple .g-summary { background: #1D1D1F; color: #F5F5F7; border-top: 4px solid var(--red); box-shadow: 0 12px 30px rgba(29,29,31,.18); }
+.apple .g-summary .aside-label { color: #A1A1A6; }
+.apple .g-summary .g-price { color: #fff; }
+.apple .g-summary .g-dl dt { color: #A1A1A6; }
+.apple .g-summary .g-dl dd { color: #fff; }
+.apple .g-summary #gs-net { color: #7EE2A0; }
+.apple .g-summary #gs-com { color: #FF8A99; }
+/* Zone « Relier à une annonce » : à mettre en avant */
+.apple .g-link { background: #FFF5F6; border: 1px solid #F8D3D9; border-left: 4px solid var(--red); color: #8E0C21; font-weight: 600; }
+.apple .g-link .year-hint { color: #9A5A64; font-weight: 400; }
+.apple .g-link select { background-color: #fff; border-color: #F1BFC7; }
+/* Boutons d'action : documents en rouge doux, mail en sombre */
+.apple .g-actions { gap: 10px; }
+.apple #ga-mandat { background: var(--red); color: #fff; border-color: var(--red); font-weight: 600; }
+.apple #ga-mandat:hover:not(:disabled) { background: #A50D26; }
+.apple #ga-parebrise { background: #FFF1F3; color: #A50D26; border-color: #F5C2CB; }
+.apple #ga-mail { background: #1D1D1F; color: #fff; border-color: #1D1D1F; }
+.apple #ga-publier { background: #EEF7F1; color: #1E7B3C; border-color: #BFE3CB; }
+.apple .g-actions .btn::before { font-size: 15px; margin-right: 8px; opacity: .9; }
+.apple #ga-mandat::before { content: "↓"; }
+.apple #ga-parebrise::before { content: "↓"; }
+/* « + Créer un nouveau client » et autres ajouts */
+.apple #gmf-newclient, .apple .btn-add { color: var(--red); border: 1.5px dashed #E8A1AD; background: #FFF8F9; }
+.apple #gmf-newclient:hover, .apple .btn-add:hover { border-style: solid; border-color: var(--red); }
+/* Cartes de chiffres : liseré coloré discret */
+.apple .stat { position: relative; overflow: hidden; }
+.apple .stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #D2D2D7; }
+.apple .stats > .stat:nth-child(1)::before { background: var(--red); }
+.apple .stats > .stat:nth-child(2)::before { background: #1D1D1F; }
+.apple .stats > .stat:nth-child(3)::before { background: #34A853; }
+.apple .stats > .stat:nth-child(4)::before { background: #F29900; }
+/* Lignes cliquables : survol teinté rouge très léger */
+.apple .row-click:hover td { background: #FFF7F8; }
+/* Champs : focus rouge */
+.apple .field input:focus, .apple .field select:focus, .apple .field textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,16,46,.12); outline: none; }

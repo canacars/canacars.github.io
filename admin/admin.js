@@ -839,4 +839,15 @@
   } else {
     showLogin();
   }
+
+  /* Titres « 1. Vendeur » : numéro en pastille */
+  Array.prototype.forEach.call(document.querySelectorAll('.panel h2'), function (h) {
+    var n = h.firstChild;
+    if (!n || n.nodeType !== 3) return;
+    var m = n.nodeValue.match(/^\s*(\d+)\.\s*/);
+    if (!m) return;
+    n.nodeValue = n.nodeValue.slice(m[0].length);
+    var b = document.createElement('span'); b.className = 'h-num'; b.textContent = m[1]; b.setAttribute('aria-hidden', 'true');
+    h.insertBefore(b, n);
+  });
 })();

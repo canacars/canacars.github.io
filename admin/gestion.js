@@ -398,7 +398,20 @@
   var GMAIL_ACCOUNT = 'canacars.contact@gmail.com';
   function gmailUrl(to, subject, body) {
     return 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(GMAIL_ACCOUNT) + '&view=cm&fs=1&to=' + encodeURIComponent(to || '') +
-      '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      '&su=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
+  }
+  /* Gmail n'ajoute la signature (logo, lien) que si le message s'ouvre vide :
+     on copie donc le texte, Gmail s'ouvre avec la signature, il reste à coller (Cmd + V). */
+  function copyText(t) {
+    var ok = false;
+    try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch (e) {}
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).catch(function () {});
+    return ok || !!navigator.clipboard;
+  }
+  function toast(msg) {
+    var t = el('div', { class: 'cc-toast', role: 'status', text: msg });
+    document.body.appendChild(t);
+    setTimeout(function () { t.classList.add('out'); setTimeout(function () { t.remove(); }, 400); }, 6000);
   }
   function politeName(c) {
     if (!c) return 'Bonjour,';
@@ -434,14 +447,18 @@
     menuEl = el('div', { class: 'mail-menu', role: 'menu' }, [el('p', { class: 'mail-menu-title', text: (c && c.email ? 'Mail à ' : 'Vendeur : ') + clientName(c) })]);
     if (!c || !c.email) menuEl.appendChild(el('p', { class: 'mail-menu-note', text: 'Pas d’adresse e-mail dans la fiche client : ajoutez-la pour envoyer les mails.' }));
     (c && c.email ? vendorMails(m, c, prixActuel) : []).forEach(function (t) {
-      var a = el('a', { role: 'menuitem', href: gmailUrl(c.email, t.subject, t.body), target: '_blank', rel: 'noopener', text: t.label });
-      a.addEventListener('click', function () { setTimeout(closeMenu, 50); });
+      var a = el('a', { role: 'menuitem', href: gmailUrl(c.email, t.subject), target: '_blank', rel: 'noopener', text: t.label });
+      a.addEventListener('click', function () {
+        copyText(t.body);
+        toast('Message copié. Dans Gmail, cliquez au-dessus de votre signature et collez-le (Cmd + V).');
+        setTimeout(closeMenu, 50);
+      });
       menuEl.appendChild(a);
     });
     var rb = el('button', { type: 'button', role: 'menuitem', class: 'mail-menu-doc', text: 'Offre de rachat (PDF)' });
     rb.addEventListener('click', function () { closeMenu(); rachatDialog(m, c, prixActuel); });
     menuEl.appendChild(rb);
-    menuEl.appendChild(el('p', { class: 'mail-menu-note', text: 'Les mails s’ouvrent dans Gmail (' + GMAIL_ACCOUNT + '), prêts à relire avant envoi. L’offre se télécharge en PDF à joindre.' }));
+    menuEl.appendChild(el('p', { class: 'mail-menu-note', text: 'Le message est copié et Gmail s’ouvre avec votre signature : collez le texte (Cmd + V) au-dessus. L’offre de rachat se télécharge en PDF à joindre.' }));
     document.body.appendChild(menuEl);
     var r = btn.getBoundingClientRect();
     menuEl.style.top = (window.scrollY + r.bottom + 6) + 'px';

@@ -315,7 +315,7 @@
     ct.className = f.ct_ok.checked ? 'g-ok' : '';
   }
   function updateActions(m) {
-    ['#ga-mandat', '#ga-parebrise', '#ga-publier', '#ga-mail'].forEach(function (s) { $(s).disabled = !m; });
+    ['#ga-mandat', '#ga-parebrise', '#ga-rachat', '#ga-publier', '#ga-mail'].forEach(function (s) { $(s).disabled = !m; });
     $('#ga-note').hidden = !!m;
     $('#ga-publier').textContent = m && m.annonce_id ? 'Voir l’annonce sur le site ↗' : 'Publier l’annonce sur le site';
   }
@@ -385,6 +385,7 @@
     A.annonceFromMandat(m);
   });
   $('#ga-mandat').addEventListener('click', function () { var m = currentM(); if (m) printDoc(mandatHTML(m, clientById(m.client_id)), null, 'Mandat de vente - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' ')); });
+  $('#ga-rachat').addEventListener('click', function () { var m = currentM(); if (m) rachatDialog(m, clientById(m.client_id), m.prix_affiche); });
   $('#ga-parebrise').addEventListener('click', function () { var m = currentM(); if (m) printDoc(parebriseHTML(m), 'landscape', 'Fiche pare-brise - ' + [m.marque, m.modele].filter(Boolean).join(' ')); });
 
   /* ---------- Mails pré-rédigés au vendeur (dépôt-vente) ---------- */
@@ -424,14 +425,17 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
   function showMailMenu(btn, m, c, prixActuel) {
     closeMenu();
-    if (!c || !c.email) { window.alert('Pas d’adresse e-mail pour ce vendeur : ajoutez-la dans sa fiche client.'); return; }
-    menuEl = el('div', { class: 'mail-menu', role: 'menu' }, [el('p', { class: 'mail-menu-title', text: 'Mail à ' + clientName(c) })]);
-    vendorMails(m, c, prixActuel).forEach(function (t) {
+    menuEl = el('div', { class: 'mail-menu', role: 'menu' }, [el('p', { class: 'mail-menu-title', text: (c && c.email ? 'Mail à ' : 'Vendeur : ') + clientName(c) })]);
+    if (!c || !c.email) menuEl.appendChild(el('p', { class: 'mail-menu-note', text: 'Pas d’adresse e-mail dans la fiche client : ajoutez-la pour envoyer les mails.' }));
+    (c && c.email ? vendorMails(m, c, prixActuel) : []).forEach(function (t) {
       var a = el('a', { role: 'menuitem', href: gmailUrl(c.email, t.subject, t.body), target: '_blank', rel: 'noopener', text: t.label });
       a.addEventListener('click', function () { setTimeout(closeMenu, 50); });
       menuEl.appendChild(a);
     });
-    menuEl.appendChild(el('p', { class: 'mail-menu-note', text: 'S’ouvre dans Gmail (' + GMAIL_ACCOUNT + '), prêt à relire avant envoi.' }));
+    var rb = el('button', { type: 'button', role: 'menuitem', class: 'mail-menu-doc', text: 'Offre de rachat (PDF)' });
+    rb.addEventListener('click', function () { closeMenu(); rachatDialog(m, c, prixActuel); });
+    menuEl.appendChild(rb);
+    menuEl.appendChild(el('p', { class: 'mail-menu-note', text: 'Les mails s’ouvrent dans Gmail (' + GMAIL_ACCOUNT + '), prêts à relire avant envoi. L’offre se télécharge en PDF à joindre.' }));
     document.body.appendChild(menuEl);
     var r = btn.getBoundingClientRect();
     menuEl.style.top = (window.scrollY + r.bottom + 6) + 'px';
@@ -596,7 +600,7 @@
       '<div class="mv-addr">CANACARS Automobiles · Parc et show-room : 94800 Villejuif<br>' + esc(SOCIETE.email) + ' · canacars-automobiles.fr</div></div>' +
       '<div class="mv-title"><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></header>';
   }
-  function docFoot(n) { return '<footer class="mv-foot"><span>CANACARS SASU – Siège : 15 rue des Halles, 75001 Paris – SIREN 898 738 570 – RCS Paris – TVA FR36898738570</span><span>' + n + ' / 2</span></footer>'; }
+  function docFoot(n, total) { return '<footer class="mv-foot"><span>CANACARS SASU – Siège : 15 rue des Halles, 75001 Paris – SIREN 898 738 570 – RCS Paris – TVA FR36898738570</span><span>' + n + ' / ' + (total || 2) + '</span></footer>'; }
   function eur2(n) { return n == null ? '—' : Number(n).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €'; }
   function cell(k, v) { return '<div class="mv-cell"><span>' + esc(k) + '</span><strong>' + (v == null || v === '' ? '—' : esc(v)) + '</strong></div>'; }
   function box(t) { return '<span class="mv-check"><i></i>' + esc(t) + '</span>'; }
@@ -651,6 +655,84 @@
       '<div class="mv-signs mv-paraphe"><div><p class="mv-label">Paraphe du mandant</p></div><div><p class="mv-label">Paraphe du mandataire</p></div></div>' +
       docFoot(2) + '</section>';
     return '<article class="mv">' + p1 + p2 + '</article>';
+  }
+  /* ---------- Offre de rachat (dépôt-vente) ---------- */
+  function addDays(d, n) { var x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }
+  function todayIso() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function rachatHTML(m, c, o) {
+    c = c || {};
+    var annonce = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};
+    var prix = o.prixActuel || m.prix_affiche;
+    var netActuel = prix ? prix - (m.commission || commissionFor(prix)) : m.net_vendeur;
+    var AG = window.CANACARS_AGE, days = AG ? AG.days(annonce.date_ajout || m.date_debut) : null;
+    var puiss = [annonce.puissance_fiscale ? annonce.puissance_fiscale + ' CV' : null, annonce.puissance_ch ? annonce.puissance_ch + ' ch' : null].filter(Boolean).join(', ');
+    var nomClient = c.type === 'professionnel' && c.societe ? c.societe : [c.civilite, (c.prenom || '').toUpperCase(), (c.nom || '').toUpperCase()].filter(Boolean).join(' ');
+    var mec = m.date_mec ? m.date_mec.slice(5, 7) + '/' + m.date_mec.slice(0, 4) : (m.annee || '');
+    var adv = ['Paiement par virement instantané le jour de la cession', 'Le mandat de dépôt-vente prend fin sans frais', 'Plus d’attente ni de visites à prévoir', 'Nous prenons en charge les démarches de cession'];
+    return '<article class="mv"><section class="mv-page">' + docHead('Offre de rachat', 'Proposition d’achat ferme · ' + frDate(o.date)) +
+      '<div class="mv-parties">' +
+        '<div class="mv-panel"><p class="mv-label">Le vendeur <em>propriétaire</em></p><p class="mv-name">' + esc(nomClient || '—') + '</p><p>' +
+          esc([c.adresse, [c.ville, c.code_postal ? '(' + c.code_postal + ')' : ''].filter(Boolean).join(' ')].filter(Boolean).join(', ')) + '<br>' +
+          esc([c.telephone, c.email].filter(Boolean).join(' · ')) + '</p></div>' +
+        '<div class="mv-panel"><p class="mv-label">L’acquéreur</p><p class="mv-name">CANACARS</p><p>15 rue des Halles, 75001 Paris<br>SIREN 898738570, RCS Paris</p></div>' +
+      '</div>' +
+      '<div class="mv-block"><div class="mv-block-head"><p class="mv-label">Véhicule</p><p class="mv-car">' + esc([m.marque, m.modele].filter(Boolean).join(' ')) + ' <span>' + esc(m.version || '') + '</span></p></div>' +
+        '<div class="mv-cells">' +
+          cell('Immatriculation', m.immatriculation) + cell('N° VIN (E)', m.vin) +
+          cell('1re mise en circulation', mec) + cell('Kilométrage', m.km != null ? fmtNum(m.km) + ' km' : null) +
+          cell('Énergie, boîte', [m.energie, m.boite].filter(Boolean).join(', ')) + cell('Puissance', puiss) +
+        '</div></div>' +
+      '<div class="rc-offer"><div><p class="mv-label">Notre offre de rachat</p><strong>' + eur2(o.montant) + '</strong><span>Montant net versé au vendeur, sans commission ni frais</span></div>' +
+        '<div class="rc-valid"><span>Offre valable jusqu’au</span><b>' + frDate(o.validite) + '</b></div></div>' +
+      '<div class="mv-cols">' +
+        '<div class="mv-block"><p class="mv-label">Aujourd’hui en dépôt-vente</p><div class="mv-rows">' +
+          '<div><span>Prix affiché</span><b>' + eur2(prix) + '</b></div>' +
+          '<div><span>Net vendeur après vente</span><b>' + eur2(netActuel) + '</b></div>' +
+          (days != null ? '<div><span>En vente depuis</span><b>' + days + ' jour' + (days > 1 ? 's' : '') + '</b></div>' : '') +
+          '<div><span>Encaissement</span><b>À la vente, sans date garantie</b></div>' +
+        '</div></div>' +
+        '<div class="mv-block rc-adv"><p class="mv-label">Avec notre offre</p><ul>' + adv.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>' +
+      '</div>' +
+      '<div class="mv-block"><p class="mv-label">Conditions</p><p class="rc-cond">Offre ferme, valable jusqu’à la date indiquée, sous réserve que l’état et le kilométrage du véhicule soient identiques à ceux constatés lors de son dépôt, et que le véhicule ne soit ni gagé ni frappé d’opposition. ' + (o.conditions ? esc(o.conditions) + ' ' : '') + 'Documents à remettre le jour de la cession :</p>' +
+        '<div class="mv-checks">' + ['Certificat d’immatriculation barré et signé', 'Certificat de cession (cerfa 15776) signé', 'Certificat de non-gage de moins de 15 jours', 'Double des clés', 'Carnet et factures d’entretien', 'Pièce d’identité du titulaire'].map(box).join('') + '</div></div>' +
+      '<p class="mv-place">Fait à <strong>Villejuif</strong>, le <strong>' + frDate(o.date) + '</strong>.</p>' +
+      '<div class="mv-signs"><div><p class="mv-label">Le vendeur</p><small>Mention « Bon pour accord », date et signature</small></div><div><p class="mv-label">CANACARS</p><small>' + esc(SOCIETE.representant) + '</small></div></div>' +
+      docFoot(1, 1) + '</section></article>';
+  }
+  function rachatDialog(m, c, prixActuel) {
+    var prix = prixActuel || m.prix_affiche;
+    var netActuel = prix ? prix - (m.commission || commissionFor(prix)) : m.net_vendeur;
+    var d = el('dialog', { class: 'sell-dlg', 'aria-labelledby': 'rc-title' });
+    var f = el('form', { method: 'dialog', class: 'sell-form' });
+    f.appendChild(el('h2', { id: 'rc-title', text: 'Offre de rachat' }));
+    f.appendChild(el('p', { class: 'muted sell-sub', text: [m.marque, m.modele, m.version].filter(Boolean).join(' ') + ' · net vendeur actuel ' + eur(netActuel) }));
+    var grid = el('div', { class: 'sell-grid' });
+    var iM = el('input', { name: 'montant', inputmode: 'numeric', required: 'required', autocomplete: 'off', placeholder: 'Ex. ' + fmtNum(Math.round((netActuel || 0) * 0.85 / 100) * 100) });
+    var iV = el('select', { name: 'validite' }, [3, 7, 15].map(function (n) { return el('option', { value: String(n), text: n + ' jours' }); }));
+    iV.value = '7';
+    var iC = el('input', { name: 'conditions', autocomplete: 'off', placeholder: 'Facultatif, ex. sous réserve d’essai routier' });
+    grid.appendChild(el('label', { class: 'field' }, [document.createTextNode('Montant proposé (€)'), iM]));
+    grid.appendChild(el('label', { class: 'field' }, [document.createTextNode('Validité de l’offre'), iV]));
+    grid.appendChild(el('label', { class: 'field field-wide', style: 'grid-column:1/-1' }, [document.createTextNode('Condition particulière'), iC]));
+    f.appendChild(grid);
+    var st = el('p', { class: 'form-status', role: 'status' });
+    var bC = el('button', { type: 'button', class: 'btn btn-outline', text: 'Annuler' });
+    var bOk = el('button', { type: 'submit', class: 'btn btn-red', text: 'Télécharger le PDF' });
+    f.appendChild(st); f.appendChild(el('div', { class: 'sell-actions' }, [bC, bOk]));
+    d.appendChild(f); document.body.appendChild(d);
+    function close() { d.close(); d.remove(); }
+    bC.addEventListener('click', close);
+    d.addEventListener('cancel', function () { setTimeout(function () { d.remove(); }, 0); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var montant = int(iM.value);
+      if (!montant) { st.className = 'form-status err'; st.textContent = 'Indiquez le montant de l’offre.'; return; }
+      var date = todayIso();
+      close();
+      printDoc(rachatHTML(m, c, { montant: montant, date: date, validite: addDays(date, +iV.value), conditions: iC.value.trim(), prixActuel: prix }), null,
+        'Offre de rachat - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' '));
+    });
+    d.showModal(); iM.focus();
   }
   function parebriseHTML(m) {
     var an = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};

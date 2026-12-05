@@ -482,3 +482,19 @@ body.admin.apple { background: #F5F5F7; }
 .apple .row-click:hover td { background: #FFF7F8; }
 /* Champs : focus rouge */
 .apple .field input:focus, .apple .field select:focus, .apple .field textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,16,46,.12); outline: none; }
+
+/* Offre de rachat (PDF) */
+.rc-offer { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: #1D1D1F; color: #fff; border-radius: 14px; padding: 14px 18px; border-left: 6px solid #C8102E; }
+.rc-offer .mv-label { color: #A1A1A6; }
+.rc-offer strong { display: block; font-size: 26pt; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.rc-offer span { font-size: 8pt; color: #D2D2D7; }
+.rc-valid { text-align: right; }
+.rc-valid b { display: block; font-size: 13pt; font-weight: 600; color: #fff; margin-top: 2px; }
+.rc-adv ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.rc-adv li { position: relative; padding-left: 16px; }
+.rc-adv li::before { content: "✓"; position: absolute; left: 0; color: #C8102E; font-weight: 700; }
+.rc-cond { color: #424245; margin-bottom: 8px !important; line-height: 1.45; }
+.mail-menu .mail-menu-doc { display: block; width: 100%; text-align: left; font: inherit; font-size: 14px; padding: 10px; border: 0; border-top: 1px solid #F0F0F2; margin-top: 4px; border-radius: 9px; background: none; color: var(--red); font-weight: 600; cursor: pointer; }
+.mail-menu .mail-menu-doc:hover { background: #FFF5F6; }
+.apple #ga-rachat { background: #FFF1F3; color: #A50D26; border-color: #F5C2CB; }
+.apple #ga-rachat::before { content: "↓"; }

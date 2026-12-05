@@ -387,3 +387,33 @@ body.admin.apple { background: #F5F5F7; }
 .mail-menu a:hover, .mail-menu a:focus { background: #F5F5F7; color: var(--red); outline: none; }
 .mail-menu-note { margin: 6px 8px 2px; font-size: 11.5px; color: #86868B; }
 .btn-mail { white-space: nowrap; }
+
+/* ---------- Tableau de bord ---------- */
+.dash-body { display: flex; flex-direction: column; gap: 20px; }
+.dash-seg { flex-wrap: wrap; }
+.dash-kpis { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.dash-kpi strong { font-size: 30px; letter-spacing: -.02em; }
+.dash-kpi small { font-size: 12px; color: #86868B; line-height: 1.35; }
+.dash-kpi.ok strong { color: #1E7B3C; }
+.dash-kpi.warn strong { color: #B25E00; }
+.dash-chart { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; height: 190px; align-items: end; }
+.dash-bar { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; cursor: default; }
+.dash-bar i { display: block; width: 100%; max-width: 38px; min-height: 2px; background: #D2D2D7; border-radius: 6px 6px 2px 2px; transition: background .15s; }
+.dash-bar.now i { background: var(--red); }
+.dash-bar:hover i { background: #1D1D1F; }
+.dash-n { font-size: 12px; font-weight: 600; color: #1D1D1F; min-height: 16px; }
+.dash-m { font-size: 11px; color: #86868B; text-transform: capitalize; }
+.dash-miss { font-size: 12px; color: #B25E00; background: #FFF4E5; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.admin-table .neg, .cost-summary.neg { color: var(--red); }
+.pill-dv { background: #EEF2FF; color: #3730A3; }
+.right { text-align: right; }
+.cost-box { gap: 0; }
+.cost-box[open] { gap: 16px; }
+.cost-box summary { cursor: pointer; list-style: none; display: flex; align-items: center; }
+.cost-box summary::-webkit-details-marker { display: none; }
+.cost-box summary::after { content: "▾"; margin-left: auto; color: #86868B; transition: transform .2s; }
+.cost-box[open] summary::after { transform: rotate(180deg); }
+.cost-summary { font-size: 14px; font-weight: 600; margin: 0; }
+.cost-summary.ok { color: #1E7B3C; }
+.cost-summary.warn { color: #B25E00; }
+@media (max-width: 640px) { .dash-chart { gap: 4px; height: 150px; } .dash-m { font-size: 10px; } }

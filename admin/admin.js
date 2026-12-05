@@ -64,15 +64,22 @@
   function go(view, id) {
     var isG = G_VIEWS.indexOf(view) !== -1;
     $('#view-list').hidden = view !== 'list';
-    $('#view-edit').hidden = view === 'list' || isG || view === 'prospection';
+    $('#view-edit').hidden = view === 'list' || isG || view === 'prospection' || view === 'dashboard';
     if (window.CANACARS_GESTION) window.CANACARS_GESTION.hideAll();
+    if (window.CANACARS_DASH) window.CANACARS_DASH.hide();
     if (window.CANACARS_PROSPECTION) window.CANACARS_PROSPECTION.hide();
     var navKey = view === 'mandat' ? 'mandats' : view === 'client' ? 'clients' : view;
     $$('.admin-link[data-go]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-go') === navKey); });
     if (view === 'list') loadList();
     else if (view === 'prospection') { if (window.CANACARS_PROSPECTION) window.CANACARS_PROSPECTION.show(); }
+    else if (view === 'dashboard') {
+      if (window.CANACARS_DASH) window.CANACARS_DASH.show();
+      else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { go('dashboard'); }, { once: true });
+      else go('list');
+    }
     else if (isG) { if (window.CANACARS_GESTION) window.CANACARS_GESTION.show(view, id); }
-    else openEditor(id);
+    else if (id && !all.some(function (x) { return x.id === id; })) { loadList().then(function () { openEditor(id); if (window.CANACARS_DASH) window.CANACARS_DASH.editorOpened(id); }); }
+    else { openEditor(id); if (window.CANACARS_DASH) window.CANACARS_DASH.editorOpened(id); }
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', function (e) {
@@ -89,7 +96,7 @@
     var f = e.target, st = $('#login-status');
     st.className = 'form-status'; st.textContent = '';
     authCall('password', { email: f.email.value.trim(), password: f.password.value })
-      .then(function (s) { saveSession(s); f.password.value = ''; showApp(); go('list'); })
+      .then(function (s) { saveSession(s); f.password.value = ''; showApp(); go('dashboard'); })
       .catch(function () { st.className = 'form-status err'; st.textContent = 'E-mail ou mot de passe incorrect.'; });
   });
   $('#logout').addEventListener('click', function () {
@@ -782,6 +789,8 @@
         return api('/rest/v1/mandats?id=eq.' + encodeURIComponent(mid), { method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ annonce_id: d.id }) }).catch(function () {});
       }
     }).then(function () {
+      if (window.CANACARS_DASH) return window.CANACARS_DASH.saveCouts(d.id || editing);
+    }).then(function () {
       dirty = false; $('#unsaved').hidden = true; if (!editing) clearDraft();
       status(st, 'ok', editing ? 'Modifications enregistrées.' : 'Annonce publiée sur le site.');
       setTimeout(function () { go('list'); }, 900);
@@ -815,7 +824,7 @@
   /* ---------------- Démarrage ---------------- */
   loadSession();
   if (session) {
-    token().then(function () { showApp(); go('list'); }).catch(showLogin);
+    token().then(function () { showApp(); go('dashboard'); }).catch(showLogin);
   } else {
     showLogin();
   }

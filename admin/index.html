@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=51">
-<link rel="stylesheet" href="admin.css?v=51">
+<link rel="stylesheet" href="../style.css?v=52">
+<link rel="stylesheet" href="admin.css?v=52">
 </head>
 <body class="admin apple">
 
@@ -42,6 +42,7 @@
 <div id="view-app" class="admin-app" hidden>
 <nav class="admin-nav" aria-label="Administration">
 <span class="logo"><span class="logo-bar" aria-hidden="true"></span><span class="logo-text">CANACARS</span><span class="admin-tag">Admin</span></span>
+<button type="button" class="admin-link" data-go="dashboard">Tableau de bord</button>
 <span class="nav-group">Site internet</span>
 <button type="button" class="admin-link" data-go="list">Mes annonces</button>
 <button type="button" class="admin-link" data-go="new">Ajouter un véhicule</button>
@@ -56,6 +57,21 @@
 </nav>
 
 <main class="admin-main">
+
+<!-- ----- TABLEAU DE BORD ----- -->
+<section id="view-dashboard" hidden>
+<div class="admin-head">
+<div><h1>Tableau de bord</h1><p class="muted"><span id="dash-period-label">Ce mois-ci</span> · données privées, visibles uniquement ici.</p></div>
+<div class="seg dash-seg" role="group" aria-label="Période">
+<button type="button" class="on" data-period="month" aria-pressed="true">Ce mois</button>
+<button type="button" data-period="last" aria-pressed="false">Mois dernier</button>
+<button type="button" data-period="year" aria-pressed="false">Cette année</button>
+<button type="button" data-period="12m" aria-pressed="false">12 mois</button>
+</div>
+</div>
+<div id="dash-setup" class="panel g-setup" hidden><h2>Une étape pour activer la marge</h2><p>La table privée « couts » n'existe pas encore. Ouvrez Supabase &gt; SQL Editor, collez le contenu du fichier <strong>outils/couts.sql</strong> et cliquez sur « Run ».</p></div>
+<div id="dash-body" class="dash-body"></div>
+</section>
 
 <!-- ----- LISTE ----- -->
 <section id="view-list" hidden>
@@ -175,6 +191,21 @@
 <label class="field">Rapport Histovec<input name="h_histovec" value="Disponible sur demande"></label>
 </div>
 </section>
+
+<details class="panel cost-box" id="cost-box">
+<summary><h2>5. Prix de revient <span class="muted" style="font-size:14px;font-weight:400">· privé, jamais affiché sur le site</span></h2></summary>
+<div class="form-grid">
+<label class="field">Prix d'achat / adjudication (€)<input name="c_prix_achat" inputmode="numeric"></label>
+<label class="field">Frais d'enchères (€)<input name="c_frais_achat" inputmode="numeric"></label>
+<label class="field">Transport (€)<input name="c_transport" inputmode="numeric"></label>
+<label class="field">Préparation / remise en état (€)<input name="c_preparation" inputmode="numeric"></label>
+<label class="field">Garantie (€)<input name="c_garantie" inputmode="numeric"></label>
+<label class="field">Frais annexes (€)<input name="c_autres" inputmode="numeric"></label>
+<label class="field">Prix de vente réel (€)<input name="c_prix_vente" inputmode="numeric" placeholder="Vide = prix affiché"></label>
+<label class="field field-wide">Notes<input name="c_notes" autocomplete="off" placeholder="Ex. remise de 200 € accordée, reprise…"></label>
+</div>
+<p class="cost-summary muted" id="cost-summary"></p>
+</details>
 </form>
 
 <aside class="edit-aside">
@@ -332,12 +363,13 @@
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=51"></script>
-<script src="modeles.js?v=51"></script>
-<script src="equipements.js?v=51"></script>
-<script src="admin.js?v=51"></script>
-<script src="gestion.js?v=51"></script>
-<script src="prospection.js?v=51"></script>
+<script src="../config.js?v=52"></script>
+<script src="modeles.js?v=52"></script>
+<script src="equipements.js?v=52"></script>
+<script src="admin.js?v=52"></script>
+<script src="gestion.js?v=52"></script>
+<script src="prospection.js?v=52"></script>
+<script src="dashboard.js?v=52"></script>
 <div id="print-area" aria-hidden="true"></div>
 </body>
 </html>

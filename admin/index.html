@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=66">
-<link rel="stylesheet" href="admin.css?v=66">
+<link rel="stylesheet" href="../style.css?v=67">
+<link rel="stylesheet" href="admin.css?v=67">
 </head>
 <body class="admin apple">
 
@@ -86,6 +86,7 @@
 <div class="stat"><span>Dépôt-vente</span><strong id="stat-depot">–</strong></div>
 <button type="button" class="stat stat-alert" id="stat-old-btn" aria-pressed="false"><span>À baisser <small>(+ de 30 jours)</small></span><strong id="stat-old">–</strong></button>
 </div>
+<div class="list-search"><input type="search" id="list-search" placeholder="Rechercher : marque, modèle, plaque…" autocomplete="off" aria-label="Rechercher une annonce"><span id="list-search-count" class="muted"></span></div>
 <p class="age-legend"><button type="button" class="age age-new" data-age="new" aria-pressed="false">Récente · 0–14 j<b data-age-count="new"></b></button><button type="button" class="age age-watch" data-age="watch" aria-pressed="false">À surveiller · 15–30 j<b data-age-count="watch"></b></button><button type="button" class="age age-old" data-age="old" aria-pressed="false">Ancienne · + de 30 j<b data-age-count="old"></b></button><span class="age-filter" id="age-filter" hidden><span id="age-filter-txt"></span> · <button type="button" id="age-filter-off">Tout afficher</button></span></p>
 <div class="table-card">
 <table class="admin-table">
@@ -194,8 +195,9 @@
 </section>
 
 <details class="panel cost-box" id="cost-box">
-<summary><h2>5. Prix de revient <span class="muted" style="font-size:14px;font-weight:400">· privé, jamais affiché sur le site</span></h2></summary>
+<summary><h2>5. Infos privées <span class="muted" style="font-size:14px;font-weight:400">· immatriculation et prix de revient, jamais affichés sur le site</span></h2></summary>
 <div class="form-grid">
+<label class="field">Immatriculation<input name="c_immatriculation" autocomplete="off" placeholder="AA-123-AA" style="text-transform:uppercase"></label>
 <label class="field">Prix d'achat / adjudication (€)<input name="c_prix_achat" inputmode="numeric"></label>
 <label class="field">Transport (€)<input name="c_transport" inputmode="numeric"></label>
 <label class="field">Préparation / remise en état (€)<input name="c_preparation" inputmode="numeric"></label>
@@ -377,13 +379,13 @@ André, CANACARS</textarea>
 <p class="muted" style="margin-top:12px">La connexion à la base d'annonces n'est pas encore renseignée.</p>
 </div>
 
-<script src="../config.js?v=66"></script>
-<script src="modeles.js?v=66"></script>
-<script src="equipements.js?v=66"></script>
-<script src="admin.js?v=66"></script>
-<script src="gestion.js?v=66"></script>
-<script src="prospection.js?v=66"></script>
-<script src="dashboard.js?v=66"></script>
+<script src="../config.js?v=67"></script>
+<script src="modeles.js?v=67"></script>
+<script src="equipements.js?v=67"></script>
+<script src="admin.js?v=67"></script>
+<script src="gestion.js?v=67"></script>
+<script src="prospection.js?v=67"></script>
+<script src="dashboard.js?v=67"></script>
 <div id="print-area" aria-hidden="true"></div>
 </body>
 </html>

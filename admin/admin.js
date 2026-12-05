@@ -129,6 +129,16 @@
     return api('/rest/v1/vehicules?select=*&order=date_ajout.desc,updated_at.desc').then(function (list) {
       all = list || [];
       renderList();
+      // Plaques (privées) : mandats et infos privées des annonces
+      Promise.all([
+        api('/rest/v1/mandats?select=annonce_id,immatriculation&annonce_id=not.is.null').catch(function () { return []; }),
+        api('/rest/v1/couts?select=vehicule_id,immatriculation').catch(function () { return []; })
+      ]).then(function (r) {
+        plates = {};
+        (r[0] || []).forEach(function (m) { if (m.immatriculation) plates[m.annonce_id] = (plates[m.annonce_id] || '') + ' ' + m.immatriculation; });
+        (r[1] || []).forEach(function (c) { if (c.immatriculation) plates[c.vehicule_id] = (plates[c.vehicule_id] || '') + ' ' + c.immatriculation; });
+        if (searchQ) renderList();
+      });
     }).catch(function (e) {
       $('#rows').innerHTML = '';
       $('#rows').appendChild(el('tr', {}, [el('td', { colspan: '5', text: 'Impossible de charger les annonces : ' + e.message })]));
@@ -136,12 +146,23 @@
   }
   /* Ancienneté des annonces : pastilles et baisse de prix suggérée */
   var AGE_WATCH = 15, AGE_OLD = 31, ageFilter = null;
+  /* Recherche : marque, modèle, version, année, plaque */
+  var plates = {}, searchQ = '';
+  function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function matches(v) {
+    if (!searchQ) return true;
+    var hay = norm([v.marque, v.modele, v.version, v.annee, v.energie, v.couleur, v.km, v.prix, plates[v.id]].join(' '));
+    var compactHay = hay.replace(/[\s-]/g, ''), q = norm(searchQ), compactQ = q.replace(/[\s-]/g, '');
+    if (compactQ.length >= 4 && compactHay.indexOf(compactQ) >= 0) return true;
+    return q.split(/\s+/).filter(Boolean).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
   function ageDays(d) { if (!d) return null; return Math.max(0, Math.floor((Date.now() - new Date(d + 'T12:00:00')) / 864e5)); }
   function ageLevel(days) { return days == null ? null : days >= AGE_OLD ? 'old' : days >= AGE_WATCH ? 'watch' : 'new'; }
   var AGE_TXT = { 'new': 'Récente', watch: 'À surveiller', old: 'À baisser' };
   function suggestedPrice(p) { if (!p) return null; var s = Math.floor(p * 0.97 / 100) * 100 - 10; return s > 0 && s < p ? s : null; }
   window.CANACARS_AGE = { days: ageDays, level: ageLevel, label: AGE_TXT, suggest: suggestedPrice };
   $('#stat-old-btn').addEventListener('click', function () { ageFilter = ageFilter === 'old' ? null : 'old'; renderList(); });
+  $('#list-search').addEventListener('input', function (e) { searchQ = e.target.value.trim(); renderList(); });
   $('#age-filter-off').addEventListener('click', function () { ageFilter = null; renderList(); });
   $$('[data-age]').forEach(function (b) { b.addEventListener('click', function () { var a = b.getAttribute('data-age'); ageFilter = ageFilter === a ? null : a; renderList(); }); });
   var AGE_FILTER_TXT = { 'new': 'Annonces récentes', watch: 'Annonces à surveiller', old: 'Annonces anciennes, à baisser' };
@@ -166,7 +187,10 @@
       tb.appendChild(el('tr', {}, [el('td', { colspan: '5', text: 'Aucune annonce pour le moment. Cliquez sur « Ajouter un véhicule ».' })]));
       return;
     }
-    (ageFilter ? byAge[ageFilter] : all).forEach(function (v) {
+    var shown = (ageFilter ? byAge[ageFilter] : all).filter(matches);
+    $('#list-search-count').textContent = searchQ ? shown.length + ' résultat' + (shown.length > 1 ? 's' : '') : '';
+    if (!shown.length) tb.appendChild(el('tr', {}, [el('td', { colspan: '5', class: 'muted', text: 'Aucun véhicule ne correspond à « ' + searchQ + ' ».' })]));
+    shown.forEach(function (v) {
       var thumb = v.photos && v.photos[0] ? el('img', { class: 'veh-thumb', src: v.photos[0], alt: '' }) : el('span', { class: 'veh-thumb' });
       function patch(body, btn) {
         btn.disabled = true;

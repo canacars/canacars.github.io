@@ -23,3 +23,4 @@ drop policy if exists "Equipe : couts" on public.couts;
 create policy "Equipe : couts" on public.couts
   for all to authenticated using (true) with check (true);
 alter table public.couts add column if not exists extension text;  -- extension de garantie vendue (bleue / turquoise / orange)
+alter table public.couts add column if not exists immatriculation text;  -- plaque (privée), pour la recherche dans l'espace pro

@@ -266,7 +266,7 @@
   var costLoaded = null;
   function editorOpened(id) {
     if (!form) return;
-    CF.concat(['notes', 'extension']).forEach(function (k) { fe(k).value = ''; });
+    CF.concat(['notes', 'extension', 'immatriculation']).forEach(function (k) { fe(k).value = ''; });
     costLoaded = id || null;
     $('#cost-box').open = false;
     updateCostSummary();
@@ -276,6 +276,7 @@
       if (!c || costLoaded !== id) return;
       CF.forEach(function (k) { if (c[k] != null) fe(k).value = String(c[k]); });
       fe('notes').value = c.notes || '';
+      fe('immatriculation').value = c.immatriculation || '';
       fe('extension').value = c.extension || '';
       $('#cost-box').open = true;
       updateCostSummary();
@@ -283,7 +284,7 @@
   }
   function saveCouts(id) {
     if (!form || !id) return Promise.resolve();
-    var c = { vehicule_id: id, notes: fe('notes').value.trim() || null, extension: fe('extension').value || null, updated_at: new Date().toISOString() }, any = !!(c.notes || c.extension);
+    var c = { vehicule_id: id, notes: fe('notes').value.trim() || null, extension: fe('extension').value || null, immatriculation: fe('immatriculation').value.trim().toUpperCase() || null, updated_at: new Date().toISOString() }, any = !!(c.notes || c.extension || c.immatriculation);
     CF.forEach(function (k) { c[k] = num(fe(k).value); if (c[k] != null) any = true; });
     if (!any && !costLoaded) return Promise.resolve();
     return api('/rest/v1/couts?on_conflict=vehicule_id', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(c) })

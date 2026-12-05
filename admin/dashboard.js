@@ -378,4 +378,13 @@
     saveCouts: saveCouts,
     sellDialog: sellDialog
   };
+
+  /* Prospection : copier le message type */
+  var prCopy = document.getElementById('pr-msg-copy');
+  if (prCopy) prCopy.addEventListener('click', function () {
+    var ta = document.getElementById('pr-msg-text'), t = ta.value;
+    var done = function () { prCopy.textContent = 'Copié ✓'; prCopy.classList.add('copied'); setTimeout(function () { prCopy.textContent = 'Copier le message'; prCopy.classList.remove('copied'); }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { ta.select(); document.execCommand('copy'); done(); });
+    else { ta.select(); document.execCommand('copy'); done(); }
+  });
 })();

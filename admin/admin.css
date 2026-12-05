@@ -519,3 +519,9 @@ body.admin.apple { background: #F5F5F7; }
 .nav-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 8px; border-radius: 999px; background: var(--red); color: #fff; font-size: 11.5px; font-weight: 700; }
 .admin-link.active .nav-badge { background: #fff; color: var(--red); }
 @media (max-width: 760px) { .notif { grid-template-columns: 64px 1fr; } .notif-thumb { width: 64px; height: 48px; } .notif-btns { grid-column: 1 / -1; justify-content: flex-start; max-width: none; } }
+
+/* Prospection : message type à copier */
+.pr-msg { border-left: 4px solid var(--red); gap: 12px; margin-bottom: 20px; }
+.pr-msg textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; line-height: 1.55; padding: 14px 16px; border: 1px solid #E5E5EA; border-radius: 14px; background: #FAFAFC; resize: vertical; }
+.pr-msg textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,16,46,.12); background: #fff; }
+#pr-msg-copy.copied { background: #1E7B3C; border-color: #1E7B3C; }

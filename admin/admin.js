@@ -175,15 +175,19 @@
           method: 'PATCH', headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(body)
         }).then(loadList).catch(function (e) { alertRow(e); btn.disabled = false; });
       }
-      function withVendu(val) {
+      function withVendu(val, date) {
         var h = Object.assign({}, v.historique || {});
-        if (val) h.vendu = new Date().toISOString().slice(0, 10); else delete h.vendu;
+        if (val) h.vendu = date || new Date().toISOString().slice(0, 10); else delete h.vendu;
         return h;
       }
       var sold = isSold(v), actions = [];
       if (v.publie && !sold) {
         var bSold = el('button', { type: 'button', class: 'btn btn-outline btn-sm', text: 'Marquer vendu' });
-        bSold.addEventListener('click', function () { patch({ historique: withVendu(true) }, bSold); });
+        bSold.addEventListener('click', function () {
+          if (v.type !== 'depot-vente' && window.CANACARS_DASH && window.CANACARS_DASH.sellDialog) {
+            window.CANACARS_DASH.sellDialog(v, function (date) { patch({ historique: withVendu(true, date) }, bSold); });
+          } else patch({ historique: withVendu(true) }, bSold);
+        });
         actions.push(bSold);
       }
       if (v.publie && sold) {

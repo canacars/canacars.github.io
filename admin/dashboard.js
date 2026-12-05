@@ -197,10 +197,84 @@
       .catch(function (e) { window.alert('Annonce enregistrée, mais le prix de revient n’a pas pu l’être : ' + e.message); });
   }
 
+
+  /* ---------- Fenêtre « Marquer vendu » : prix de revient + marge ---------- */
+  function today() { return loc(new Date()); }
+  function sellDialog(v, done) {
+    var F = [['prix_achat', 'Prix d’achat / adjudication'], ['frais_achat', 'Frais d’enchères'], ['transport', 'Transport'],
+      ['preparation', 'Préparation / remise en état'], ['garantie', 'Garantie'], ['autres', 'Frais annexes']];
+    var d = el('dialog', { class: 'sell-dlg', 'aria-labelledby': 'sell-title' });
+    var f = el('form', { method: 'dialog', class: 'sell-form' });
+    var nom = [v.marque, v.modele, v.version].filter(Boolean).join(' ');
+    f.appendChild(el('h2', { id: 'sell-title', text: 'Marquer vendu' }));
+    f.appendChild(el('p', { class: 'muted sell-sub', text: nom + (v.annee ? ' · ' + v.annee : '') }));
+    var grid = el('div', { class: 'sell-grid' });
+    function field(name, label, val, attrs) {
+      var at = Object.assign({ name: name, inputmode: 'numeric', autocomplete: 'off' }, attrs || {});
+      Object.keys(at).forEach(function (k) { if (at[k] == null) delete at[k]; });
+      var i = el('input', at);
+      if (val != null && val !== '') i.value = String(val);
+      grid.appendChild(el('label', { class: 'field' }, [document.createTextNode(label), i]));
+      return i;
+    }
+    var inp = {};
+    inp.prix_vente = field('prix_vente', 'Prix de vente réel (€)', v.prix, { required: 'required' });
+    inp.date = field('date', 'Date de vente', today(), { type: 'date', inputmode: null, required: 'required' });
+    F.forEach(function (x) { inp[x[0]] = field(x[0], x[1] + ' (€)', '', x[0] === 'prix_achat' ? { required: 'required' } : null); });
+    f.appendChild(grid);
+    var res = el('div', { class: 'sell-res muted', text: 'Saisissez le prix d’achat pour calculer la marge.' });
+    f.appendChild(res);
+    var st = el('p', { class: 'form-status', role: 'status' });
+    var bCancel = el('button', { type: 'button', class: 'btn btn-outline', text: 'Annuler' });
+    var bOk = el('button', { type: 'submit', class: 'btn btn-red', text: 'Valider la vente' });
+    f.appendChild(st);
+    f.appendChild(el('div', { class: 'sell-actions' }, [bCancel, bOk]));
+    d.appendChild(f); document.body.appendChild(d);
+
+    function vals() { var c = {}; F.forEach(function (x) { c[x[0]] = num(inp[x[0]].value); }); c.prix_vente = num(inp.prix_vente.value); return c; }
+    function calc() {
+      var c = vals(), mg = margeStock(c.prix_vente, c);
+      if (!mg) { res.className = 'sell-res muted'; res.textContent = 'Saisissez le prix d’achat pour calculer la marge.'; return; }
+      res.className = 'sell-res ' + (mg.nette >= 1500 ? 'ok' : mg.nette < 0 ? 'neg' : 'warn');
+      res.innerHTML = '';
+      [['Coût de revient', eur(mg.cout)], ['Marge brute', eur(mg.brute)], ['TVA sur marge', eur(mg.tva)], ['Marge nette', eur(mg.nette)]].forEach(function (r, k) {
+        res.appendChild(el('div', { class: k === 3 ? 'big' : '' }, [el('span', { text: r[0] }), el('strong', { text: r[1] })]));
+      });
+    }
+    f.addEventListener('input', calc);
+    // Pré-remplissage avec les coûts déjà saisis dans l'annonce
+    api('/rest/v1/couts?vehicule_id=eq.' + encodeURIComponent(v.id) + '&select=*').then(function (r) {
+      var c = r && r[0]; if (!c) return;
+      F.forEach(function (x) { if (c[x[0]] != null && !inp[x[0]].value) inp[x[0]].value = String(c[x[0]]); });
+      if (c.prix_vente) inp.prix_vente.value = String(c.prix_vente);
+      calc();
+    }).catch(function () {});
+    function close() { d.close(); d.remove(); }
+    bCancel.addEventListener('click', close);
+    d.addEventListener('cancel', function () { setTimeout(function () { d.remove(); }, 0); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var c = vals();
+      if (!c.prix_vente || c.prix_achat == null || !inp.date.value) { st.className = 'form-status err'; st.textContent = 'Le prix de vente, la date et le prix d’achat sont obligatoires.'; return; }
+      bOk.disabled = true; st.className = 'form-status'; st.textContent = 'Enregistrement…';
+      c.vehicule_id = v.id; c.updated_at = new Date().toISOString();
+      api('/rest/v1/couts?on_conflict=vehicule_id', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(c) })
+        .then(function () { return true; }, function () { return false; })
+        .then(function (ok) {
+          close();
+          done(inp.date.value);
+          if (!ok) window.alert('Véhicule marqué vendu, mais la marge n’a pas pu être enregistrée : la table privée « couts » n’est pas encore créée dans Supabase.');
+        });
+    });
+    d.showModal();
+    inp.prix_achat.focus();
+  }
+
   window.CANACARS_DASH = {
     show: function () { $('#view-dashboard').hidden = false; load(); },
     hide: function () { $('#view-dashboard').hidden = true; },
     editorOpened: editorOpened,
-    saveCouts: saveCouts
+    saveCouts: saveCouts,
+    sellDialog: sellDialog
   };
 })();

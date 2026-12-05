@@ -159,6 +159,10 @@
   function ageDays(d) { if (!d) return null; return Math.max(0, Math.floor((Date.now() - new Date(d + 'T12:00:00')) / 864e5)); }
   function ageLevel(days) { return days == null ? null : days >= AGE_OLD ? 'old' : days >= AGE_WATCH ? 'watch' : 'new'; }
   var AGE_TXT = { 'new': 'Récente', watch: 'À surveiller', old: 'À baisser' };
+  /* L'ancienneté repart de la dernière baisse de prix */
+  function lastDrop(v) { var b = v.historique && v.historique.baisses; return b && b.length ? b[b.length - 1] : null; }
+  function refDate(v) { var d = lastDrop(v); return d && d.date > (v.date_ajout || '') ? d.date : v.date_ajout; }
+  function refDays(v) { return ageDays(refDate(v)); }
   function suggestedPrice(p) { if (!p) return null; var s = Math.floor(p * 0.97 / 100) * 100 - 10; return s > 0 && s < p ? s : null; }
   window.CANACARS_AGE = { days: ageDays, level: ageLevel, label: AGE_TXT, suggest: suggestedPrice };
   $('#stat-old-btn').addEventListener('click', function () { ageFilter = ageFilter === 'old' ? null : 'old'; renderList(); });
@@ -170,11 +174,11 @@
     var tb = $('#rows'); tb.innerHTML = '';
     function isSold(v) { return !!(v.historique && v.historique.vendu); }
     function isLive(v) { return v.publie && !isSold(v); }
-    var olds = all.filter(function (v) { return isLive(v) && ageLevel(ageDays(v.date_ajout)) === 'old'; });
+    var olds = all.filter(function (v) { return isLive(v) && ageLevel(refDays(v)) === 'old'; });
     $('#stat-old').textContent = olds.length;
     $('#stat-old-btn').classList.toggle('has', olds.length > 0);
     var byAge = { 'new': [], watch: [], old: olds };
-    all.forEach(function (v) { var l = isLive(v) ? ageLevel(ageDays(v.date_ajout)) : null; if (l === 'new' || l === 'watch') byAge[l].push(v); });
+    all.forEach(function (v) { var l = isLive(v) ? ageLevel(refDays(v)) : null; if (l === 'new' || l === 'watch') byAge[l].push(v); });
     $$('[data-age]').forEach(function (b) { var a = b.getAttribute('data-age'); b.setAttribute('aria-pressed', ageFilter === a ? 'true' : 'false'); b.classList.toggle('dim', !!ageFilter && ageFilter !== a); });
     $$('[data-age-count]').forEach(function (c) { c.textContent = byAge[c.getAttribute('data-age-count')].length; });
     $('#stat-old-btn').setAttribute('aria-pressed', ageFilter === 'old' ? 'true' : 'false');
@@ -228,8 +232,11 @@
         bOn.addEventListener('click', function () { patch({ publie: true, historique: withVendu(false) }, bOn); });
         actions.push(bOn);
       }
-      var days = ageDays(v.date_ajout), lvl = sold || !v.publie ? null : ageLevel(days), ageBadge = null, priceHelp = null;
-      if (lvl) ageBadge = el('em', { class: 'age age-' + lvl, title: 'En ligne depuis ' + days + ' jour' + (days > 1 ? 's' : ''), text: AGE_TXT[lvl] + ' · ' + days + ' j' });
+      var drop = lastDrop(v), dropped = drop && refDate(v) === drop.date;
+      var days = refDays(v), lvl = sold || !v.publie ? null : ageLevel(days), ageBadge = null, priceHelp = null;
+      if (lvl) ageBadge = el('em', { class: 'age age-' + lvl,
+        title: dropped ? 'Prix baissé de ' + fmtNum(drop.de) + ' € à ' + fmtNum(drop.a) + ' € le ' + drop.date.split('-').reverse().join('/') + ' · en ligne depuis ' + ageDays(v.date_ajout) + ' jours' : 'En ligne depuis ' + days + ' jour' + (days > 1 ? 's' : ''),
+        text: dropped && lvl !== 'old' ? 'Prix baissé · il y a ' + days + ' j' : AGE_TXT[lvl] + ' · ' + days + ' j' + (dropped ? ' depuis la baisse' : '') });
       if (lvl === 'old' && v.prix) {
         var sp = suggestedPrice(v.prix);
         if (v.type === 'depot-vente') priceHelp = el('span', { class: 'price-hint', text: 'Baisse à proposer au vendeur' + (sp ? ' (' + fmtNum(sp) + ' €)' : '') });
@@ -376,6 +383,10 @@
     if (defs.length) data.historique.defauts = defs;
     var orig = editing ? all.filter(function (x) { return x.id === editing; })[0] : null;
     if (orig && orig.historique && orig.historique.vendu) data.historique.vendu = orig.historique.vendu;
+    // Historique des baisses : conservé, et une baisse faite dans la fiche est enregistrée
+    var baisses = (orig && orig.historique && orig.historique.baisses) ? orig.historique.baisses.slice() : [];
+    if (orig && orig.prix && data.prix && data.prix < orig.prix) baisses.push({ date: new Date().toISOString().slice(0, 10), de: orig.prix, a: data.prix });
+    if (baisses.length) data.historique.baisses = baisses;
     return data;
   }
   function optionBoxes() { return Array.prototype.slice.call(form.querySelectorAll('input[name^="opt_"]')); }

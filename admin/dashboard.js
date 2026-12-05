@@ -156,7 +156,7 @@
   });
 
   /* ---------- Prix de revient dans l'annonce (bloc privé) ---------- */
-  var CF = ['prix_achat', 'frais_achat', 'transport', 'preparation', 'garantie', 'autres', 'prix_vente'];
+  var CF = ['prix_achat', 'transport', 'preparation', 'garantie', 'prix_vente'];
   var form = document.getElementById('vehicle-form');
   function fe(k) { return form.elements['c_' + k]; }
   function updateCostSummary() {
@@ -201,8 +201,8 @@
   /* ---------- Fenêtre « Marquer vendu » : prix de revient + marge ---------- */
   function today() { return loc(new Date()); }
   function sellDialog(v, done) {
-    var F = [['prix_achat', 'Prix d’achat / adjudication'], ['frais_achat', 'Frais d’enchères'], ['transport', 'Transport'],
-      ['preparation', 'Préparation / remise en état'], ['garantie', 'Garantie'], ['autres', 'Frais annexes']];
+    var F = [['prix_achat', 'Prix d’achat / adjudication'], ['transport', 'Transport'],
+      ['preparation', 'Préparation / remise en état'], ['garantie', 'Garantie']];
     var d = el('dialog', { class: 'sell-dlg', 'aria-labelledby': 'sell-title' });
     var f = el('form', { method: 'dialog', class: 'sell-form' });
     var nom = [v.marque, v.modele, v.version].filter(Boolean).join(' ');

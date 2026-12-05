@@ -13,8 +13,6 @@
     nom: 'CANACARS', forme: 'SASU', siren: '898 738 570', adresse: '15 rue des Halles, 75001 Paris',
     representant: 'Frédéric Canario, gérant', tel: '06 95 96 76 86', email: 'canacars.contact@gmail.com', site: 'canacars.github.io'
   };
-  /* Signature des mails (identique à la signature Gmail d'André) */
-  var SIGNATURE = '\n\n--\nAndré CANARIO\nConseiller commercial\n\nCANACARS AUTOMOBILES\n06.95.96.76.86\nwww.canacars-automobiles.fr';
   var VIEWS = { mandats: '#view-mandats', mandat: '#view-mandat', clients: '#view-clients', client: '#view-client' };
   var clients = [], mandats = [], editingM = null, editingC = null, afterClientSave = null, presetNext = null;
 
@@ -415,7 +413,7 @@
     var sp = AG && prix ? AG.suggest(prix) : null;
     var newNet = sp ? sp - commissionFor(sp) : null;
     var fin = addMonths(m.date_debut, m.duree_mois);
-    var hello = politeName(c), end = '\n\nNous restons à votre disposition au ' + SOCIETE.tel + '.\n\nBien cordialement,' + SIGNATURE;
+    var hello = politeName(c), end = '\n\nNous restons à votre disposition au ' + SOCIETE.tel + '.\n\nBien cordialement,';
     var list = [];
     if (sp) list.push({ label: 'Proposer une baisse de prix', subject: 'Votre ' + car + ' : proposition d’ajustement du prix',
       body: hello + '\n\nVotre ' + car + ' est en vente chez nous depuis ' + days + ' jours, au prix de ' + fmtNum(prix) + ' €.' +

@@ -525,3 +525,23 @@ body.admin.apple { background: #F5F5F7; }
 .pr-msg textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; line-height: 1.55; padding: 14px 16px; border: 1px solid #E5E5EA; border-radius: 14px; background: #FAFAFC; resize: vertical; }
 .pr-msg textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,16,46,.12); background: #fff; }
 #pr-msg-copy.copied { background: #1E7B3C; border-color: #1E7B3C; }
+
+/* Facture (PDF) */
+.fx-meta { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; border: 1px solid #E5E5EA; border-radius: 12px; padding: 8px 14px; }
+.fx-meta .mv-cell:nth-last-child(-n+2) { border-bottom: 0; }
+.fx-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin-top: 4px; }
+.fx-table th { text-align: right; font-size: 7.4pt; font-weight: 600; color: #6E6E73; text-transform: uppercase; letter-spacing: .06em; padding: 8px 10px; background: #F5F5F7; }
+.fx-table th:first-child { text-align: left; border-radius: 8px 0 0 8px; }
+.fx-table th:last-child { border-radius: 0 8px 8px 0; }
+.fx-table td { text-align: right; padding: 12px 10px; border-bottom: 1px solid #E5E5EA; vertical-align: top; white-space: nowrap; }
+.fx-table td:first-child { text-align: left; white-space: normal; }
+.fx-table td span { color: #6E6E73; font-size: 8pt; }
+.fx-totals { margin-left: auto; width: 46%; display: flex; flex-direction: column; gap: 2px; }
+.fx-totals > div { display: flex; justify-content: space-between; padding: 5px 10px; }
+.fx-totals span { color: #424245; }
+.fx-totals .fx-ttc { background: #1D1D1F; color: #fff; border-radius: 10px; padding: 10px 12px; margin-top: 4px; border-left: 5px solid #C8102E; }
+.fx-totals .fx-ttc span { color: #D2D2D7; }
+.fx-totals .fx-ttc strong { font-size: 14pt; font-weight: 700; }
+.fx-legal p { color: #424245; font-size: 8pt; line-height: 1.5; margin: 0 0 4px !important; }
+.apple #ga-facture { background: #fff; color: #1D1D1F; border-color: #1D1D1F; font-weight: 600; }
+.apple #ga-facture::before { content: "↓"; font-size: 15px; margin-right: 8px; }

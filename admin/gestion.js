@@ -321,7 +321,8 @@
     ct.className = f.ct_ok.checked ? 'g-ok' : '';
   }
   function updateActions(m) {
-    ['#ga-mandat', '#ga-parebrise', '#ga-rachat', '#ga-publier', '#ga-mail'].forEach(function (s) { $(s).disabled = !m; });
+    ['#ga-mandat', '#ga-facture', '#ga-parebrise', '#ga-rachat', '#ga-publier', '#ga-mail'].forEach(function (s) { $(s).disabled = !m; });
+    updateFactureBtn(m);
     $('#ga-note').hidden = !!m;
     $('#ga-publier').textContent = m && m.annonce_id ? 'Voir l’annonce sur le site ↗' : 'Publier l’annonce sur le site';
   }
@@ -391,6 +392,7 @@
     A.annonceFromMandat(m);
   });
   $('#ga-mandat').addEventListener('click', function () { var m = currentM(); if (m) printDoc(mandatHTML(m, clientById(m.client_id)), null, 'Mandat de vente - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' ')); });
+  $('#ga-facture').addEventListener('click', function () { var m = currentM(); if (m) factureDiffusion(m); });
   $('#ga-rachat').addEventListener('click', function () { var m = currentM(); if (m) rachatDialog(m, clientById(m.client_id), m.prix_affiche); });
   $('#ga-parebrise').addEventListener('click', function () { var m = currentM(); if (m) printDoc(parebriseHTML(m), 'landscape', 'Fiche pare-brise - ' + [m.marque, m.modele].filter(Boolean).join(' ')); });
 
@@ -739,6 +741,61 @@
         'Offre de rachat - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' '));
     });
     d.showModal(); iM.focus();
+  }
+  /* ---------- Facture des frais de diffusion (dépôt-vente) ---------- */
+  function factureHTML(f, m, c) {
+    c = c || {};
+    var ttc = Number(f.montant_ttc), taux = Number(f.taux_tva || 20);
+    var ht = Math.round(ttc / (1 + taux / 100) * 100) / 100, tva = Math.round((ttc - ht) * 100) / 100;
+    var pro = c.type === 'professionnel';
+    var nomClient = pro && c.societe ? c.societe : [c.civilite, c.prenom, (c.nom || '').toUpperCase()].filter(Boolean).join(' ');
+    var car = [m.marque, m.modele, m.version].filter(Boolean).join(' ');
+    var fin = addMonths(m.date_debut, m.duree_mois);
+    return '<article class="mv"><section class="mv-page">' + docHead('Facture', 'N° ' + esc(f.numero) + ' · ' + frDate(f.date_facture)) +
+      '<div class="mv-parties">' +
+        '<div class="mv-panel"><p class="mv-label">Émetteur</p><p class="mv-name">CANACARS SASU</p><p>15 rue des Halles, 75001 Paris<br>SIREN 898 738 570 · RCS Paris<br>TVA intracommunautaire FR36898738570<br>' + esc(SOCIETE.tel) + ' · ' + esc(SOCIETE.email) + '</p></div>' +
+        '<div class="mv-panel"><p class="mv-label">Client</p><p class="mv-name">' + esc(nomClient || '—') + '</p><p>' +
+          esc(c.adresse || '') + (c.adresse ? '<br>' : '') + esc([c.code_postal, c.ville].filter(Boolean).join(' ')) +
+          (pro && c.siret ? '<br>SIRET ' + esc(c.siret) : '') + '</p></div>' +
+      '</div>' +
+      '<div class="fx-meta">' + cell('Numéro de facture', f.numero) + cell('Date de facture', frDate(f.date_facture)) + cell('Date de la prestation', frDate(m.date_debut)) + cell('Référence', 'Mandat de dépôt-vente du ' + frDate(m.date_debut)) + '</div>' +
+      '<table class="fx-table"><thead><tr><th>Désignation</th><th>Qté</th><th>Prix unit. HT</th><th>TVA</th><th>Total HT</th></tr></thead><tbody>' +
+        '<tr><td><strong>' + esc(f.libelle) + '</strong><br><span>' + esc(car) + (m.immatriculation ? ' · ' + esc(m.immatriculation) : '') + '<br>Mandat du ' + frDate(m.date_debut) + ' au ' + frDate(fin) + '</span></td>' +
+        '<td>1</td><td>' + eur2(ht) + '</td><td>' + String(taux).replace('.', ',') + ' %</td><td>' + eur2(ht) + '</td></tr>' +
+      '</tbody></table>' +
+      '<div class="fx-totals"><div><span>Total HT</span><b>' + eur2(ht) + '</b></div><div><span>TVA ' + String(taux).replace('.', ',') + ' %</span><b>' + eur2(tva) + '</b></div><div class="fx-ttc"><span>Total TTC</span><strong>' + eur2(ttc) + '</strong></div></div>' +
+      '<div class="mv-block fx-legal"><p class="mv-label">Conditions</p><p>Paiement à réception de la facture, par virement. Pas d’escompte pour paiement anticipé.' +
+        (pro ? ' En cas de retard de paiement, pénalités au taux de trois fois le taux d’intérêt légal et indemnité forfaitaire de 40 € pour frais de recouvrement (articles L. 441-10 et D. 441-5 du code de commerce).' : '') +
+        '</p><p>Ces frais de dossier couvrent la préparation et la diffusion de l’annonce du véhicule pendant la durée du mandat. Ils sont dus indépendamment de la vente du véhicule.</p></div>' +
+      docFoot(1, 1) + '</section></article>';
+  }
+  function factureDiffusion(m) {
+    var c = clientById(m.client_id);
+    if (!c) { window.alert('Choisissez d’abord le client du mandat.'); return; }
+    var btn = $('#ga-facture'); btn.disabled = true;
+    var fname = function (f) { return 'Facture ' + f.numero + ' - ' + [m.marque, m.modele].filter(Boolean).join(' '); };
+    api('/rest/v1/factures?mandat_id=eq.' + encodeURIComponent(m.id) + '&select=*&order=created_at.asc').then(function (rows) {
+      if (rows && rows.length) return rows[0];
+      var montant = m.frais_diffusion != null ? m.frais_diffusion : 49;
+      if (!window.confirm('Créer la facture des frais de diffusion de ' + fmtNum(montant) + ' € TTC pour ' + clientName(c) + ' ?\n\nUn numéro de facture définitif lui sera attribué.')) return null;
+      return api('/rest/v1/factures', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+        body: JSON.stringify({ mandat_id: m.id, client_id: c.id, libelle: 'Frais de dossier – diffusion du véhicule', montant_ttc: montant, taux_tva: 20 }) })
+        .then(function (r) { return r && r[0]; });
+    }).then(function (f) {
+      if (!f) return;
+      printDoc(factureHTML(f, m, c), null, fname(f));
+      updateFactureBtn(m);
+    }).catch(function (e) {
+      window.alert(/relation|does not exist|PGRST205|schema cache/i.test(e.message) ? 'La table des factures n’existe pas encore dans Supabase (fichier outils/factures.sql).' : 'Facture impossible : ' + e.message);
+    }).then(function () { btn.disabled = false; });
+  }
+  function updateFactureBtn(m) {
+    var b = $('#ga-facture'); if (!b) return;
+    b.textContent = 'Facture frais de diffusion (PDF)';
+    if (!m) return;
+    api('/rest/v1/factures?mandat_id=eq.' + encodeURIComponent(m.id) + '&select=numero').then(function (r) {
+      if (r && r.length && currentM() === m) b.textContent = 'Facture ' + r[0].numero + ' (PDF)';
+    }).catch(function () {});
   }
   function parebriseHTML(m) {
     var an = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};

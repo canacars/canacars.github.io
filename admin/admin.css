@@ -441,4 +441,4 @@ body.admin.apple { background: #F5F5F7; }
 .sell-res.warn .big strong { color: #B25E00; }
 .sell-res.neg .big strong { color: var(--red); }
 .sell-actions { display: flex; justify-content: flex-end; gap: 10px; }
-@media (max-width: 560px) { .sell-grid, .sell-res { grid-template-columns: 1fr 1fr; } .sell-form { padding: 20px; } }
+@media (max-width: 560px) { .sell-grid, .sell-res { grid-template-columns: 1fr 1fr !important; } .sell-form { padding: 20px; } }

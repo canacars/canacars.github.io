@@ -25,7 +25,16 @@
     if (total == null || !vente) return null;
     var base = vente - (c.prix_achat || 0) - (c.frais_achat || 0);
     var tva = base > 0 ? base * TVA / (1 + TVA) : 0;
-    return { brute: vente - total, tva: tva, nette: vente - total - tva, cout: total };
+    var ext = EXT[c.extension] ? EXT[c.extension].marge : 0;
+    return { brute: vente - total, tva: tva, ext: ext, nette: vente - total - tva + ext, cout: total };
+  }
+  /* Extensions de garantie vendues : marge ajoutée, sans TVA */
+  var EXT = { bleue: { label: 'Bleue', marge: 517 }, turquoise: { label: 'Turquoise', marge: 480 }, orange: { label: 'Orange', marge: 480 } };
+  function extSelect(name) {
+    var sel = el('select', { name: name });
+    sel.appendChild(el('option', { value: '', text: 'Aucune' }));
+    Object.keys(EXT).forEach(function (k) { sel.appendChild(el('option', { value: k, text: EXT[k].label + ' (+' + EXT[k].marge + ' €)' })); });
+    return sel;
   }
 
   function ventes() {
@@ -161,20 +170,23 @@
   function fe(k) { return form.elements['c_' + k]; }
   function updateCostSummary() {
     var c = {}; CF.forEach(function (k) { c[k] = num(fe(k).value); });
-    c.notes = fe('notes').value;
+    c.notes = fe('notes').value; c.extension = fe('extension').value || null;
     var vente = c.prix_vente || num(form.elements.prix.value);
     var mg = margeStock(vente, c), out = $('#cost-summary');
     if (!mg) { out.textContent = 'Renseignez au moins le prix d’achat pour voir la marge.'; out.className = 'cost-summary muted'; return; }
     out.className = 'cost-summary' + (mg.nette >= 1500 ? ' ok' : mg.nette < 0 ? ' neg' : ' warn');
-    out.textContent = 'Coût de revient ' + eur(mg.cout) + ' · TVA sur marge ' + eur(mg.tva) + ' · Marge nette ' + eur(mg.nette) + (c.prix_vente ? '' : ' (au prix affiché)');
+    out.textContent = 'Coût de revient ' + eur(mg.cout) + ' · TVA sur marge ' + eur(mg.tva) + (mg.ext ? ' · Extension de garantie +' + eur(mg.ext) : '') + ' · Marge nette ' + eur(mg.nette) + (c.prix_vente ? '' : ' (au prix affiché)');
   }
   if (form) {
+    var ph = form.querySelector('[data-ext-slot]');
+    if (ph) { var es = extSelect('c_extension'); ph.appendChild(es); }
     form.addEventListener('input', function (e) { if (/^c_|^prix$/.test(e.target.name || '')) updateCostSummary(); });
+    form.addEventListener('change', function (e) { if (e.target.name === 'c_extension') updateCostSummary(); });
   }
   var costLoaded = null;
   function editorOpened(id) {
     if (!form) return;
-    CF.concat(['notes']).forEach(function (k) { fe(k).value = ''; });
+    CF.concat(['notes', 'extension']).forEach(function (k) { fe(k).value = ''; });
     costLoaded = id || null;
     $('#cost-box').open = false;
     updateCostSummary();
@@ -184,13 +196,14 @@
       if (!c || costLoaded !== id) return;
       CF.forEach(function (k) { if (c[k] != null) fe(k).value = String(c[k]); });
       fe('notes').value = c.notes || '';
+      fe('extension').value = c.extension || '';
       $('#cost-box').open = true;
       updateCostSummary();
     }).catch(function () {});
   }
   function saveCouts(id) {
     if (!form || !id) return Promise.resolve();
-    var c = { vehicule_id: id, notes: fe('notes').value.trim() || null, updated_at: new Date().toISOString() }, any = !!c.notes;
+    var c = { vehicule_id: id, notes: fe('notes').value.trim() || null, extension: fe('extension').value || null, updated_at: new Date().toISOString() }, any = !!(c.notes || c.extension);
     CF.forEach(function (k) { c[k] = num(fe(k).value); if (c[k] != null) any = true; });
     if (!any && !costLoaded) return Promise.resolve();
     return api('/rest/v1/couts?on_conflict=vehicule_id', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(c) })
@@ -221,6 +234,8 @@
     inp.prix_vente = field('prix_vente', 'Prix de vente réel (€)', v.prix, { required: 'required' });
     inp.date = field('date', 'Date de vente', today(), { type: 'date', inputmode: null, required: 'required' });
     F.forEach(function (x) { inp[x[0]] = field(x[0], x[1] + ' (€)', '', x[0] === 'prix_achat' ? { required: 'required' } : null); });
+    inp.extension = extSelect('extension');
+    grid.appendChild(el('label', { class: 'field' }, [document.createTextNode('Extension de garantie'), inp.extension]));
     f.appendChild(grid);
     var res = el('div', { class: 'sell-res muted', text: 'Saisissez le prix d’achat pour calculer la marge.' });
     f.appendChild(res);
@@ -231,22 +246,28 @@
     f.appendChild(el('div', { class: 'sell-actions' }, [bCancel, bOk]));
     d.appendChild(f); document.body.appendChild(d);
 
-    function vals() { var c = {}; F.forEach(function (x) { c[x[0]] = num(inp[x[0]].value); }); c.prix_vente = num(inp.prix_vente.value); return c; }
+    function vals() { var c = {}; F.forEach(function (x) { c[x[0]] = num(inp[x[0]].value); }); c.prix_vente = num(inp.prix_vente.value); c.extension = inp.extension.value || null; return c; }
     function calc() {
       var c = vals(), mg = margeStock(c.prix_vente, c);
       if (!mg) { res.className = 'sell-res muted'; res.textContent = 'Saisissez le prix d’achat pour calculer la marge.'; return; }
       res.className = 'sell-res ' + (mg.nette >= 1500 ? 'ok' : mg.nette < 0 ? 'neg' : 'warn');
       res.innerHTML = '';
-      [['Coût de revient', eur(mg.cout)], ['Marge brute', eur(mg.brute)], ['TVA sur marge', eur(mg.tva)], ['Marge nette', eur(mg.nette)]].forEach(function (r, k) {
-        res.appendChild(el('div', { class: k === 3 ? 'big' : '' }, [el('span', { text: r[0] }), el('strong', { text: r[1] })]));
+      var rows = [['Coût de revient', eur(mg.cout)], ['Marge brute', eur(mg.brute)], ['TVA sur marge', '− ' + eur(mg.tva)]];
+      if (mg.ext) rows.push(['Extension garantie', '+ ' + eur(mg.ext)]);
+      rows.push(['Marge nette', eur(mg.nette)]);
+      res.style.gridTemplateColumns = 'repeat(' + rows.length + ', 1fr)';
+      rows.forEach(function (r, k) {
+        res.appendChild(el('div', { class: k === rows.length - 1 ? 'big' : '' }, [el('span', { text: r[0] }), el('strong', { text: r[1] })]));
       });
     }
     f.addEventListener('input', calc);
+    f.addEventListener('change', calc);
     // Pré-remplissage avec les coûts déjà saisis dans l'annonce
     api('/rest/v1/couts?vehicule_id=eq.' + encodeURIComponent(v.id) + '&select=*').then(function (r) {
       var c = r && r[0]; if (!c) return;
       F.forEach(function (x) { if (c[x[0]] != null && !inp[x[0]].value) inp[x[0]].value = String(c[x[0]]); });
       if (c.prix_vente) inp.prix_vente.value = String(c.prix_vente);
+      if (c.extension && !inp.extension.value) inp.extension.value = c.extension;
       calc();
     }).catch(function () {});
     function close() { d.close(); d.remove(); }

@@ -498,3 +498,24 @@ body.admin.apple { background: #F5F5F7; }
 .mail-menu .mail-menu-doc:hover { background: #FFF5F6; }
 .apple #ga-rachat { background: #FFF1F3; color: #A50D26; border-color: #F5C2CB; }
 .apple #ga-rachat::before { content: "↓"; }
+
+/* Notifications dépôt-vente (tableau de bord) */
+.dash-notifs { margin-bottom: 0; border-top: 4px solid var(--red); gap: 14px; }
+.notif-count { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 8px; margin-left: 6px; border-radius: 999px; background: var(--red); color: #fff; font-size: 14px; font-weight: 700; vertical-align: 3px; }
+.notif-list { display: flex; flex-direction: column; gap: 10px; }
+.notif { display: grid; grid-template-columns: 84px 1fr auto; gap: 16px; align-items: center; padding: 12px; border-radius: 16px; background: #F9F9FB; border: 1px solid #EDEDF0; }
+.notif.urgent { background: #FFF6F7; border-color: #F6CDD4; }
+.notif-thumb { width: 84px; height: 62px; border-radius: 10px; background: #E5E5EA center/cover no-repeat; }
+.notif-title { margin: 0 0 4px; font-size: 15px; }
+.notif-acts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; }
+.notif-acts li { position: relative; padding-left: 16px; color: #6E6E73; }
+.notif-acts li::before { content: ""; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #F29900; }
+.notif-acts li.na-rachat::before { background: var(--red); }
+.notif-acts li.na-fin::before { background: #1D1D1F; }
+.notif-acts b { color: #1D1D1F; font-weight: 600; }
+.notif-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; max-width: 360px; }
+.notif-hide { border: 0; background: none; color: #86868B; font: inherit; font-size: 12.5px; cursor: pointer; text-decoration: underline; padding: 4px; }
+.notif-hide:hover { color: #1D1D1F; }
+.nav-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 8px; border-radius: 999px; background: var(--red); color: #fff; font-size: 11.5px; font-weight: 700; }
+.admin-link.active .nav-badge { background: #fff; color: var(--red); }
+@media (max-width: 760px) { .notif { grid-template-columns: 64px 1fr; } .notif-thumb { width: 64px; height: 48px; } .notif-btns { grid-column: 1 / -1; justify-content: flex-start; max-width: none; } }

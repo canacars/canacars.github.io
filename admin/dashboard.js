@@ -76,6 +76,86 @@
   function inRange(d, b) { var s = d.slice(0, 10); return s >= loc(b[0]) && s < loc(b[1]); }
 
   /* ---------- Affichage ---------- */
+  /* ---------- Notifications dépôt-vente ---------- */
+  var NOTIF_KEY = 'canacars-notifs-masquees';
+  function hidden() { try { return JSON.parse(localStorage.getItem(NOTIF_KEY) || '{}'); } catch (e) { return {}; } }
+  function hideNotif(id, days) { var h = hidden(); h[id] = Date.now() + days * 864e5; try { localStorage.setItem(NOTIF_KEY, JSON.stringify(h)); } catch (e) {} }
+  function daysSince(d) { if (!d) return null; var t = new Date(String(d).slice(0, 10) + 'T12:00:00'); return Math.floor((Date.now() - t) / 864e5); }
+  function notifList(G) {
+    var hid = hidden(), now = Date.now(), out = [];
+    G.mandats.filter(function (m) { return m.statut === 'en_cours'; }).forEach(function (m) {
+      var v = data.vehicules.filter(function (x) { return x.id === m.annonce_id; })[0];
+      if (v && v.historique && v.historique.vendu) return;
+      if (hid[m.id] && hid[m.id] > now) return;
+      var start = (v && v.date_ajout) || m.date_debut, days = daysSince(start);
+      var prix = (v && v.prix) || m.prix_affiche;
+      var baisses = (v && v.historique && v.historique.baisses) || [];
+      var lastDrop = baisses.length ? daysSince(baisses[baisses.length - 1].date) : null;
+      var fin = G.addMonths(m.date_debut, m.duree_mois || 2), finDays = -daysSince(fin);
+      var acts = [];
+      if (days >= 30) acts.push({ k: 'rachat', t: 'Proposer une offre de rachat', d: 'En ligne depuis ' + days + ' jours' });
+      if (days >= 15 && (lastDrop == null || lastDrop >= 15)) acts.push({ k: 'baisse', t: 'Demander une baisse de prix', d: lastDrop == null ? 'Aucune baisse depuis la mise en ligne' : 'Dernière baisse il y a ' + lastDrop + ' jours' });
+      if (finDays <= 15) acts.push({ k: 'fin', t: finDays < 0 ? 'Mandat expiré : renouveler ou clôturer' : 'Mandat bientôt terminé', d: (finDays < 0 ? 'Terminé le ' : 'Se termine le ') + fin.split('-').reverse().join('/') });
+      if (!acts.length) return;
+      var c = G.clients.filter(function (x) { return x.id === m.client_id; })[0];
+      out.push({ m: m, v: v, c: c, days: days, prix: prix, acts: acts, urgent: acts.some(function (a) { return a.k === 'rachat' || (a.k === 'fin' && finDays < 0); }) });
+    });
+    return out.sort(function (a, b) { return (b.urgent - a.urgent) || (b.days - a.days); });
+  }
+  function navBadge(n) {
+    var nav = document.querySelector('[data-go="dashboard"]'); if (!nav) return;
+    var b = nav.querySelector('.nav-badge');
+    if (!n) { if (b) b.remove(); return; }
+    if (!b) { b = el('span', { class: 'nav-badge' }); nav.appendChild(b); }
+    b.textContent = String(n);
+  }
+  function renderNotifs() {
+    var G = window.CANACARS_GESTION, box = $('#dash-notifs');
+    if (!G || !G.data || !box) return;
+    G.data(data.vehicules).then(function (Gd) {
+      Gd.addMonths = G.addMonths;
+      var list = notifList(Gd);
+      navBadge(list.length);
+      box.innerHTML = '';
+      if (!list.length) { box.hidden = true; return; }
+      box.hidden = false;
+      var head = el('div', { class: 'panel-head' }, [el('h2', {}, [document.createTextNode('À faire · dépôt-vente '), el('span', { class: 'notif-count', text: String(list.length) })]),
+        el('span', { class: 'muted', style: 'font-size:13px', text: 'Baisse de prix à 15 jours, offre de rachat à 30 jours, fin de mandat à 15 jours' })]);
+      box.appendChild(head);
+      var ul = el('div', { class: 'notif-list' });
+      list.forEach(function (n) {
+        var m = n.m, v = n.v || {};
+        var photo = v.photos && v.photos[0];
+        var title = [m.marque || v.marque, m.modele || v.modele].filter(Boolean).join(' ');
+        var item = el('div', { class: 'notif' + (n.urgent ? ' urgent' : '') });
+        var thumb = el('div', { class: 'notif-thumb' }); if (photo) thumb.style.backgroundImage = 'url("' + photo.replace(/"/g, '') + '")';
+        var body = el('div', { class: 'notif-body' }, [
+          el('p', { class: 'notif-title' }, [el('strong', { text: title }), el('span', { class: 'muted', text: ' · ' + (n.prix ? Math.round(n.prix).toLocaleString('fr-FR') + ' €' : '') + (n.c ? ' · ' + G.clientName(n.c) : '') })]),
+          el('ul', { class: 'notif-acts' }, n.acts.map(function (a) { return el('li', { class: 'na-' + a.k }, [el('b', { text: a.t }), el('span', { text: ' — ' + a.d })]); }))
+        ]);
+        var btns = el('div', { class: 'notif-btns' });
+        if (n.acts.some(function (a) { return a.k === 'rachat'; })) {
+          var bR = el('button', { type: 'button', class: 'btn btn-sm btn-red', text: 'Offre de rachat' });
+          bR.addEventListener('click', function () { G.openRachat(m, n.prix); });
+          btns.appendChild(bR);
+        }
+        if (n.acts.some(function (a) { return a.k === 'baisse' || a.k === 'fin'; })) {
+          var bM = el('button', { type: 'button', class: 'btn btn-sm btn-outline btn-mail', text: '✉ Écrire au vendeur' });
+          bM.addEventListener('click', function (e) { e.stopPropagation(); G.openMail(bM, m, n.prix); });
+          btns.appendChild(bM);
+        }
+        var bO = el('button', { type: 'button', class: 'btn btn-sm btn-outline', text: 'Ouvrir' });
+        bO.addEventListener('click', function () { A.go('mandat', m.id); });
+        var bH = el('button', { type: 'button', class: 'notif-hide', title: 'Masquer 7 jours', 'aria-label': 'Masquer 7 jours', text: 'Fait · masquer 7 j' });
+        bH.addEventListener('click', function () { hideNotif(m.id, 7); renderNotifs(); });
+        btns.appendChild(bO); btns.appendChild(bH);
+        item.appendChild(thumb); item.appendChild(body); item.appendChild(btns);
+        ul.appendChild(item);
+      });
+      box.appendChild(ul);
+    }).catch(function () { box.hidden = true; });
+  }
+
   function render() {
     var root = $('#dash-body');
     root.innerHTML = '';
@@ -146,13 +226,13 @@
 
   function load() {
     $('#dash-body').innerHTML = '<p class="muted">Chargement…</p>';
-    var pv = api('/rest/v1/vehicules?select=id,marque,modele,version,annee,prix,type,historique,date_ajout');
+    var pv = api('/rest/v1/vehicules?select=id,marque,modele,version,annee,prix,type,historique,date_ajout,photos,km,publie,energie,boite,couleur,mise_en_circulation,puissance_ch,puissance_fiscale,critair');
     var pm = api('/rest/v1/mandats?select=id,annonce_id,statut,date_vente,commission,frais_diffusion,prix_affiche,marque,modele,version,annee,created_at').catch(function () { return []; });
     var pc = api('/rest/v1/couts?select=*').then(function (r) { noTable = false; return r; }).catch(function () { noTable = true; return []; });
     return Promise.all([pv, pm, pc]).then(function (r) {
       data.vehicules = r[0] || []; data.mandats = r[1] || []; data.couts = {};
       (r[2] || []).forEach(function (c) { data.couts[c.vehicule_id] = c; });
-      ready = true; render();
+      ready = true; render(); renderNotifs();
     }).catch(function (e) { $('#dash-body').innerHTML = ''; $('#dash-body').appendChild(el('p', { class: 'form-status err', text: 'Chargement impossible : ' + e.message })); });
   }
 

@@ -34,6 +34,12 @@
   /* ---------- navigation ---------- */
   window.CANACARS_GESTION = {
     mailMenuForAnnonce: function (btn, v) { mailMenuForAnnonce(btn, v); },
+    /* Pour les notifications du tableau de bord */
+    data: function (vehicules) { if (vehicules) annoncesCache = vehicules; return loadAll().then(function () { return { mandats: mandats, clients: clients }; }); },
+    clientName: function (c) { return clientName(c); },
+    openMail: function (btn, m, prix) { if (menuEl) { closeMenu(); return; } showMailMenu(btn, m, clientById(m.client_id), prix); },
+    openRachat: function (m, prix) { rachatDialog(m, clientById(m.client_id), prix); },
+    addMonths: function (d, n) { return addMonths(d, n); },
     hideAll: function () { Object.keys(VIEWS).forEach(function (k) { $(VIEWS[k]).hidden = true; }); $('#g-setup').hidden = true; },
     show: function (view, id) {
       $(VIEWS[view]).hidden = false;
@@ -260,7 +266,7 @@
   function fillAnnonceSelect() {
     aSel.innerHTML = '';
     aSel.appendChild(el('option', { value: '', text: 'Chargement des annonces…' }));
-    api('/rest/v1/vehicules?select=id,marque,modele,version,annee,km,energie,boite,couleur,prix,mise_en_circulation,publie,historique,puissance_ch,puissance_fiscale,critair&order=date_ajout.desc').then(function (rows) {
+    api('/rest/v1/vehicules?select=id,marque,modele,version,annee,km,energie,boite,couleur,prix,mise_en_circulation,publie,historique,puissance_ch,puissance_fiscale,critair,date_ajout&order=date_ajout.desc').then(function (rows) {
       annoncesCache = rows || [];
       var used = mandats.filter(function (m) { return m.annonce_id && m.id !== editingM; }).map(function (m) { return m.annonce_id; });
       aSel.innerHTML = '';

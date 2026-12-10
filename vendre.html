@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io https://*.supabase.co; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.supabase.co; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
 <title>Dépôt-vente et reprise de véhicule – CANACARS Villejuif</title>
 <meta name="description" content="Vendez votre voiture au juste prix : dépôt-vente ou reprise immédiate à Villejuif. Estimation gratuite et sans engagement.">
 <meta name="theme-color" content="#0B0B0C">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -109,6 +109,15 @@
 <label class="ap-field"><span>Prix souhaité (facultatif)</span><input type="text" name="prix_souhaite" inputmode="numeric"></label>
 </div>
 <label class="ap-field"><span>Message : état, options, entretien…</span><textarea name="message" rows="4"></textarea></label>
+<div class="ap-field">
+<span>Photos du véhicule (facultatif)</span>
+<label class="ap-drop" data-photo-drop>
+<input type="file" accept="image/*" multiple hidden>
+<span class="ap-drop-ico" aria-hidden="true">+</span>
+<span class="ap-drop-txt"><strong>Ajoutez vos photos</strong> en les glissant ici ou en cliquant. Jusqu'à 10 photos : extérieur, intérieur, compteur, défauts éventuels.</span>
+</label>
+<div class="ap-drop-list" data-photo-list></div>
+</div>
 <label class="check"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>.</span></label>
 <button class="ap-btn ap-btn-block" type="submit">Envoyer ma demande</button>
 <p class="form-status"></p>
@@ -156,6 +165,6 @@
 </footer>
 <script src="config.js?v=7"></script>
 <script src="main.js?v=25"></script>
-<script src="forms.js?v=8"></script>
+<script src="forms.js?v=9"></script>
 </body>
 </html>

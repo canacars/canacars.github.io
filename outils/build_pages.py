@@ -14,7 +14,7 @@ DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
 
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       "font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io https://*.supabase.co; "
+       "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.supabase.co; "
        "form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'")
 
 NAV = [("vehicules.html", "Nos véhicules"), ("vendre.html", "Dépôt-vente"), ("vendre.html#reprise", "Reprise"), ("contact.html", "Contact")]
@@ -34,7 +34,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -89,7 +89,7 @@ FOOTER = f"""</main>
 </footer>
 <script src="config.js?v=7"></script>
 <script src="main.js?v=25"></script>
-<script src="forms.js?v=8"></script>
+<script src="forms.js?v=9"></script>
 </body>
 </html>
 """
@@ -418,6 +418,15 @@ f"""<div>
 <label class="ap-field"><span>Prix souhaité (facultatif)</span><input type="text" name="prix_souhaite" inputmode="numeric"></label>
 </div>
 <label class="ap-field"><span>Message : état, options, entretien…</span><textarea name="message" rows="4"></textarea></label>
+<div class="ap-field">
+<span>Photos du véhicule (facultatif)</span>
+<label class="ap-drop" data-photo-drop>
+<input type="file" accept="image/*" multiple hidden>
+<span class="ap-drop-ico" aria-hidden="true">+</span>
+<span class="ap-drop-txt"><strong>Ajoutez vos photos</strong> en les glissant ici ou en cliquant. Jusqu'à 10 photos : extérieur, intérieur, compteur, défauts éventuels.</span>
+</label>
+<div class="ap-drop-list" data-photo-list></div>
+</div>
 {CONSENT}
 <button class="ap-btn ap-btn-block" type="submit">Envoyer ma demande</button>
 <p class="form-status"></p>
@@ -505,6 +514,6 @@ for name, (title, desc, body) in pages.items():
     html = head(title, desc) + header(name) + body + FOOTER
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=23"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = html.replace('href="style.css?v=24"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)

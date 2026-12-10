@@ -701,3 +701,16 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 @media (max-width: 1000px) { .ap-reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .ap-reviews { grid-template-columns: minmax(0, 1fr); } }
 .perk-sub { display: block; margin: 2px 0 0 14px; font-size: 12px; color: #86868B; }
+
+/* Dépôt de photos (demande de dépôt-vente) */
+.ap-drop { display: flex; align-items: center; gap: 16px; padding: 22px; border: 1.5px dashed #C7C7CC; border-radius: 18px; background: #FAFAFC; cursor: pointer; transition: border-color .15s, background .15s; }
+.ap-drop:hover, .ap-drop.over { border-color: var(--red, #C8102E); background: #FFF6F7; }
+.ap-drop.full { opacity: .5; pointer-events: none; }
+.ap-field .ap-drop .ap-drop-ico, .ap-drop-ico { flex: none; display: block; color: #fff !important; font-size: 26px !important; margin: 0 !important; width: 44px; height: 44px; border-radius: 50%; background: var(--red, #C8102E); color: #fff; font-size: 26px; line-height: 44px; text-align: center; font-weight: 300; }
+.ap-field .ap-drop .ap-drop-txt, .ap-drop-txt { display: block; margin: 0 !important; font-size: 15px !important; color: #6E6E73; line-height: 1.45; }
+.ap-drop-txt strong { color: #1D1D1F; font-weight: 600; }
+.ap-drop-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; margin-top: 12px; }
+.ap-drop-list:empty { display: none; }
+.ap-drop-item { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #E5E5EA; }
+.ap-drop-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ap-drop-item button { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 16px; line-height: 22px; cursor: pointer; padding: 0; }

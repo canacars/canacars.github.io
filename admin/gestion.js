@@ -266,7 +266,7 @@
   function fillAnnonceSelect() {
     aSel.innerHTML = '';
     aSel.appendChild(el('option', { value: '', text: 'Chargement des annonces…' }));
-    api('/rest/v1/vehicules?select=id,marque,modele,version,annee,km,energie,boite,couleur,prix,mise_en_circulation,publie,historique,puissance_ch,puissance_fiscale,critair,date_ajout&order=date_ajout.desc').then(function (rows) {
+    api('/rest/v1/vehicules?select=id,marque,modele,version,annee,km,energie,boite,couleur,prix,mise_en_circulation,publie,historique,puissance_ch,puissance_fiscale,critair,date_ajout,photos&order=date_ajout.desc').then(function (rows) {
       annoncesCache = rows || [];
       var used = mandats.filter(function (m) { return m.annonce_id && m.id !== editingM; }).map(function (m) { return m.annonce_id; });
       aSel.innerHTML = '';
@@ -321,7 +321,7 @@
     ct.className = f.ct_ok.checked ? 'g-ok' : '';
   }
   function updateActions(m) {
-    ['#ga-mandat', '#ga-facture', '#ga-compromis', '#ga-parebrise', '#ga-rachat', '#ga-publier', '#ga-mail'].forEach(function (s) { $(s).disabled = !m; });
+    ['#ga-mandat', '#ga-facture', '#ga-proposition', '#ga-compromis', '#ga-parebrise', '#ga-rachat', '#ga-publier', '#ga-mail'].forEach(function (s) { $(s).disabled = !m; });
     updateFactureBtn(m);
     $('#ga-note').hidden = !!m;
     $('#ga-publier').textContent = m && m.annonce_id ? 'Voir l’annonce sur le site ↗' : 'Publier l’annonce sur le site';
@@ -393,6 +393,7 @@
   });
   $('#ga-mandat').addEventListener('click', function () { var m = currentM(); if (m) printDoc(mandatHTML(m, clientById(m.client_id)), null, 'Mandat de vente - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' ')); });
   $('#ga-facture').addEventListener('click', function () { var m = currentM(); if (m) factureDiffusion(m); });
+  $('#ga-proposition').addEventListener('click', function () { var m = currentM(); if (m) propositionDialog(m); });
   $('#ga-compromis').addEventListener('click', function () { var m = currentM(); if (m) compromisDialog(m); });
   $('#ga-rachat').addEventListener('click', function () { var m = currentM(); if (m) rachatDialog(m, clientById(m.client_id), m.prix_affiche); });
   $('#ga-parebrise').addEventListener('click', function () { var m = currentM(); if (m) printDoc(parebriseHTML(m), 'landscape', 'Fiche pare-brise - ' + [m.marque, m.modele].filter(Boolean).join(' ')); });
@@ -963,6 +964,116 @@
         close();
         printDoc(compromisHTML(m, vend, a2, o), null, 'Compromis de vente - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' '));
       }).catch(function (err) { bOk.disabled = false; st.className = 'form-status err'; st.textContent = 'Impossible de créer le compromis : ' + err.message; });
+    });
+    d.showModal();
+  }
+  /* ---------- Proposition commerciale (acheteur d'un véhicule en dépôt-vente) ---------- */
+  var PC_EXT = { '': { label: 'Aucune', mois: 0 }, bleue: { label: 'Bleue', mois: 0 }, turquoise: { label: 'Turquoise', mois: 47.99 }, orange: { label: 'Orange', mois: 0 } };
+  function propositionHTML(m, ach, o) {
+    var a = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};
+    var photo = a.photos && a.photos[0];
+    var mec = m.date_mec ? frDate(m.date_mec) : (a.mise_en_circulation || m.annee || '');
+    var puiss = [a.puissance_fiscale ? a.puissance_fiscale + ' CV' : null, a.puissance_ch ? a.puissance_ch + ' ch' : null].filter(Boolean).join(', ');
+    var forts = (a.historique && a.historique.options) || [];
+    var total = o.prix + o.cg + o.frais;
+    var nomA = [ach.civilite, ach.prenom, (ach.nom || '').toUpperCase()].filter(Boolean).join(' ');
+    var ext = o.ext && PC_EXT[o.ext] ? PC_EXT[o.ext] : null;
+    return '<article class="mv"><section class="mv-page cp-page pc-page">' + docHead('Proposition commerciale', 'Établie le ' + frDate(o.date) + ' · valable jusqu’au ' + frDate(o.validite)) +
+      '<div class="mv-parties">' +
+        '<div class="mv-panel"><p class="mv-label">Proposition pour</p><p class="mv-name">' + esc(nomA || '—') + '</p><p>' + esc(ach.adresse || '') + (ach.adresse ? '<br>' : '') + esc([ach.code_postal, ach.ville].filter(Boolean).join(' ')) + (ach.adresse || ach.ville ? '<br>' : '') + esc([ach.telephone, ach.email].filter(Boolean).join(' · ')) + '</p></div>' +
+        '<div class="mv-panel"><p class="mv-label">Votre interlocuteur</p><p class="mv-name">CANACARS</p><p>' + esc(o.conseiller || '') + (o.conseiller ? '<br>' : '') + esc(SOCIETE.tel) + ' · ' + esc(SOCIETE.email) + '<br>Parc de Villejuif (94800)</p></div>' +
+      '</div>' +
+      '<div class="mv-block pc-car">' + (photo ? '<div class="pc-photo" style="background-image:url(&quot;' + esc(photo) + '&quot;)"></div>' : '') +
+        '<div class="pc-car-info"><div class="mv-block-head"><p class="mv-label">Le véhicule</p><p class="mv-car">' + esc([m.marque || a.marque, m.modele || a.modele].filter(Boolean).join(' ')) + ' <span>' + esc(m.version || a.version || '') + '</span></p></div>' +
+        '<div class="mv-cells">' + [['1re mise en circulation', mec], ['Kilométrage', (m.km != null ? m.km : a.km) != null ? fmtNum(m.km != null ? m.km : a.km) + ' km' : null],
+          ['Énergie', m.energie || a.energie], ['Boîte', m.boite || a.boite], ['Puissance', puiss], ['Couleur', m.couleur || a.couleur]]
+          .filter(function (x) { return x[1]; }).map(function (x) { return cell(x[0], x[1]); }).join('') + '</div>' +
+        (forts.length ? '<div class="pc-forts">' + forts.map(function (x) { return '<span>✓ ' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+      '</div></div>' +
+      '<div class="mv-block"><p class="mv-label">Notre proposition</p><table class="fx-table pc-table"><tbody>' +
+        '<tr><td><strong>Prix du véhicule</strong><br><span>Véhicule vendu en dépôt-vente par son propriétaire, payé au vendeur par compte séquestre</span></td><td>' + eur2(o.prix) + '</td></tr>' +
+        '<tr><td><strong>Carte grise</strong><br><span>Taxe d’immatriculation, selon votre département</span></td><td>' + eur2(o.cg) + '</td></tr>' +
+        '<tr><td><strong>Frais de mise à la route</strong><br><span>Démarches de carte grise, compte séquestre et garantie 6 mois</span></td><td>' + eur2(o.frais) + '</td></tr>' +
+      '</tbody></table>' +
+      '<div class="fx-totals pc-totals"><div class="fx-ttc"><span>Total TTC</span><strong>' + eur2(total) + '</strong></div></div></div>' +
+      (ext && o.ext ? '<div class="mv-block pc-ext"><p class="mv-label">En option · extension de garantie ' + esc(ext.label) + '</p><p><strong>' + eur2(o.extMois) + ' par mois</strong>, engagement minimal de 12 mois, extensible jusqu’à 60 mois. Souscription le jour de la livraison du véhicule, sur présentation d’un RIB.</p></div>' : '') +
+      '<div class="mv-block"><p class="mv-label">Modalités de paiement</p><div class="mv-rows">' +
+          '<div><span>À la signature du compromis : réservation (carte grise + frais de mise à la route)</span><b>' + eur2(o.cg + o.frais) + '</b></div>' +
+          '<div><span>Le jour de la vente : prix du véhicule, versé au vendeur par compte séquestre CashSentinel</span><b>' + eur2(o.prix) + '</b></div></div>' +
+          '<p class="pc-small pc-inclus">Inclus : garantie 6 mois · démarches de carte grise · paiement sécurisé par compte séquestre · extension de garantie possible jusqu’à 5 ans</p></div>' +
+      (o.observations ? '<div class="mv-block"><p class="mv-label">Observations</p><p>' + esc(o.observations).replace(/\n/g, '<br>') + '</p></div>' : '') +
+      '<p class="pc-small">Proposition valable jusqu’au ' + frDate(o.validite) + ', sous réserve de disponibilité du véhicule. Elle ne vaut pas compromis de vente.</p>' +
+      '<div class="mv-signs"><div><p class="mv-label">Le client</p><small>Mention « Bon pour accord », date et signature</small></div><div><p class="mv-label">CANACARS</p><small>' + esc(o.conseiller || SOCIETE.representant) + '</small></div></div>' +
+      docFoot(1, 1) + '</section></article>';
+  }
+  function propositionDialog(m) {
+    var a = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};
+    var KEY = 'canacars-proposition-' + m.id, saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    function dec(v) { var n = parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')); return isNaN(n) ? 0 : Math.round(n * 100) / 100; }
+    var d = el('dialog', { class: 'sell-dlg cp-dlg', 'aria-labelledby': 'pc-title' });
+    var f = el('form', { method: 'dialog', class: 'sell-form' });
+    f.appendChild(el('div', { class: 'cp-top' }, [el('span', { class: 'cp-ico', 'aria-hidden': 'true', text: '€' }), el('div', {}, [el('h2', { id: 'pc-title', text: 'Proposition commerciale' }), el('p', { class: 'muted sell-sub', text: 'Pour un acheteur intéressé · ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' ') })])]));
+    function fld(label, input, req, hint) { return el('label', { class: 'field' }, [el('span', {}, [document.createTextNode(label), req ? el('b', { class: 'cp-req', text: ' *' }) : null].filter(Boolean)), input, hint ? el('small', { class: 'muted', text: hint }) : null].filter(Boolean)); }
+    var cols = el('div', { class: 'cp-cols' }), left = el('section', { class: 'cp-box' }), right = el('section', { class: 'cp-box' });
+    left.appendChild(el('h3', { text: 'Client' }));
+    var selA = el('select', { class: 'g-sel', required: 'required' });
+    selA.appendChild(el('option', { value: '', text: 'Choisir le client…' }));
+    clients.filter(function (c) { return c.id !== m.client_id; }).forEach(function (c) { selA.appendChild(el('option', { value: c.id, text: clientName(c) + (c.ville ? ' · ' + c.ville : '') })); });
+    selA.appendChild(el('option', { value: '__new', text: '+ Nouveau client' }));
+    var nw = el('div', { class: 'cp-new', hidden: 'hidden' }), nf = {};
+    [['prenom', 'Prénom'], ['nom', 'Nom', true], ['telephone', 'Téléphone'], ['email', 'E-mail'], ['code_postal', 'Code postal'], ['ville', 'Ville']].forEach(function (x) { nf[x[0]] = el('input', { autocomplete: 'off' }); nw.appendChild(fld(x[1], nf[x[0]], x[2])); });
+    selA.addEventListener('change', function () { nw.hidden = selA.value !== '__new'; nf.nom.required = selA.value === '__new'; });
+    left.appendChild(fld('Client', selA, true)); left.appendChild(nw);
+    var iCons = el('input', { autocomplete: 'off', value: saved.conseiller || 'André Canario, conseiller commercial' });
+    left.appendChild(fld('Votre interlocuteur', iCons));
+    var iVal = el('select', { class: 'g-sel' }, [3, 7, 15, 30].map(function (n) { return el('option', { value: String(n), text: n + ' jours' }); })); iVal.value = saved.val || '7';
+    left.appendChild(fld('Validité', iVal));
+    var iObs = el('textarea', { rows: '3', placeholder: 'Ex. : remise accordée, accessoires inclus, disponibilité…' }); iObs.value = saved.observations || '';
+    left.appendChild(fld('Observations', iObs));
+    right.appendChild(el('h3', { text: 'Montants' }));
+    var prixAnn = a.prix || m.prix_affiche;
+    var iPrix = el('input', { inputmode: 'numeric', required: 'required', autocomplete: 'off', value: String(saved.prix || prixAnn || '') });
+    right.appendChild(fld('Prix du véhicule (€)', iPrix, true, prixAnn ? 'Prix de l’annonce : ' + fmtNum(prixAnn) + ' €' : null));
+    var iCg = el('input', { inputmode: 'decimal', autocomplete: 'off', placeholder: '220,76', value: saved.cg != null ? String(saved.cg).replace('.', ',') : '' });
+    var iFr = el('input', { inputmode: 'decimal', autocomplete: 'off', value: saved.frais != null ? String(saved.frais).replace('.', ',') : '389' });
+    right.appendChild(el('div', { class: 'cp-pair' }, [fld('Carte grise (€)', iCg), fld('Frais de mise à la route (€)', iFr)]));
+    var iExt = el('select', { class: 'g-sel' }, Object.keys(PC_EXT).map(function (k) { return el('option', { value: k, text: PC_EXT[k].label }); }));
+    var iExtM = el('input', { inputmode: 'decimal', autocomplete: 'off', placeholder: '47,99' });
+    var extRow = el('div', { class: 'cp-pair' }, [fld('Extension de garantie (option)', iExt), fld('Prix par mois (€)', iExtM)]);
+    right.appendChild(extRow);
+    iExt.addEventListener('change', function () { var x = PC_EXT[iExt.value]; if (x && x.mois && !iExtM.value) iExtM.value = String(x.mois).replace('.', ','); upd(); });
+    if (saved.ext) iExt.value = saved.ext; if (saved.extMois) iExtM.value = String(saved.extMois).replace('.', ',');
+    var tot = el('p', { class: 'cp-res' });
+    function upd() { tot.textContent = 'Total TTC : ' + eur2(dec(iPrix.value) + dec(iCg.value) + dec(iFr.value)) + ' · dont réservation ' + eur2(dec(iCg.value) + dec(iFr.value)); iExtM.parentNode.style.opacity = iExt.value ? '1' : '.4'; }
+    [iPrix, iCg, iFr].forEach(function (x) { x.addEventListener('input', upd); });
+    right.appendChild(tot); upd();
+    if (saved.acheteur) selA.value = saved.acheteur;
+    cols.appendChild(left); cols.appendChild(right); f.appendChild(cols);
+    var st = el('p', { class: 'form-status', role: 'status' });
+    var bC = el('button', { type: 'button', class: 'btn btn-outline', text: 'Annuler' });
+    var bOk = el('button', { type: 'submit', class: 'btn btn-red', text: 'Télécharger la proposition' });
+    f.appendChild(el('div', { class: 'cp-foot' }, [el('span', { class: 'muted', text: '* Champs obligatoires' }), st, el('div', { class: 'sell-actions' }, [bC, bOk])]));
+    d.appendChild(f); document.body.appendChild(d);
+    function close() { d.close(); d.remove(); }
+    bC.addEventListener('click', close);
+    d.addEventListener('cancel', function () { setTimeout(function () { d.remove(); }, 0); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      var date = todayIso();
+      var o = { date: date, validite: addDays(date, +iVal.value), prix: dec(iPrix.value), cg: dec(iCg.value), frais: dec(iFr.value), ext: iExt.value, extMois: dec(iExtM.value), conseiller: iCons.value.trim(), observations: iObs.value.trim() };
+      if (o.ext && !o.extMois) { st.className = 'form-status err'; st.textContent = 'Indiquez le prix par mois de l’extension de garantie.'; return; }
+      bOk.disabled = true;
+      var getA = selA.value === '__new'
+        ? api('/rest/v1/clients', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify((function () { var c = { type: 'particulier' }; Object.keys(nf).forEach(function (k) { c[k] = nf[k].value.trim() || null; }); return c; })()) }).then(function (r) { var c = r && r[0]; if (c) clients.push(c); return c; })
+        : Promise.resolve(clientById(selA.value));
+      getA.then(function (ach) {
+        if (!ach) throw new Error('client introuvable');
+        try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, o, { acheteur: ach.id, val: iVal.value }))); } catch (e2) {}
+        close();
+        printDoc(propositionHTML(m, ach, o), null, 'Proposition commerciale - ' + [m.marque, m.modele].filter(Boolean).join(' ') + ' - ' + clientName(ach));
+      }).catch(function (err) { bOk.disabled = false; st.className = 'form-status err'; st.textContent = 'Impossible de créer la proposition : ' + err.message; });
     });
     d.showModal();
   }

@@ -916,7 +916,14 @@
     if (saved.reglement) iReg.value = saved.reglement;
     if (saved.lieu) iLieu.value = saved.lieu;
     t1.checked = !!saved.c_essai; t2.checked = !!saved.c_ct; t3.checked = !!saved.c_credit;
-    iCond.value = saved.conditions || ''; iObs.value = saved.observations || '';
+    iCond.value = saved.conditions || '';
+    // Observations pré-écrites : il ne reste qu'à changer les montants
+    iObs.value = saved.observations || [
+      (prixAnn ? fmtNum(prixAnn) : '0') + ' € correspondent au montant du véhicule',
+      '0 € correspondent au montant de la carte grise',
+      '289 € correspondent au frais de mise à la route (démarches de carte grise + compte séquestre)',
+      'Montant de réservation du véhicule 289 € (carte grise + frais de mise à la route)'
+    ].join('\n');
     function close() { d.close(); d.remove(); }
     bC.addEventListener('click', close);
     d.addEventListener('cancel', function () { setTimeout(function () { d.remove(); }, 0); });

@@ -778,11 +778,15 @@
     var fname = function (f) { return 'Facture ' + f.numero + ' - ' + [m.marque, m.modele].filter(Boolean).join(' '); };
     api('/rest/v1/factures?mandat_id=eq.' + encodeURIComponent(m.id) + '&select=*&order=created_at.asc').then(function (rows) {
       if (rows && rows.length) return rows[0];
-      var montant = m.frais_diffusion != null ? m.frais_diffusion : 49;
-      if (!window.confirm('Créer la facture des frais de diffusion de ' + fmtNum(montant) + ' € TTC pour ' + clientName(c) + ' ?\n\nUn numéro de facture définitif lui sera attribué.')) return null;
-      return api('/rest/v1/factures', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
-        body: JSON.stringify({ mandat_id: m.id, client_id: c.id, libelle: 'Frais de dossier – diffusion du véhicule', montant_ttc: montant, taux_tva: 20 }) })
-        .then(function (r) { return r && r[0]; });
+      // Date et montant au choix avant d'attribuer le numéro définitif
+      return api('/rest/v1/factures?select=numero,date_facture&order=date_facture.desc,created_at.desc&limit=1').catch(function () { return []; }).then(function (last) {
+        return factureDialog(m, c, last && last[0]);
+      }).then(function (choix) {
+        if (!choix) return null;
+        return api('/rest/v1/factures', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify({ mandat_id: m.id, client_id: c.id, libelle: 'Frais de dossier – diffusion du véhicule', montant_ttc: choix.montant, date_facture: choix.date, taux_tva: 20 }) })
+          .then(function (r) { return r && r[0]; });
+      });
     }).then(function (f) {
       if (!f) return;
       printDoc(factureHTML(f, m, c), null, fname(f));
@@ -790,6 +794,48 @@
     }).catch(function (e) {
       window.alert(/relation|does not exist|PGRST205|schema cache/i.test(e.message) ? 'La table des factures n’existe pas encore dans Supabase (fichier outils/factures.sql).' : 'Facture impossible : ' + e.message);
     }).then(function () { btn.disabled = false; });
+  }
+  function factureDialog(m, c, last) {
+    return new Promise(function (resolve) {
+      var d = el('dialog', { class: 'sell-dlg', 'aria-labelledby': 'fx-title' });
+      var f = el('form', { method: 'dialog', class: 'sell-form' });
+      f.appendChild(el('h2', { id: 'fx-title', text: 'Facture des frais de diffusion' }));
+      f.appendChild(el('p', { class: 'muted sell-sub', text: clientName(c) + ' · ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' ') }));
+      var today = todayIso();
+      var iD = el('input', { type: 'date', required: 'required', value: today });
+      if (last && last.date_facture) iD.min = last.date_facture;
+      var def = m.frais_diffusion != null ? m.frais_diffusion : 49;
+      var iM = el('input', { inputmode: 'decimal', required: 'required', autocomplete: 'off', value: String(def).replace('.', ',') });
+      var info = el('p', { class: 'cp-res' });
+      function dec(v) { var n = parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')); return isNaN(n) ? 0 : Math.round(n * 100) / 100; }
+      function upd() { var t = dec(iM.value), ht = Math.round(t / 1.2 * 100) / 100; info.textContent = eur2(ht) + ' HT + ' + eur2(Math.round((t - ht) * 100) / 100) + ' de TVA = ' + eur2(t) + ' TTC'; }
+      iM.addEventListener('input', upd); upd();
+      f.appendChild(el('div', { class: 'sell-grid' }, [
+        el('label', { class: 'field' }, [document.createTextNode('Date de la facture'), iD]),
+        el('label', { class: 'field' }, [document.createTextNode('Montant TTC (€)'), iM])
+      ]));
+      f.appendChild(info);
+      if (last && last.numero) f.appendChild(el('p', { class: 'muted', style: 'font-size:13px;margin:0', text: 'Dernière facture : ' + last.numero + ' du ' + frDate(last.date_facture) + '. La date ne peut pas être antérieure, pour garder la numérotation dans l’ordre.' }));
+      f.appendChild(el('p', { class: 'muted', style: 'font-size:13px;margin:0', text: 'Un numéro de facture définitif sera attribué : la facture ne pourra plus être modifiée ensuite.' }));
+      var st = el('p', { class: 'form-status', role: 'status' });
+      var bC = el('button', { type: 'button', class: 'btn btn-outline', text: 'Annuler' });
+      var bOk = el('button', { type: 'submit', class: 'btn btn-red', text: 'Créer la facture' });
+      f.appendChild(st); f.appendChild(el('div', { class: 'sell-actions' }, [bC, bOk]));
+      d.appendChild(f); document.body.appendChild(d);
+      var done = false;
+      function close(v) { if (done) return; done = true; d.close(); d.remove(); resolve(v); }
+      bC.addEventListener('click', function () { close(null); });
+      d.addEventListener('cancel', function (e) { e.preventDefault(); close(null); });
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var montant = dec(iM.value);
+        if (!iD.value) { st.className = 'form-status err'; st.textContent = 'Indiquez la date.'; return; }
+        if (last && last.date_facture && iD.value < last.date_facture) { st.className = 'form-status err'; st.textContent = 'La date ne peut pas être antérieure à la dernière facture (' + frDate(last.date_facture) + ').'; return; }
+        if (!(montant > 0)) { st.className = 'form-status err'; st.textContent = 'Indiquez un montant.'; return; }
+        close({ date: iD.value, montant: montant });
+      });
+      d.showModal(); iM.focus();
+    });
   }
   function updateFactureBtn(m) {
     var b = $('#ga-facture'); if (!b) return;

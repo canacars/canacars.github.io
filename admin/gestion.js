@@ -825,7 +825,7 @@
       art(1, 'Objet', p('LE VENDEUR <strong>' + nv + '</strong> propriétaire du véhicule désigné ci-dessus, promet de le vendre à : L’ACHETEUR, <strong>' + na + '</strong> qui accepte d’acheter le véhicule sus désigné.')),
       art(2, 'Prix et modalités de paiement', p('Le prix de vente du véhicule convenu est de <strong>' + euro0(o.prix) + '</strong> et sera payé de la façon suivante :') +
         p('La totalité du prix du véhicule soit <strong>' + euro0(o.prix) + '</strong> le jour de signature de l’acte de vente par : <strong>' + esc(o.reglement) + '</strong> au nom du vendeur.') +
-        (o.reservation ? p('À la date de signature des présentes : <strong>' + euro0(o.reservation) + '</strong> à titre de droit de réservation, correspondant aux frais de carte grise (' + euro0(o.cg) + ') et aux frais de mise à la route (' + euro0(o.frais) + '). Cette somme est encaissée par l’intermédiaire chargé des démarches d’immatriculation, du compte séquestre et de la garantie de 6 mois. Elle ne fait pas partie du prix du véhicule et n’est pas versée au Vendeur.') : '')),
+        (o.reservation ? p('À la date de signature des présentes : <strong>' + euro0(o.reservation) + '</strong> à titre de droit de réservation, correspondant aux frais de carte grise (' + euro0(o.cg) + ') et aux frais de mise à la route (' + euro0(o.frais) + '). Cette somme est encaissée par l’intermédiaire chargé des démarches d’immatriculation, du compte séquestre et de la garantie de 6 mois. Elle ne fait pas partie du prix du véhicule et n’est pas versée au Vendeur. Les frais d’ouverture du compte séquestre sont compris dans les frais de mise à la route.') : '')),
       art(3, 'Date de livraison', p('Les Parties conviennent de la date de livraison suivante : <strong>' + frDate(o.livraison) + '</strong>') +
         p('La date de livraison du véhicule ne pourra dépasser de plus de 2 semaines la date initialement prévue.')),
       art(4, 'Conditions suspensives', conds.map(function (c) { return p(esc(c)); }).join('')),
@@ -852,7 +852,8 @@
       '<div class="cp-money"><div><span>Prix du véhicule</span><strong>' + euro0(o.prix) + '</strong></div><div><span>Réservation</span><b>' + (o.reservation ? euro0(o.reservation) : '—') + '</b></div><div><span>Règlement</span><b>' + esc(o.reglement) + '</b></div><div><span>Livraison</span><b>' + frDate(o.livraison) + '</b></div></div>' +
       '<div class="cp-arts">' + arts.join('') + '</div>' +
       '<p class="mv-place">Fait à <strong>' + esc(o.lieu || '………………') + '</strong> — Le <strong>' + frDate(o.date) + '</strong></p>' +
-      '<div class="mv-signs cp-signs"><div><p class="mv-label">Signature du vendeur :</p><small>' + nv + '</small></div><div><p class="mv-label">Signature de l’acheteur :</p><small>' + na + '</small></div></div>' +
+      '<div class="mv-signs cp-signs' + (ach.co ? ' cp-signs-3' : '') + '"><div><p class="mv-label">Signature du vendeur :</p><small>' + nv + '</small></div><div><p class="mv-label">Signature de l’acheteur :</p><small>' + esc(cpName(ach)) + '</small></div>' +
+        (ach.co ? '<div><p class="mv-label">Signature du co-titulaire :</p><small>' + esc(ach.co) + '</small></div>' : '') + '</div>' +
       '</section></article>';
   }
   function compromisDialog(m) {

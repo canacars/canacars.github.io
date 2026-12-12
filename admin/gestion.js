@@ -831,20 +831,24 @@
       art(4, 'Conditions suspensives', conds.map(function (c) { return p(esc(c)); }).join('')),
       art(5, 'Annulation de la vente', p('Seule une décision de justice ou un accord commun entre les deux parties peut annuler la vente. À défaut d’exécution de la vente par le Vendeur, ce dernier devra à l’Acheteur une indemnité correspondante au droit de réservation, et le droit de réservation est restitué à l’Acheteur. À défaut d’exécution de la vente par l’Acheteur, le droit de réservation initialement versé est reversé au Vendeur.')),
       art(6, 'Réserve de propriété', p('Le véhicule reste la propriété du Vendeur jusqu’au complet paiement du prix par l’Acheteur.')),
-      art(7, 'Élection du domicile', p('Les parties font élection de domicile en leurs demeures respectives, telles qu’elles sont énoncées ci-dessus.'))
+      art(7, 'Élection du domicile', p('Les parties font élection de domicile en leurs demeures respectives, telles qu’elles sont énoncées ci-dessus.')),
+      art(8, 'Rôle de l’intermédiaire', p('Le véhicule est vendu directement par le Vendeur à l’Acheteur. L’intermédiaire n’est pas partie à la vente : il intervient uniquement en qualité de mandataire du Vendeur pour la présentation du véhicule et la mise en relation des parties, ainsi que, pour le compte de l’Acheteur, pour les démarches d’immatriculation et l’ouverture du compte séquestre. Il n’est ni propriétaire, ni vendeur, ni garant du véhicule, et n’encaisse pas le prix du véhicule, versé au Vendeur par le compte séquestre.')),
+      art(9, 'État du véhicule et garanties', p('Le Vendeur déclare être propriétaire du véhicule, que celui-ci n’est ni gagé ni frappé d’opposition, que le kilométrage indiqué est à sa connaissance réel, et avoir informé l’Acheteur de tous les défauts dont il a connaissance. L’Acheteur reconnaît avoir pu examiner et essayer le véhicule, qu’il achète dans l’état où il se trouve.') +
+        p('Le Vendeur reste seul tenu, à l’égard de l’Acheteur, de la conformité du véhicule et de la garantie des vices cachés (articles 1641 et suivants du Code civil). La garantie de 6 mois comprise dans les frais de mise à la route est assurée par un organisme de garantie extérieur, selon ses propres conditions ; elle n’est pas une garantie donnée par l’intermédiaire.')),
+      art(10, 'Documents remis à la livraison', p('Le Vendeur remet à l’Acheteur : le certificat d’immatriculation barré, daté et signé ; le certificat de cession (cerfa n° 15776) ; un certificat de situation administrative (non-gage) de moins de 15 jours ; le procès-verbal de contrôle technique de moins de 6 mois ; le carnet et les factures d’entretien disponibles ; tous les jeux de clés.'))
     ];
     var obs = [euro0(o.prix) + ' correspondent au montant du véhicule, payé au Vendeur'];
     if (o.reservation) obs.push(euro0(o.cg) + ' correspondent au montant de la carte grise', euro0(o.frais) + ' correspondent au frais de mise à la route (démarches de carte grise + compte séquestre + garantie 6 mois)',
       'Montant de réservation du véhicule ' + euro0(o.reservation) + ' (carte grise + frais de mise à la route)');
     if (o.observations) o.observations.split(/\n/).forEach(function (l) { obs.push(l); });
-    arts.push(art(8, 'Observations complémentaires', obs.map(function (l) { return p(esc(l) || '&nbsp;'); }).join('')));
-    return '<article class="mv"><section class="mv-page">' +
+    arts.push(art(11, 'Observations complémentaires', obs.map(function (l) { return p(esc(l) || '&nbsp;'); }).join('')));
+    return '<article class="mv"><section class="mv-page cp-page">' +
       '<header class="mv-head cp-head"><div class="mv-title" style="text-align:left"><h1>Compromis de vente</h1><p>Véhicule d’occasion</p></div><div class="cp-date">Établi le<br><b>' + frDate(o.date) + '</b></div></header>' +
       '<div class="mv-parties">' + personHTML('Entre', 'le Vendeur', vend) + personHTML('Et', 'l’Acheteur', ach) + '</div>' +
       '<p class="cp-intro">Il a été convenu ce qui suit :</p>' +
       '<div class="mv-block"><div class="mv-block-head"><p class="mv-label">Véhicule</p><p class="mv-car">' + esc([m.marque, m.modele].filter(Boolean).join(' ')) + ' <span>' + esc(m.version || '') + '</span></p></div>' +
         '<div class="mv-cells">' + cell('Marque', m.marque) + cell('Modèle', m.modele) + cell('Numéro d’immatriculation', m.immatriculation) +
-          cell('N° d’identification (E)', m.vin) + cell('Date de mise en circulation (B)', mec) + cell('Carburant', m.energie) + '</div></div>' +
+          cell('N° d’identification (E)', m.vin) + cell('Date de mise en circulation (B)', mec) + cell('Carburant', m.energie) + cell('Kilométrage', m.km != null ? fmtNum(m.km) + ' km' : null) + cell('Dernier contrôle technique', m.ct_date ? frDate(m.ct_date) : null) + '</div></div>' +
       '<div class="cp-money"><div><span>Prix du véhicule</span><strong>' + euro0(o.prix) + '</strong></div><div><span>Réservation</span><b>' + (o.reservation ? euro0(o.reservation) : '—') + '</b></div><div><span>Règlement</span><b>' + esc(o.reglement) + '</b></div><div><span>Livraison</span><b>' + frDate(o.livraison) + '</b></div></div>' +
       '<div class="cp-arts">' + arts.join('') + '</div>' +
       '<p class="mv-place">Fait à <strong>' + esc(o.lieu || '………………') + '</strong> — Le <strong>' + frDate(o.date) + '</strong></p>' +

@@ -605,3 +605,7 @@ body.admin.apple { background: #F5F5F7; }
 .cp-arts { font-size: 7.6pt; line-height: 1.38; gap: 3px; }
 .cp-signs > div { height: 62px; }
 .mv-page:has(.cp-arts) { gap: 7px; padding-top: 12mm; }
+/* Le compromis peut tenir sur 2 pages : la page s'allonge et l'impression coupe proprement */
+.mv-page.cp-page { height: auto; min-height: 0; overflow: visible; break-after: auto; page-break-after: auto; }
+.cp-page .cp-a, .cp-page .mv-signs, .cp-page .mv-block { break-inside: avoid; page-break-inside: avoid; }
+.mv-page.cp-page { -webkit-box-decoration-break: clone; box-decoration-break: clone; }

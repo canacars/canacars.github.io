@@ -825,7 +825,7 @@
       art(1, 'Objet', p('LE VENDEUR <strong>' + nv + '</strong> propriétaire du véhicule désigné ci-dessus, promet de le vendre à : L’ACHETEUR, <strong>' + na + '</strong> qui accepte d’acheter le véhicule sus désigné.')),
       art(2, 'Prix et modalités de paiement', p('Le prix de vente du véhicule convenu est de <strong>' + euro0(o.prix) + '</strong> et sera payé de la façon suivante :') +
         p('La totalité du prix du véhicule soit <strong>' + euro0(o.prix) + '</strong> le jour de signature de l’acte de vente par : <strong>' + esc(o.reglement) + '</strong> au nom du vendeur.') +
-        (o.reservation ? p('À la date de signature des présentes : <strong>' + euro0(o.reservation) + '</strong> à titre de droit de réservation, correspondant aux frais de carte grise (' + euro0(o.cg) + ') et aux frais de mise à la route (' + euro0(o.frais) + '). Cette somme est encaissée par l’intermédiaire chargé des démarches d’immatriculation et du compte séquestre. Elle ne fait pas partie du prix du véhicule et n’est pas versée au Vendeur.') : '')),
+        (o.reservation ? p('À la date de signature des présentes : <strong>' + euro0(o.reservation) + '</strong> à titre de droit de réservation, correspondant aux frais de carte grise (' + euro0(o.cg) + ') et aux frais de mise à la route (' + euro0(o.frais) + '). Cette somme est encaissée par l’intermédiaire chargé des démarches d’immatriculation, du compte séquestre et de la garantie de 6 mois. Elle ne fait pas partie du prix du véhicule et n’est pas versée au Vendeur.') : '')),
       art(3, 'Date de livraison', p('Les Parties conviennent de la date de livraison suivante : <strong>' + frDate(o.livraison) + '</strong>') +
         p('La date de livraison du véhicule ne pourra dépasser de plus de 2 semaines la date initialement prévue.')),
       art(4, 'Conditions suspensives', conds.map(function (c) { return p(esc(c)); }).join('')),
@@ -834,7 +834,7 @@
       art(7, 'Élection du domicile', p('Les parties font élection de domicile en leurs demeures respectives, telles qu’elles sont énoncées ci-dessus.'))
     ];
     var obs = [euro0(o.prix) + ' correspondent au montant du véhicule, payé au Vendeur'];
-    if (o.reservation) obs.push(euro0(o.cg) + ' correspondent au montant de la carte grise', euro0(o.frais) + ' correspondent au frais de mise à la route (démarches de carte grise + compte séquestre)',
+    if (o.reservation) obs.push(euro0(o.cg) + ' correspondent au montant de la carte grise', euro0(o.frais) + ' correspondent au frais de mise à la route (démarches de carte grise + compte séquestre + garantie 6 mois)',
       'Montant de réservation du véhicule ' + euro0(o.reservation) + ' (carte grise + frais de mise à la route)');
     if (o.observations) o.observations.split(/\n/).forEach(function (l) { obs.push(l); });
     arts.push(art(8, 'Observations complémentaires', obs.map(function (l) { return p(esc(l) || '&nbsp;'); }).join('')));
@@ -888,7 +888,7 @@
     left.appendChild(fld('Prix du véhicule (€)', iPrix, true, false, (prixAnn ? 'Prix de l’annonce : ' + fmtNum(prixAnn) + ' € · ' : '') + 'payé au vendeur, sans les frais'));
     function dec(v) { var n = parseFloat(String(v || '').replace(/\s/g, '').replace(',', '.')); return isNaN(n) ? 0 : Math.round(n * 100) / 100; }
     var iCg = el('input', { inputmode: 'decimal', autocomplete: 'off', placeholder: '220,76' });
-    var iFr = el('input', { inputmode: 'decimal', autocomplete: 'off', value: '289' });
+    var iFr = el('input', { inputmode: 'decimal', autocomplete: 'off', value: '389' });
     var resOut = el('small', { class: 'cp-res' });
     function updRes() { var t = dec(iCg.value) + dec(iFr.value); resOut.textContent = 'Droit de réservation encaissé par CANACARS : ' + euro0(t) + ' (carte grise + frais de mise à la route)'; }
     iCg.addEventListener('input', updRes); iFr.addEventListener('input', updRes);

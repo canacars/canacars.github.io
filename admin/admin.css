@@ -610,3 +610,5 @@ body.admin.apple { background: #F5F5F7; }
 .cp-page .cp-a, .cp-page .mv-signs, .cp-page .mv-block { break-inside: avoid; page-break-inside: avoid; }
 .mv-page.cp-page { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .cp-signs.cp-signs-3 { grid-template-columns: 1fr 1fr 1fr; }
+.cp-signs.cp-signs-4 { grid-template-columns: 1fr 1fr; }
+.cp-signs > div { height: 84px; }

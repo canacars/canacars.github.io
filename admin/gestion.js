@@ -1000,7 +1000,7 @@
       '<div class="mv-block"><p class="mv-label">Modalités de paiement</p><div class="mv-rows">' +
           '<div><span>À la signature du compromis : réservation (carte grise + frais de mise à la route)</span><b>' + eur2(o.cg + o.frais) + '</b></div>' +
           '<div><span>Le jour de la vente : prix du véhicule, versé au vendeur par compte séquestre CashSentinel</span><b>' + eur2(o.prix) + '</b></div></div>' +
-          '<p class="pc-small pc-inclus">Inclus : garantie 6 mois · démarches de carte grise · paiement sécurisé par compte séquestre · extension de garantie possible jusqu’à 5 ans</p></div>' +
+          '<p class="pc-small pc-inclus">Inclus : garantie 6 mois · démarches de carte grise · paiement sécurisé par compte séquestre</p></div>' +
       (o.observations ? '<div class="mv-block"><p class="mv-label">Observations</p><p>' + esc(o.observations).replace(/\n/g, '<br>') + '</p></div>' : '') +
       '<p class="pc-small">Proposition valable jusqu’au ' + frDate(o.validite) + ', sous réserve de disponibilité du véhicule. Elle ne vaut pas compromis de vente.</p>' +
       '<div class="mv-signs"><div><p class="mv-label">Le client</p><small>Mention « Bon pour accord », date et signature</small></div><div><p class="mv-label">CANACARS</p><small>' + esc(o.conseiller || SOCIETE.representant) + '</small></div></div>' +

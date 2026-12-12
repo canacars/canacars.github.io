@@ -829,7 +829,7 @@
       art(3, 'Date de livraison', p('Les Parties conviennent de la date de livraison suivante : <strong>' + frDate(o.livraison) + '</strong>') +
         p('La date de livraison du véhicule ne pourra dépasser de plus de 2 semaines la date initialement prévue.')),
       art(4, 'Conditions suspensives', conds.map(function (c) { return p(esc(c)); }).join('')),
-      art(5, 'Annulation de la vente', p('Seule une décision de justice ou un accord commun entre les deux parties peut annuler la vente. À défaut d’exécution de la vente par le Vendeur, ce dernier devra à l’Acheteur une indemnité correspondante au droit de réservation, et le droit de réservation est restitué à l’Acheteur. À défaut d’exécution de la vente par l’Acheteur, le droit de réservation initialement versé reste acquis à l’intermédiaire.')),
+      art(5, 'Annulation de la vente', p('Seule une décision de justice ou un accord commun entre les deux parties peut annuler la vente. À défaut d’exécution de la vente par le Vendeur, ce dernier devra à l’Acheteur une indemnité correspondante au droit de réservation, et le droit de réservation est restitué à l’Acheteur. À défaut d’exécution de la vente par l’Acheteur, le droit de réservation initialement versé est reversé au Vendeur.')),
       art(6, 'Réserve de propriété', p('Le véhicule reste la propriété du Vendeur jusqu’au complet paiement du prix par l’Acheteur.')),
       art(7, 'Élection du domicile', p('Les parties font élection de domicile en leurs demeures respectives, telles qu’elles sont énoncées ci-dessus.'))
     ];

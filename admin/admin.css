@@ -594,3 +594,9 @@ body.admin.apple { background: #F5F5F7; }
 .cp-money strong { font-size: 15pt; font-weight: 700; }
 .cp-money b { font-size: 10.5pt; font-weight: 600; }
 .cp-art { font-size: 7.7pt; }
+.cp-role { color: #6E6E73; font-style: italic; }
+.cp-intro { font-size: 8.6pt; }
+.cp-arts { display: flex; flex-direction: column; gap: 5px; font-size: 8pt; line-height: 1.45; }
+.cp-a h3 { font-size: 8.8pt; font-weight: 700; margin: 0 0 1px; padding-left: 8px; border-left: 3px solid #C8102E; }
+.cp-a h3 b { color: #C8102E; }
+.cp-a p { margin: 0 0 1px 11px !important; text-align: justify; }

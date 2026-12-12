@@ -800,48 +800,51 @@
   }
   /* ---------- Compromis de vente entre particuliers (vendeur du mandat / acheteur) ----------
      Document neutre : aucune mention de CANACARS. */
-  var CP_REGL = ['Virement bancaire', 'Virement instantané', 'Virement sur compte séquestre', 'Chèque de banque', 'Financement à crédit'];
-  function personHTML(label, p) {
+  var CP_REGL = ['CashSentinel', 'Virement bancaire', 'Virement instantané', 'Chèque de banque', 'Financement à crédit'];
+  function cpName(p) { p = p || {}; return [(p.nom || '').toUpperCase(), p.prenom].filter(Boolean).join(' ') || '…………………………'; }
+  function personHTML(label, role, p) {
     p = p || {};
-    var nom = [p.civilite, p.prenom, (p.nom || '').toUpperCase()].filter(Boolean).join(' ');
-    return '<div class="mv-panel"><p class="mv-label">' + label + '</p><p class="mv-name">' + esc(nom || '…………………………………………') + '</p><p>' +
-      esc(p.adresse || '') + (p.adresse ? '<br>' : '') + esc([p.code_postal, p.ville].filter(Boolean).join(' ')) + (p.adresse || p.ville ? '<br>' : '') +
-      esc([p.telephone, p.email].filter(Boolean).join(' · ')) +
-      (p.co ? '<br><b>Co-titulaire :</b> ' + esc(p.co) : '') + '</p></div>';
+    return '<div class="mv-panel"><p class="mv-label">' + label + '</p><p class="mv-name">' + esc(cpName(p)) + '</p><p>' +
+      esc(p.adresse || '') + (p.adresse ? '<br>' : '') + esc([p.code_postal, p.ville].filter(Boolean).join(' ')) +
+      (p.co ? '<br>Co-titulaire : ' + esc(p.co) : '') + '<br><em class="cp-role">Ci-après « ' + role + ' »</em></p></div>';
   }
+  function euro0(n) { return Number(n || 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €'; }
+  /* Texte des clauses : repris mot pour mot du modèle de compromis fourni par CANACARS (déc. 2026) */
   function compromisHTML(m, vend, ach, o) {
     var annonce = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};
-    var mec = m.date_mec ? frDate(m.date_mec) : (annonce.mise_en_circulation || m.annee || '');
-    var puiss = [annonce.puissance_fiscale ? annonce.puissance_fiscale + ' CV' : null, annonce.puissance_ch ? annonce.puissance_ch + ' ch' : null].filter(Boolean).join(', ');
-    var solde = o.prix - (o.reservation || 0);
-    var conds = [];
-    if (o.c_essai) conds.push('Examen visuel et essai du véhicule par l’acheteur, réalisés à sa satisfaction avant la livraison.');
-    if (o.c_ct) conds.push('Remise par le vendeur d’un procès-verbal de contrôle technique de moins de six mois, sans défaillance critique ni majeure non réparée.');
-    if (o.c_credit) conds.push('Obtention par l’acheteur du crédit destiné au financement de l’achat, au plus tard le ' + frDate(o.livraison) + '.');
-    if (o.conditions) conds.push(o.conditions);
-    var art = [];
-    art.push(['Objet', 'Le vendeur s’engage à vendre à l’acheteur, qui s’engage à l’acheter, le véhicule désigné ci-dessus, aux prix et conditions du présent compromis. La vente est conclue entre particuliers.']);
-    art.push(['Prix et modalités de paiement', 'Le prix de vente est fixé à ' + eur2(o.prix) + ', payable par ' + o.reglement.toLowerCase() + '. ' +
-      (o.reservation ? 'Une somme de ' + eur2(o.reservation) + ' est versée ce jour au titre du droit de réservation et s’impute sur le prix. Le solde, soit ' + eur2(solde) + ', est payé au plus tard le jour de la livraison. ' : 'L’intégralité du prix est payée au plus tard le jour de la livraison. ') +
-      'Les clés et les documents ne sont remis qu’après encaissement effectif de la totalité du prix.']);
-    if (o.reservation) art.push(['Droit de réservation', 'Si l’une des conditions suspensives ne se réalise pas, la somme versée est intégralement restituée à l’acheteur. Si l’acheteur renonce à l’achat alors que toutes les conditions sont réalisées, elle reste acquise au vendeur. Si le vendeur renonce à la vente, il restitue cette somme à l’acheteur, sans préjudice de tous dommages et intérêts.']);
-    art.push(['Conditions suspensives', conds.length ? 'La vente est conclue sous réserve de : ' + conds.map(function (c, i) { return '(' + (i + 1) + ') ' + c.replace(/\.$/, ''); }).join(' ; ') + '. À défaut de réalisation, le compromis est caduc et chaque partie est libérée de ses engagements.' : 'Aucune condition suspensive n’est stipulée.']);
-    art.push(['Livraison et transfert de propriété', 'Le véhicule est livré le ' + frDate(o.livraison) + ' dans l’état où il se trouve à la signature du présent compromis, kilométrage arrêté au plus à ' + (m.km != null ? fmtNum(m.km + 500) + ' km' : 'celui constaté ce jour + 500 km') + '. Le transfert de propriété et des risques intervient à la livraison, après paiement intégral du prix. Le vendeur conserve son assurance jusqu’à la livraison.']);
-    art.push(['Documents remis à la livraison', 'Le vendeur remet à l’acheteur : le certificat d’immatriculation barré, daté et signé avec la mention « vendu le … » ; le certificat de cession (cerfa n° 15776) en deux exemplaires ; un certificat de situation administrative de moins de quinze jours ; le procès-verbal de contrôle technique de moins de six mois lorsque le véhicule a plus de quatre ans ; le carnet et les factures d’entretien disponibles ; tous les jeux de clés. Le vendeur déclare la cession sur le site de l’ANTS dans les quinze jours.']);
-    art.push(['Déclarations du vendeur', 'Le vendeur déclare être propriétaire du véhicule et pouvoir en disposer librement, que le véhicule n’est ni gagé ni frappé d’opposition, que le kilométrage affiché est à sa connaissance le kilométrage réel, et avoir porté à la connaissance de l’acheteur tous les défauts et sinistres dont il a connaissance.']);
-    art.push(['Garantie', 'La vente étant conclue entre particuliers, le véhicule est vendu sans autre garantie que la garantie légale des vices cachés (articles 1641 et suivants du Code civil).']);
+    var mec = m.date_mec ? frDate(m.date_mec) : (annonce.mise_en_circulation || '');
+    var nv = esc(cpName(vend)), na = esc(cpName(ach)) + (ach.co ? ' et ' + esc(ach.co) : '');
+    var conds = ['La vente est réalisée sous la condition suspensive de la livraison du véhicule par le Vendeur.', 'Sous réserve de validité du CT au jour de la livraison.'];
+    if (o.c_essai) conds.push('Sous réserve d’un examen visuel et d’un essai du véhicule.');
+    if (o.c_ct) conds.push('Sous réserve d’un contrôle technique valide de moins de 6 mois.');
+    if (o.c_credit) conds.push('Sous réserve d’acceptation du crédit.');
+    if (o.conditions) o.conditions.split(/\n+/).forEach(function (l) { if (l.trim()) conds.push(l.trim()); });
+    function art(n, title, body) { return '<section class="cp-a"><h3><b>' + n + '.</b> ' + title + ' :</h3>' + body + '</section>'; }
+    function p(t) { return '<p>' + t + '</p>'; }
+    var arts = [
+      art(1, 'Objet', p('LE VENDEUR <strong>' + nv + '</strong> propriétaire du véhicule désigné ci-dessus, promet de le vendre à : L’ACHETEUR, <strong>' + na + '</strong> qui accepte d’acheter le véhicule sus désigné.')),
+      art(2, 'Prix et modalités de paiement', p('Le prix de vente convenu est de <strong>' + euro0(o.prix) + '</strong> et sera payé de la façon suivante :') +
+        (o.reservation ? p('À la date de signature des présentes : <strong>' + euro0(o.reservation) + '</strong> à titre de droit de réservation non encaissé, rendu le jour de la conclusion définitive de la vente.') : '') +
+        p('La totalité du montant soit <strong>' + euro0(o.prix) + '</strong> le jour de signature de l’acte de vente par : <strong>' + esc(o.reglement) + '</strong> au nom du vendeur.')),
+      art(3, 'Date de livraison', p('Les Parties conviennent de la date de livraison suivante : <strong>' + frDate(o.livraison) + '</strong>') +
+        p('La date de livraison du véhicule ne pourra dépasser de plus de 2 semaines la date initialement prévue.')),
+      art(4, 'Conditions suspensives', conds.map(function (c) { return p(esc(c)); }).join('')),
+      art(5, 'Annulation de la vente', p('Seule une décision de justice ou un accord commun entre les deux parties peut annuler la vente. À défaut d’exécution de la vente par le Vendeur, ce dernier devra à l’Acheteur une indemnité correspondante au droit de réservation. À défaut d’exécution de la vente par l’Acheteur, le droit de réservation initialement versé sera encaissé par le Vendeur.')),
+      art(6, 'Réserve de propriété', p('Le véhicule reste la propriété du Vendeur jusqu’au complet paiement du prix par l’Acheteur.')),
+      art(7, 'Élection du domicile', p('Les parties font élection de domicile en leurs demeures respectives, telles qu’elles sont énoncées ci-dessus.'))
+    ];
+    if (o.observations) arts.push(art(8, 'Observations complémentaires', o.observations.split(/\n/).map(function (l) { return p(esc(l) || '&nbsp;'); }).join('')));
     return '<article class="mv"><section class="mv-page">' +
-      '<header class="mv-head cp-head"><div class="mv-title" style="text-align:left"><h1>Compromis de vente</h1><p>Véhicule d’occasion · vente entre particuliers</p></div><div class="cp-date">Établi le<br><b>' + frDate(o.date) + '</b></div></header>' +
-      '<div class="mv-parties">' + personHTML('Le vendeur', vend) + personHTML('L’acheteur', ach) + '</div>' +
+      '<header class="mv-head cp-head"><div class="mv-title" style="text-align:left"><h1>Compromis de vente</h1><p>Véhicule d’occasion</p></div><div class="cp-date">Établi le<br><b>' + frDate(o.date) + '</b></div></header>' +
+      '<div class="mv-parties">' + personHTML('Entre', 'le Vendeur', vend) + personHTML('Et', 'l’Acheteur', ach) + '</div>' +
+      '<p class="cp-intro">Il a été convenu ce qui suit :</p>' +
       '<div class="mv-block"><div class="mv-block-head"><p class="mv-label">Véhicule</p><p class="mv-car">' + esc([m.marque, m.modele].filter(Boolean).join(' ')) + ' <span>' + esc(m.version || '') + '</span></p></div>' +
-        '<div class="mv-cells">' + cell('Immatriculation', m.immatriculation) + cell('N° VIN (E)', m.vin) + cell('1re mise en circulation', mec) +
-          cell('Kilométrage', m.km != null ? fmtNum(m.km) + ' km' : null) + cell('Énergie, boîte', [m.energie, m.boite].filter(Boolean).join(', ')) + cell('Puissance', puiss) + '</div></div>' +
-      '<div class="cp-money"><div><span>Prix de vente</span><strong>' + eur2(o.prix) + '</strong></div><div><span>Droit de réservation</span><b>' + (o.reservation ? eur2(o.reservation) : '—') + '</b></div><div><span>Solde à la livraison</span><b>' + eur2(solde) + '</b></div><div><span>Livraison prévue</span><b>' + frDate(o.livraison) + '</b></div></div>' +
-      '<div class="mv-cg cp-art">' + art.map(function (a, i) { return '<p><b class="mv-num">' + (i + 1) + '</b><strong>' + esc(a[0]) + '.</strong> ' + esc(a[1]) + '</p>'; }).join('') + '</div>' +
-      (o.observations ? '<div class="mv-block"><p class="mv-label">Observations</p><p>' + esc(o.observations) + '</p></div>' : '') +
-      '<p class="mv-place">Fait à <strong>' + esc(o.lieu || '………………') + '</strong>, le <strong>' + frDate(o.date) + '</strong>, en deux exemplaires originaux, un pour chaque partie.</p>' +
-      '<div class="mv-signs"><div><p class="mv-label">Le vendeur</p><small>Mention « Lu et approuvé, bon pour vente », signature</small></div><div><p class="mv-label">L’acheteur</p><small>Mention « Lu et approuvé, bon pour achat », signature</small></div></div>' +
-      '<footer class="mv-foot"><span>Compromis de vente de véhicule d’occasion entre particuliers</span><span>1 / 1</span></footer>' +
+        '<div class="mv-cells">' + cell('Marque', m.marque) + cell('Modèle', m.modele) + cell('Numéro d’immatriculation', m.immatriculation) +
+          cell('N° d’identification (E)', m.vin) + cell('Date de mise en circulation (B)', mec) + cell('Carburant', m.energie) + '</div></div>' +
+      '<div class="cp-money"><div><span>Prix de vente</span><strong>' + euro0(o.prix) + '</strong></div><div><span>Droit de réservation</span><b>' + (o.reservation ? euro0(o.reservation) : '—') + '</b></div><div><span>Règlement</span><b>' + esc(o.reglement) + '</b></div><div><span>Livraison</span><b>' + frDate(o.livraison) + '</b></div></div>' +
+      '<div class="cp-arts">' + arts.join('') + '</div>' +
+      '<p class="mv-place">Fait à <strong>' + esc(o.lieu || '………………') + '</strong> — Le <strong>' + frDate(o.date) + '</strong></p>' +
+      '<div class="mv-signs"><div><p class="mv-label">Signature du vendeur :</p><small>' + nv + '</small></div><div><p class="mv-label">Signature de l’acheteur :</p><small>' + na + '</small></div></div>' +
       '</section></article>';
   }
   function compromisDialog(m) {
@@ -881,7 +884,7 @@
     left.appendChild(fld('Prix de vente (€)', iPrix, true, false, prixAnn ? 'Prix de l’annonce : ' + fmtNum(prixAnn) + ' €' : null));
     var iRes = el('input', { inputmode: 'numeric', autocomplete: 'off', placeholder: '1000' });
     left.appendChild(fld('Droit de réservation (€)', iRes));
-    var iReg = el('select', { class: 'g-sel' }, CP_REGL.map(function (r) { return el('option', { value: r, text: r }); })); iReg.value = 'Virement sur compte séquestre';
+    var iReg = el('select', { class: 'g-sel' }, CP_REGL.map(function (r) { return el('option', { value: r, text: r }); })); iReg.value = 'CashSentinel';
     left.appendChild(fld('Mode de règlement', iReg, false, false, 'Repris sur le compromis, article « Prix et modalités de paiement »'));
     var iLieu = el('input', { autocomplete: 'off', value: 'Villejuif' });
     left.appendChild(fld('Fait à', iLieu));
@@ -896,7 +899,7 @@
     var t3 = tog('Sous réserve d’acceptation du crédit');
     var iCond = el('textarea', { rows: '4', placeholder: 'Décrivez les conditions suspensives complémentaires.' });
     right.appendChild(fld('Conditions suspensives complémentaires', iCond, false, true));
-    var iObs = el('textarea', { rows: '4', placeholder: 'Décrivez les observations du compromis de vente (défauts signalés, accessoires remis…)' });
+    var iObs = el('textarea', { rows: '5', placeholder: 'Ex. : 7990 € correspondent au montant du véhicule (une ligne par information)' });
     right.appendChild(fld('Observations', iObs, false, true));
     cols.appendChild(left); cols.appendChild(right); f.appendChild(cols);
     var st = el('p', { class: 'form-status', role: 'status' });

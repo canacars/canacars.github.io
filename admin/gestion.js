@@ -321,7 +321,7 @@
     ct.className = f.ct_ok.checked ? 'g-ok' : '';
   }
   function updateActions(m) {
-    ['#ga-mandat', '#ga-facture', '#ga-parebrise', '#ga-rachat', '#ga-publier', '#ga-mail'].forEach(function (s) { $(s).disabled = !m; });
+    ['#ga-mandat', '#ga-facture', '#ga-compromis', '#ga-parebrise', '#ga-rachat', '#ga-publier', '#ga-mail'].forEach(function (s) { $(s).disabled = !m; });
     updateFactureBtn(m);
     $('#ga-note').hidden = !!m;
     $('#ga-publier').textContent = m && m.annonce_id ? 'Voir l’annonce sur le site ↗' : 'Publier l’annonce sur le site';
@@ -393,6 +393,7 @@
   });
   $('#ga-mandat').addEventListener('click', function () { var m = currentM(); if (m) printDoc(mandatHTML(m, clientById(m.client_id)), null, 'Mandat de vente - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' ')); });
   $('#ga-facture').addEventListener('click', function () { var m = currentM(); if (m) factureDiffusion(m); });
+  $('#ga-compromis').addEventListener('click', function () { var m = currentM(); if (m) compromisDialog(m); });
   $('#ga-rachat').addEventListener('click', function () { var m = currentM(); if (m) rachatDialog(m, clientById(m.client_id), m.prix_affiche); });
   $('#ga-parebrise').addEventListener('click', function () { var m = currentM(); if (m) printDoc(parebriseHTML(m), 'landscape', 'Fiche pare-brise - ' + [m.marque, m.modele].filter(Boolean).join(' ')); });
 
@@ -796,6 +797,150 @@
     api('/rest/v1/factures?mandat_id=eq.' + encodeURIComponent(m.id) + '&select=numero').then(function (r) {
       if (r && r.length && currentM() === m) b.textContent = 'Facture ' + r[0].numero + ' (PDF)';
     }).catch(function () {});
+  }
+  /* ---------- Compromis de vente entre particuliers (vendeur du mandat / acheteur) ----------
+     Document neutre : aucune mention de CANACARS. */
+  var CP_REGL = ['Virement bancaire', 'Virement instantané', 'Virement sur compte séquestre', 'Chèque de banque', 'Financement à crédit'];
+  function personHTML(label, p) {
+    p = p || {};
+    var nom = [p.civilite, p.prenom, (p.nom || '').toUpperCase()].filter(Boolean).join(' ');
+    return '<div class="mv-panel"><p class="mv-label">' + label + '</p><p class="mv-name">' + esc(nom || '…………………………………………') + '</p><p>' +
+      esc(p.adresse || '') + (p.adresse ? '<br>' : '') + esc([p.code_postal, p.ville].filter(Boolean).join(' ')) + (p.adresse || p.ville ? '<br>' : '') +
+      esc([p.telephone, p.email].filter(Boolean).join(' · ')) +
+      (p.co ? '<br><b>Co-titulaire :</b> ' + esc(p.co) : '') + '</p></div>';
+  }
+  function compromisHTML(m, vend, ach, o) {
+    var annonce = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};
+    var mec = m.date_mec ? frDate(m.date_mec) : (annonce.mise_en_circulation || m.annee || '');
+    var puiss = [annonce.puissance_fiscale ? annonce.puissance_fiscale + ' CV' : null, annonce.puissance_ch ? annonce.puissance_ch + ' ch' : null].filter(Boolean).join(', ');
+    var solde = o.prix - (o.reservation || 0);
+    var conds = [];
+    if (o.c_essai) conds.push('Examen visuel et essai du véhicule par l’acheteur, réalisés à sa satisfaction avant la livraison.');
+    if (o.c_ct) conds.push('Remise par le vendeur d’un procès-verbal de contrôle technique de moins de six mois, sans défaillance critique ni majeure non réparée.');
+    if (o.c_credit) conds.push('Obtention par l’acheteur du crédit destiné au financement de l’achat, au plus tard le ' + frDate(o.livraison) + '.');
+    if (o.conditions) conds.push(o.conditions);
+    var art = [];
+    art.push(['Objet', 'Le vendeur s’engage à vendre à l’acheteur, qui s’engage à l’acheter, le véhicule désigné ci-dessus, aux prix et conditions du présent compromis. La vente est conclue entre particuliers.']);
+    art.push(['Prix et modalités de paiement', 'Le prix de vente est fixé à ' + eur2(o.prix) + ', payable par ' + o.reglement.toLowerCase() + '. ' +
+      (o.reservation ? 'Une somme de ' + eur2(o.reservation) + ' est versée ce jour au titre du droit de réservation et s’impute sur le prix. Le solde, soit ' + eur2(solde) + ', est payé au plus tard le jour de la livraison. ' : 'L’intégralité du prix est payée au plus tard le jour de la livraison. ') +
+      'Les clés et les documents ne sont remis qu’après encaissement effectif de la totalité du prix.']);
+    if (o.reservation) art.push(['Droit de réservation', 'Si l’une des conditions suspensives ne se réalise pas, la somme versée est intégralement restituée à l’acheteur. Si l’acheteur renonce à l’achat alors que toutes les conditions sont réalisées, elle reste acquise au vendeur. Si le vendeur renonce à la vente, il restitue cette somme à l’acheteur, sans préjudice de tous dommages et intérêts.']);
+    art.push(['Conditions suspensives', conds.length ? 'La vente est conclue sous réserve de : ' + conds.map(function (c, i) { return '(' + (i + 1) + ') ' + c.replace(/\.$/, ''); }).join(' ; ') + '. À défaut de réalisation, le compromis est caduc et chaque partie est libérée de ses engagements.' : 'Aucune condition suspensive n’est stipulée.']);
+    art.push(['Livraison et transfert de propriété', 'Le véhicule est livré le ' + frDate(o.livraison) + ' dans l’état où il se trouve à la signature du présent compromis, kilométrage arrêté au plus à ' + (m.km != null ? fmtNum(m.km + 500) + ' km' : 'celui constaté ce jour + 500 km') + '. Le transfert de propriété et des risques intervient à la livraison, après paiement intégral du prix. Le vendeur conserve son assurance jusqu’à la livraison.']);
+    art.push(['Documents remis à la livraison', 'Le vendeur remet à l’acheteur : le certificat d’immatriculation barré, daté et signé avec la mention « vendu le … » ; le certificat de cession (cerfa n° 15776) en deux exemplaires ; un certificat de situation administrative de moins de quinze jours ; le procès-verbal de contrôle technique de moins de six mois lorsque le véhicule a plus de quatre ans ; le carnet et les factures d’entretien disponibles ; tous les jeux de clés. Le vendeur déclare la cession sur le site de l’ANTS dans les quinze jours.']);
+    art.push(['Déclarations du vendeur', 'Le vendeur déclare être propriétaire du véhicule et pouvoir en disposer librement, que le véhicule n’est ni gagé ni frappé d’opposition, que le kilométrage affiché est à sa connaissance le kilométrage réel, et avoir porté à la connaissance de l’acheteur tous les défauts et sinistres dont il a connaissance.']);
+    art.push(['Garantie', 'La vente étant conclue entre particuliers, le véhicule est vendu sans autre garantie que la garantie légale des vices cachés (articles 1641 et suivants du Code civil).']);
+    return '<article class="mv"><section class="mv-page">' +
+      '<header class="mv-head cp-head"><div class="mv-title" style="text-align:left"><h1>Compromis de vente</h1><p>Véhicule d’occasion · vente entre particuliers</p></div><div class="cp-date">Établi le<br><b>' + frDate(o.date) + '</b></div></header>' +
+      '<div class="mv-parties">' + personHTML('Le vendeur', vend) + personHTML('L’acheteur', ach) + '</div>' +
+      '<div class="mv-block"><div class="mv-block-head"><p class="mv-label">Véhicule</p><p class="mv-car">' + esc([m.marque, m.modele].filter(Boolean).join(' ')) + ' <span>' + esc(m.version || '') + '</span></p></div>' +
+        '<div class="mv-cells">' + cell('Immatriculation', m.immatriculation) + cell('N° VIN (E)', m.vin) + cell('1re mise en circulation', mec) +
+          cell('Kilométrage', m.km != null ? fmtNum(m.km) + ' km' : null) + cell('Énergie, boîte', [m.energie, m.boite].filter(Boolean).join(', ')) + cell('Puissance', puiss) + '</div></div>' +
+      '<div class="cp-money"><div><span>Prix de vente</span><strong>' + eur2(o.prix) + '</strong></div><div><span>Droit de réservation</span><b>' + (o.reservation ? eur2(o.reservation) : '—') + '</b></div><div><span>Solde à la livraison</span><b>' + eur2(solde) + '</b></div><div><span>Livraison prévue</span><b>' + frDate(o.livraison) + '</b></div></div>' +
+      '<div class="mv-cg cp-art">' + art.map(function (a, i) { return '<p><b class="mv-num">' + (i + 1) + '</b><strong>' + esc(a[0]) + '.</strong> ' + esc(a[1]) + '</p>'; }).join('') + '</div>' +
+      (o.observations ? '<div class="mv-block"><p class="mv-label">Observations</p><p>' + esc(o.observations) + '</p></div>' : '') +
+      '<p class="mv-place">Fait à <strong>' + esc(o.lieu || '………………') + '</strong>, le <strong>' + frDate(o.date) + '</strong>, en deux exemplaires originaux, un pour chaque partie.</p>' +
+      '<div class="mv-signs"><div><p class="mv-label">Le vendeur</p><small>Mention « Lu et approuvé, bon pour vente », signature</small></div><div><p class="mv-label">L’acheteur</p><small>Mention « Lu et approuvé, bon pour achat », signature</small></div></div>' +
+      '<footer class="mv-foot"><span>Compromis de vente de véhicule d’occasion entre particuliers</span><span>1 / 1</span></footer>' +
+      '</section></article>';
+  }
+  function compromisDialog(m) {
+    var vend = clientById(m.client_id);
+    var annonce = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};
+    var KEY = 'canacars-compromis-' + m.id, saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+    var d = el('dialog', { class: 'sell-dlg cp-dlg', 'aria-labelledby': 'cp-title' });
+    var f = el('form', { method: 'dialog', class: 'sell-form' });
+    f.appendChild(el('div', { class: 'cp-top' }, [el('span', { class: 'cp-ico', 'aria-hidden': 'true', text: '✎' }), el('div', {}, [el('h2', { id: 'cp-title', text: 'Créer un compromis de vente' }), el('p', { class: 'muted sell-sub', text: 'Formalisez l’accord entre l’acheteur et le vendeur · ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' ') })])]));
+    function fld(label, input, req, wide, hint) { return el('label', { class: 'field' + (wide ? ' cp-wide' : '') }, [el('span', {}, [document.createTextNode(label), req ? el('b', { class: 'cp-req', text: ' *' }) : null].filter(Boolean)), input, hint ? el('small', { class: 'muted', text: hint }) : null].filter(Boolean)); }
+    var cols = el('div', { class: 'cp-cols' }), left = el('section', { class: 'cp-box' }), right = el('section', { class: 'cp-box' });
+    left.appendChild(el('h3', { text: 'Informations principales' }));
+    // Acheteur : client existant ou nouveau
+    var selA = el('select', { class: 'g-sel', required: 'required' });
+    selA.appendChild(el('option', { value: '', text: 'Choisir l’acheteur…' }));
+    clients.filter(function (c) { return c.id !== m.client_id; }).forEach(function (c) { selA.appendChild(el('option', { value: c.id, text: clientName(c) + (c.ville ? ' · ' + c.ville : '') })); });
+    selA.appendChild(el('option', { value: '__new', text: '+ Nouvel acheteur' }));
+    var nw = el('div', { class: 'cp-new', hidden: 'hidden' });
+    var nf = {};
+    [['prenom', 'Prénom'], ['nom', 'Nom', true], ['adresse', 'Adresse'], ['code_postal', 'Code postal'], ['ville', 'Ville'], ['telephone', 'Téléphone'], ['email', 'E-mail']].forEach(function (x) {
+      nf[x[0]] = el('input', { autocomplete: 'off' }); nw.appendChild(fld(x[1], nf[x[0]], x[2], x[0] === 'adresse'));
+    });
+    selA.addEventListener('change', function () { nw.hidden = selA.value !== '__new'; nf.nom.required = selA.value === '__new'; });
+    left.appendChild(fld('Acheteur', selA, true)); left.appendChild(nw);
+    // Co-titulaire
+    var coWrap = el('div', { class: 'cp-seg' }), coNon = el('button', { type: 'button', class: 'on', text: 'Non' }), coOui = el('button', { type: 'button', text: 'Oui' });
+    var coIn = el('input', { autocomplete: 'off', placeholder: 'Prénom et nom du co-titulaire', hidden: 'hidden' });
+    function setCo(on) { coOui.classList.toggle('on', on); coNon.classList.toggle('on', !on); coIn.hidden = !on; if (on) coIn.focus(); }
+    coNon.addEventListener('click', function () { setCo(false); }); coOui.addEventListener('click', function () { setCo(true); });
+    coWrap.appendChild(coNon); coWrap.appendChild(coOui);
+    left.appendChild(el('div', { class: 'field' }, [el('span', { text: 'Co-titulaire (acheteur)' }), coWrap, coIn]));
+    var iLiv = el('input', { type: 'date', required: 'required' });
+    left.appendChild(fld('Date de livraison', iLiv, true));
+    var prixAnn = annonce.prix || m.prix_affiche;
+    var iPrix = el('input', { inputmode: 'numeric', required: 'required', autocomplete: 'off' }); if (prixAnn) iPrix.value = String(prixAnn);
+    left.appendChild(fld('Prix de vente (€)', iPrix, true, false, prixAnn ? 'Prix de l’annonce : ' + fmtNum(prixAnn) + ' €' : null));
+    var iRes = el('input', { inputmode: 'numeric', autocomplete: 'off', placeholder: '1000' });
+    left.appendChild(fld('Droit de réservation (€)', iRes));
+    var iReg = el('select', { class: 'g-sel' }, CP_REGL.map(function (r) { return el('option', { value: r, text: r }); })); iReg.value = 'Virement sur compte séquestre';
+    left.appendChild(fld('Mode de règlement', iReg, false, false, 'Repris sur le compromis, article « Prix et modalités de paiement »'));
+    var iLieu = el('input', { autocomplete: 'off', value: 'Villejuif' });
+    left.appendChild(fld('Fait à', iLieu));
+    right.appendChild(el('h3', { text: 'Conditions' }));
+    function tog(text) {
+      var i = el('input', { type: 'checkbox', class: 'cp-tog-in' });
+      right.appendChild(el('label', { class: 'cp-tog' }, [i, el('span', { class: 'cp-switch', 'aria-hidden': 'true' }), el('span', { text: text })]));
+      return i;
+    }
+    var t1 = tog('Sous réserve d’un examen visuel et d’un essai du véhicule');
+    var t2 = tog('Sous réserve d’un contrôle technique valide de moins de 6 mois');
+    var t3 = tog('Sous réserve d’acceptation du crédit');
+    var iCond = el('textarea', { rows: '4', placeholder: 'Décrivez les conditions suspensives complémentaires.' });
+    right.appendChild(fld('Conditions suspensives complémentaires', iCond, false, true));
+    var iObs = el('textarea', { rows: '4', placeholder: 'Décrivez les observations du compromis de vente (défauts signalés, accessoires remis…)' });
+    right.appendChild(fld('Observations', iObs, false, true));
+    cols.appendChild(left); cols.appendChild(right); f.appendChild(cols);
+    var st = el('p', { class: 'form-status', role: 'status' });
+    var bC = el('button', { type: 'button', class: 'btn btn-outline', text: 'Annuler' });
+    var bOk = el('button', { type: 'submit', class: 'btn btn-red', text: 'Créer le compromis de vente' });
+    f.appendChild(el('div', { class: 'cp-foot' }, [el('span', { class: 'muted', text: '* Champs obligatoires' }), st, el('div', { class: 'sell-actions' }, [bC, bOk])]));
+    d.appendChild(f); document.body.appendChild(d);
+    // Reprise du dernier brouillon pour ce mandat
+    if (saved.acheteur) selA.value = saved.acheteur;
+    if (saved.co) { coIn.value = saved.co; setCo(true); }
+    if (saved.livraison) iLiv.value = saved.livraison;
+    if (saved.prix) iPrix.value = String(saved.prix);
+    if (saved.reservation) iRes.value = String(saved.reservation);
+    if (saved.reglement) iReg.value = saved.reglement;
+    if (saved.lieu) iLieu.value = saved.lieu;
+    t1.checked = !!saved.c_essai; t2.checked = !!saved.c_ct; t3.checked = !!saved.c_credit;
+    iCond.value = saved.conditions || ''; iObs.value = saved.observations || '';
+    function close() { d.close(); d.remove(); }
+    bC.addEventListener('click', close);
+    d.addEventListener('cancel', function () { setTimeout(function () { d.remove(); }, 0); });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      if (!vend) { st.className = 'form-status err'; st.textContent = 'Le mandat n’a pas de vendeur : choisissez d’abord le client du mandat.'; return; }
+      var o = { date: todayIso(), livraison: iLiv.value, prix: int(iPrix.value), reservation: int(iRes.value) || 0, reglement: iReg.value, lieu: iLieu.value.trim(),
+        c_essai: t1.checked, c_ct: t2.checked, c_credit: t3.checked, conditions: iCond.value.trim(), observations: iObs.value.trim() };
+      if (!o.prix) { st.className = 'form-status err'; st.textContent = 'Indiquez le prix de vente.'; return; }
+      if (o.reservation > o.prix) { st.className = 'form-status err'; st.textContent = 'Le droit de réservation dépasse le prix de vente.'; return; }
+      bOk.disabled = true;
+      var getAch;
+      if (selA.value === '__new') {
+        var nc = { type: 'particulier' }; Object.keys(nf).forEach(function (k) { nc[k] = nf[k].value.trim() || null; });
+        getAch = api('/rest/v1/clients', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'return=representation' }, body: JSON.stringify(nc) })
+          .then(function (r) { var c = r && r[0]; if (c) clients.push(c); return c; });
+      } else getAch = Promise.resolve(clientById(selA.value));
+      getAch.then(function (ach) {
+        if (!ach) throw new Error('acheteur introuvable');
+        var a2 = Object.assign({}, ach, { co: coOui.classList.contains('on') ? coIn.value.trim() : '' });
+        try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, o, { acheteur: ach.id, co: a2.co }))); } catch (e) {}
+        close();
+        printDoc(compromisHTML(m, vend, a2, o), null, 'Compromis de vente - ' + [m.marque, m.modele, m.immatriculation].filter(Boolean).join(' '));
+      }).catch(function (err) { bOk.disabled = false; st.className = 'form-status err'; st.textContent = 'Impossible de créer le compromis : ' + err.message; });
+    });
+    d.showModal();
   }
   function parebriseHTML(m) {
     var an = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};

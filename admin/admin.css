@@ -551,3 +551,46 @@ body.admin.apple { background: #F5F5F7; }
 .list-search input { flex: 1; max-width: 560px; font: inherit; font-size: 16px; padding: 13px 18px 13px 46px; border: 1px solid #E5E5EA; border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2386868B' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 18px center; }
 .list-search input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(200,16,46,.12); }
 .list-search span { font-size: 14px; }
+
+/* Compromis de vente — fenêtre */
+.sell-dlg.cp-dlg { width: min(1040px, calc(100vw - 32px)); }
+.cp-top { display: flex; gap: 16px; align-items: center; padding-bottom: 14px; border-bottom: 1px solid #EDEDF0; }
+.cp-ico { flex: none; width: 52px; height: 52px; border-radius: 50%; background: #FFF1F3; color: var(--red); font-size: 22px; display: flex; align-items: center; justify-content: center; }
+.cp-top h2 { margin: 0; }
+.cp-top .sell-sub { margin: 4px 0 0; }
+.cp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.cp-box { background: #F9F9FB; border: 1px solid #EDEDF0; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.cp-box h3 { margin: 0 0 2px; font-size: 17px; }
+.cp-box .field small { font-size: 12px; margin-top: 2px; }
+.cp-req { color: var(--red); font-weight: 600; }
+.cp-new { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; border: 1px dashed #E8A1AD; border-radius: 14px; background: #fff; }
+.cp-new[hidden] { display: none; }
+.cp-new .cp-wide { grid-column: 1 / -1; }
+.cp-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+.cp-seg button { font: inherit; padding: 11px; border-radius: 12px; border: 1px solid #D2D2D7; background: #fff; cursor: pointer; color: #6E6E73; font-weight: 600; }
+.cp-seg button.on { border: 2px solid var(--red); background: #FFF5F6; color: var(--red); }
+.cp-seg + input { margin-top: 8px; }
+.cp-tog { display: flex; align-items: center; gap: 14px; padding: 14px; background: #fff; border: 1px solid #E5E5EA; border-radius: 14px; cursor: pointer; font-size: 14.5px; }
+.cp-tog-in { position: absolute; opacity: 0; pointer-events: none; }
+.cp-switch { flex: none; position: relative; width: 44px; height: 26px; border-radius: 999px; background: #D2D2D7; transition: background .2s; }
+.cp-switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+.cp-tog-in:checked + .cp-switch { background: var(--red); }
+.cp-tog-in:checked + .cp-switch::after { transform: translateX(18px); }
+.cp-tog-in:focus-visible + .cp-switch { outline: 2px solid var(--red); outline-offset: 2px; }
+.cp-box textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 12px; border: 1px solid #D2D2D7; border-radius: 12px; resize: vertical; }
+.cp-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid #EDEDF0; padding-top: 14px; }
+.cp-foot .form-status { margin: 0; flex: 1; }
+@media (max-width: 760px) { .cp-cols, .cp-new { grid-template-columns: 1fr; } }
+
+/* Compromis de vente — document */
+.cp-head { align-items: flex-end; }
+.cp-date { text-align: right; font-size: 8pt; color: #6E6E73; }
+.cp-date b { color: #1D1D1F; font-size: 10pt; }
+.cp-money { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 8px; }
+.cp-money > div { border: 1px solid #E5E5EA; border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+.cp-money > div:first-child { background: #1D1D1F; color: #fff; border-color: #1D1D1F; }
+.cp-money span { font-size: 7.2pt; color: #6E6E73; text-transform: uppercase; letter-spacing: .06em; }
+.cp-money > div:first-child span { color: #A1A1A6; }
+.cp-money strong { font-size: 15pt; font-weight: 700; }
+.cp-money b { font-size: 10.5pt; font-weight: 600; }
+.cp-art { font-size: 7.7pt; }

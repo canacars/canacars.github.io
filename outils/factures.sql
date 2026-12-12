@@ -28,10 +28,13 @@ create trigger factures_numero before insert on public.factures
 
 alter table public.factures enable row level security;
 revoke all on public.factures from anon;
-grant select, insert on public.factures to authenticated;
+grant select, insert, delete on public.factures to authenticated;
 grant usage on sequence public.factures_dv_seq to authenticated;
 
 drop policy if exists "Equipe : factures lecture" on public.factures;
 create policy "Equipe : factures lecture" on public.factures for select to authenticated using (true);
 drop policy if exists "Equipe : factures creation" on public.factures;
 create policy "Equipe : factures creation" on public.factures for insert to authenticated with check (true);
+
+drop policy if exists "Equipe : factures suppression" on public.factures;
+create policy "Equipe : factures suppression" on public.factures for delete to authenticated using (true);

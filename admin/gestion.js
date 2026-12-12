@@ -777,7 +777,7 @@
     var btn = $('#ga-facture'); btn.disabled = true;
     var fname = function (f) { return 'Facture ' + f.numero + ' - ' + [m.marque, m.modele].filter(Boolean).join(' '); };
     api('/rest/v1/factures?mandat_id=eq.' + encodeURIComponent(m.id) + '&select=*&order=created_at.asc').then(function (rows) {
-      if (rows && rows.length) return rows[0];
+      if (rows && rows.length) return factureExistante(rows[0], m, c);
       // Date et montant au choix avant d'attribuer le numéro définitif
       return api('/rest/v1/factures?select=numero,date_facture&order=date_facture.desc,created_at.desc&limit=1').catch(function () { return []; }).then(function (last) {
         return factureDialog(m, c, last && last[0]);
@@ -794,6 +794,36 @@
     }).catch(function (e) {
       window.alert(/relation|does not exist|PGRST205|schema cache/i.test(e.message) ? 'La table des factures n’existe pas encore dans Supabase (fichier outils/factures.sql).' : 'Facture impossible : ' + e.message);
     }).then(function () { btn.disabled = false; });
+  }
+  /* Facture déjà créée : re-télécharger ou supprimer (facture d'essai ou jamais envoyée) */
+  function factureExistante(fx, m, c) {
+    return new Promise(function (resolve) {
+      var d = el('dialog', { class: 'sell-dlg', 'aria-labelledby': 'fxe-title' });
+      var f = el('form', { method: 'dialog', class: 'sell-form' });
+      f.appendChild(el('h2', { id: 'fxe-title', text: 'Facture ' + fx.numero }));
+      f.appendChild(el('p', { class: 'muted sell-sub', text: clientName(c) + ' · ' + frDate(fx.date_facture) + ' · ' + eur2(Number(fx.montant_ttc)) + ' TTC' }));
+      f.appendChild(el('p', { class: 'muted', style: 'font-size:13px;margin:0', text: 'Pour changer la date ou le montant, supprimez cette facture puis recréez-la. Ne supprimez qu’une facture d’essai ou jamais envoyée au client : pour une facture envoyée, il faut un avoir.' }));
+      var bDel = el('button', { type: 'button', class: 'btn btn-outline fx-del', text: 'Supprimer la facture' });
+      var bC = el('button', { type: 'button', class: 'btn btn-outline', text: 'Fermer' });
+      var bDl = el('button', { type: 'submit', class: 'btn btn-red', text: 'Télécharger le PDF' });
+      var st = el('p', { class: 'form-status', role: 'status' });
+      f.appendChild(st); f.appendChild(el('div', { class: 'sell-actions fx-actions' }, [bDel, el('span', { style: 'flex:1' }), bC, bDl]));
+      d.appendChild(f); document.body.appendChild(d);
+      var done = false;
+      function close(v) { if (done) return; done = true; d.close(); d.remove(); resolve(v); }
+      bC.addEventListener('click', function () { close(null); });
+      d.addEventListener('cancel', function (e) { e.preventDefault(); close(null); });
+      f.addEventListener('submit', function (e) { e.preventDefault(); close(fx); });
+      bDel.addEventListener('click', function () {
+        if (!window.confirm('Supprimer définitivement la facture ' + fx.numero + ' ?\n\nCe numéro ne sera pas réutilisé.')) return;
+        bDel.disabled = true;
+        api('/rest/v1/factures?id=eq.' + encodeURIComponent(fx.id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } }).then(function () {
+          close(null); updateFactureBtn(m);
+          window.alert('Facture ' + fx.numero + ' supprimée. Cliquez à nouveau sur le bouton pour créer la facture avec la date et le montant de votre choix.');
+        }).catch(function (err) { bDel.disabled = false; st.className = 'form-status err'; st.textContent = 'Suppression impossible : ' + err.message; });
+      });
+      d.showModal();
+    });
   }
   function factureDialog(m, c, last) {
     return new Promise(function (resolve) {

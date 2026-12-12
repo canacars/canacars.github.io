@@ -640,3 +640,6 @@ body.admin.apple { background: #F5F5F7; }
 .pc-inclus { color: #1D1D1F; font-weight: 500; }
 .pc-photo { aspect-ratio: auto; height: 120px; }
 .pc-car { grid-template-columns: 34% 1fr; }
+.fx-actions { align-items: center; }
+.apple .fx-del { color: var(--red); border-color: #F1BFC7; }
+.apple .fx-del:hover { background: #FFF5F6; border-color: var(--red); }

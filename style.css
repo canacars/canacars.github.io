@@ -739,3 +739,4 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .fin-legal{font-size:12px;color:#666;line-height:1.5;margin-top:12px}
 .fin-warn{font-size:14px;font-weight:600;margin-top:6px}
 @media (max-width:720px){.fin-box{grid-template-columns:1fr;padding:16px}}
+.fin-detail .fin-note{grid-column:1/-1;color:#999;font-size:12px;margin-top:4px}

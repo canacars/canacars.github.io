@@ -273,16 +273,11 @@
       var mens = res.m + (ass.checked ? res.ass : 0);
       sec.querySelector('.fin-mens').innerHTML = eur(mens, 2) + '<small> /mois × ' + n + '</small>';
       sec.querySelector('.fin-taeg').textContent = 'TAEG fixe ' + pct(res.taeg);
-      var rows = [
-        ['Montant du crédit', eur(res.capital, 2)],
-        ['Taux débiteur fixe', pct(F.tauxDebiteur, 3)],
-        ['Frais de dossier', eur(F.fraisDossier, 0)],
-        ['Coût total du crédit', eur(res.cout, 2)],
-        ['Montant total dû', eur(res.total, 2)]
-      ];
-      if (ass.checked) rows.push(['Assurance facultative', eur(res.ass, 2) + ' /mois, soit ' + eur(res.ass * n, 2)]);
+      var rows = [['Montant financé', eur(res.capital, 0)]];
+      if (ass.checked) rows.push(['Dont assurance facultative', '≈ ' + eur(res.ass, 2) + ' /mois']);
       var dl = sec.querySelector('.fin-detail'); dl.innerHTML = '';
       rows.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
+      dl.appendChild(el('dt', { class: 'fin-note', text: 'Simulation indicative, montant définitif selon votre dossier.' }));
       sec.querySelector('.fin-legal').innerHTML =
         'Exemple pour un véhicule à ' + eur(v.prix, 0) + ' avec un apport de ' + eur(apport, 0) + ' : crédit affecté de ' + eur(res.capital, 2) +
         ' sur ' + n + ' mois, ' + n + ' mensualités de ' + eur(res.m, 2) + ' hors assurance facultative. Taux débiteur fixe ' + pct(F.tauxDebiteur, 3) +

@@ -714,3 +714,27 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .ap-drop-item { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #E5E5EA; }
 .ap-drop-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ap-drop-item button { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border: 0; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 16px; line-height: 22px; cursor: pointer; padding: 0; }
+
+/* ---------- Financement ---------- */
+.fin-link{display:block;margin:6px 0 2px;font-size:14px;color:var(--red,#c8102e);text-decoration:none}
+.fin-link u{text-underline-offset:3px}
+.fin-box{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#f6f5f3;border-radius:16px;padding:22px;margin-top:10px}
+.fin-inputs{display:flex;flex-direction:column;gap:18px}
+.fin-field{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500}
+.fin-apport-row{display:flex;align-items:center;gap:12px}
+.fin-range{flex:1;accent-color:var(--red,#c8102e)}
+.fin-apport-val{min-width:84px;text-align:right;font-weight:600}
+.fin-durees{display:flex;flex-wrap:wrap;gap:8px}
+.fin-dur{border:1px solid #d6d3ce;background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.fin-dur.on{background:#111;color:#fff;border-color:#111}
+.fin-check{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#555}
+.fin-result{background:#111;color:#fff;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.fin-result .label-caps{color:#bbb}
+.fin-mens{font-size:26px;font-weight:600}
+.fin-mens small{font-size:14px;font-weight:400;color:#bbb}
+.fin-taeg{font-size:30px;font-weight:700}
+.fin-detail{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:13px;margin:8px 0 12px;color:#ddd}
+.fin-detail dd{margin:0;text-align:right}
+.fin-legal{font-size:12px;color:#666;line-height:1.5;margin-top:12px}
+.fin-warn{font-size:14px;font-weight:600;margin-top:6px}
+@media (max-width:720px){.fin-box{grid-template-columns:1fr;padding:16px}}

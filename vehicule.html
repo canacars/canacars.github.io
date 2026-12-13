@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -53,6 +53,7 @@
 <span class="label-caps">Prix de vente</span>
 <span class="price-big" data-p="price"></span>
 <span class="p-ref" data-p="ref"></span>
+<a class="fin-link" href="#financement" hidden>Financement possible · <u>simuler ma mensualité</u></a>
 <div class="buy-actions">
 <a class="btn btn-pill btn-black" href="#demande">Demander un essai</a>
 <a class="btn btn-pill btn-grey" href="vendre.html#reprise">Faire estimer ma reprise</a>
@@ -81,6 +82,24 @@
 </div>
 <div class="product-main">
 <section><h2 class="label-caps">Description du véhicule</h2><p class="desc-text" data-p="desc"></p></section>
+<section class="fin-section" id="financement" hidden><h2 class="label-caps">Simuler un financement</h2>
+<div class="fin-box">
+<div class="fin-inputs">
+<label class="fin-field">Apport<span class="fin-apport-row"><input type="range" class="fin-range" min="0" step="100"><span class="fin-apport-val"></span></span></label>
+<div class="fin-field">Durée<div class="fin-durees" role="radiogroup" aria-label="Durée du crédit"></div></div>
+<label class="fin-check"><input type="checkbox" class="fin-ass"> Inclure l'assurance décès-invalidité (facultative)</label>
+</div>
+<div class="fin-result">
+<span class="label-caps">Votre mensualité</span>
+<span class="fin-mens"></span>
+<span class="fin-taeg"></span>
+<dl class="fin-detail"></dl>
+<button class="btn btn-pill btn-red fin-cta" type="button">Demander ce financement</button>
+</div>
+</div>
+<p class="fin-legal"></p>
+<p class="fin-warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
+</section>
 <section><h2 class="label-caps">Historique et entretien</h2><div class="history-grid" data-p="history"></div></section>
 <section><h2 class="label-caps">Caractéristiques</h2><table class="spec-table"><tbody data-p="table"></tbody></table></section>
 <section><h2 class="label-caps">Équipements</h2><ul class="equip" data-p="equip"></ul></section>
@@ -134,8 +153,8 @@
 </div>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
-<script src="config.js?v=7"></script>
-<script src="main.js?v=25"></script>
+<script src="config.js?v=8"></script>
+<script src="main.js?v=26"></script>
 <script src="forms.js?v=9"></script>
 </body>
 </html>

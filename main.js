@@ -225,6 +225,85 @@
     var n = document.querySelector(sel);
     if (n) n.textContent = text;
   }
+  // ---------------------------------------------------------- Financement
+  function finCalc(F, prix, apport, n) {
+    var capital = prix - apport;
+    var P = capital + F.fraisDossier;
+    var r = F.tauxDebiteur / 100 / 12;
+    var m = Math.round(P * r / (1 - Math.pow(1 + r, -n)) * 100) / 100;
+    // TAEG : taux annuel t tel que capital versé = somme des échéances actualisées
+    var lo = 0, hi = 1;
+    for (var k = 0; k < 80; k++) {
+      var t = (lo + hi) / 2, pv = 0;
+      for (var i = 1; i <= n; i++) pv += m / Math.pow(1 + t, i / 12);
+      if (pv > capital) lo = t; else hi = t;
+    }
+    var ass = Math.round(P * F.assuranceDI) / 100;
+    return { capital: capital, m: m, taeg: lo * 100, total: m * n, cout: m * n - capital, ass: ass };
+  }
+  function setupFinancement(v) {
+    var F = (window.CANACARS_CONFIG || {}).FINANCEMENT;
+    var sec = document.getElementById('financement');
+    if (!F || !sec || isSold(v) || !v.prix || v.prix < F.prixMin) return;
+    var an = parseInt(v.annee, 10);
+    if (an && new Date().getFullYear() - an > F.ageMax) return;
+    var maxApport = Math.floor((v.prix - F.montantMin) / 100) * 100;
+    if (maxApport < 0) return;
+    var eur = function (x, d) { return x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' €'; };
+    var pct = function (x, d) { return x.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: d || 2 }) + ' %'; };
+    var range = sec.querySelector('.fin-range'), apVal = sec.querySelector('.fin-apport-val');
+    var ass = sec.querySelector('.fin-ass'), dz = sec.querySelector('.fin-durees');
+    range.max = maxApport;
+    range.value = Math.min(maxApport, Math.round(v.prix * 0.2 / 500) * 500);
+    var n = F.dureeDefaut;
+    F.durees.forEach(function (d) {
+      var b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(d === n), class: 'fin-dur' + (d === n ? ' on' : ''), text: d + ' mois' });
+      b.addEventListener('click', function () {
+        n = d;
+        dz.querySelectorAll('.fin-dur').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', String(x === b)); });
+        render();
+      });
+      dz.appendChild(b);
+    });
+    var res;
+    function render() {
+      var apport = parseInt(range.value, 10) || 0;
+      apVal.textContent = eur(apport, 0);
+      res = finCalc(F, v.prix, apport, n);
+      var mens = res.m + (ass.checked ? res.ass : 0);
+      sec.querySelector('.fin-mens').innerHTML = eur(mens, 2) + '<small> /mois × ' + n + '</small>';
+      sec.querySelector('.fin-taeg').textContent = 'TAEG fixe ' + pct(res.taeg);
+      var rows = [
+        ['Montant du crédit', eur(res.capital, 2)],
+        ['Taux débiteur fixe', pct(F.tauxDebiteur, 3)],
+        ['Frais de dossier', eur(F.fraisDossier, 0)],
+        ['Coût total du crédit', eur(res.cout, 2)],
+        ['Montant total dû', eur(res.total, 2)]
+      ];
+      if (ass.checked) rows.push(['Assurance facultative', eur(res.ass, 2) + ' /mois, soit ' + eur(res.ass * n, 2)]);
+      var dl = sec.querySelector('.fin-detail'); dl.innerHTML = '';
+      rows.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
+      sec.querySelector('.fin-legal').textContent =
+        'Exemple pour un véhicule à ' + eur(v.prix, 0) + ' avec un apport de ' + eur(apport, 0) + ' : crédit affecté de ' + eur(res.capital, 2) +
+        ' sur ' + n + ' mois, ' + n + ' mensualités de ' + eur(res.m, 2) + ' hors assurance facultative. Taux débiteur fixe ' + pct(F.tauxDebiteur, 3) +
+        ', TAEG fixe ' + pct(res.taeg) + '. Frais de dossier de ' + eur(F.fraisDossier, 0) + ' inclus. Coût total du crédit ' + eur(res.cout, 2) +
+        ', montant total dû ' + eur(res.total, 2) + '. Simulation indicative, sans valeur d\'offre, sous réserve d\'étude et d\'acceptation du dossier par ' + F.preteur +
+        '. Le montant de l\'assurance facultative est une estimation. Vous disposez d\'un délai de rétractation de 14 jours. CANACARS intervient en qualité d\'intermédiaire de crédit, sans agir en qualité de prêteur' +
+        (F.orias ? ' (ORIAS n° ' + F.orias + ').' : '.');
+    }
+    range.addEventListener('input', render);
+    ass.addEventListener('change', render);
+    sec.querySelector('.fin-cta').addEventListener('click', function () {
+      var msg = document.querySelector('#demande textarea[name="message"]');
+      if (msg) msg.value = 'Demande de financement : apport ' + eur(parseInt(range.value, 10) || 0, 0) + ', durée ' + n + ' mois, mensualité estimée ' + eur(res.m, 2) + ' (hors assurance).';
+      var f = document.getElementById('demande');
+      if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); var nom = f.querySelector('input[name="nom"]'); if (nom) setTimeout(function () { nom.focus({ preventScroll: true }); }, 400); }
+    });
+    render();
+    sec.hidden = false;
+    var link = document.querySelector('.fin-link'); if (link) link.hidden = false;
+  }
+
   function fillProduct(v, list) {
     document.title = title(v) + ' ' + (v.annee || '') + ' – CANACARS';
     setText('[data-p="brand"]', v.marque);
@@ -407,6 +486,8 @@
       defBox.hidden = false;
       var sec = defBox.closest('.def-section'); if (sec) sec.hidden = false;
     }
+
+    setupFinancement(v);
 
     // Similaires
     var sim = document.getElementById('similar-cars');

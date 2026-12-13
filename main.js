@@ -283,10 +283,10 @@
       if (ass.checked) rows.push(['Assurance facultative', eur(res.ass, 2) + ' /mois, soit ' + eur(res.ass * n, 2)]);
       var dl = sec.querySelector('.fin-detail'); dl.innerHTML = '';
       rows.forEach(function (r) { dl.appendChild(el('dt', { text: r[0] })); dl.appendChild(el('dd', { text: r[1] })); });
-      sec.querySelector('.fin-legal').textContent =
+      sec.querySelector('.fin-legal').innerHTML =
         'Exemple pour un véhicule à ' + eur(v.prix, 0) + ' avec un apport de ' + eur(apport, 0) + ' : crédit affecté de ' + eur(res.capital, 2) +
         ' sur ' + n + ' mois, ' + n + ' mensualités de ' + eur(res.m, 2) + ' hors assurance facultative. Taux débiteur fixe ' + pct(F.tauxDebiteur, 3) +
-        ', TAEG fixe ' + pct(res.taeg) + '. Frais de dossier de ' + eur(F.fraisDossier, 0) + ' inclus. Coût total du crédit ' + eur(res.cout, 2) +
+        ', <b>TAEG fixe ' + pct(res.taeg) + '</b>. Frais de dossier de ' + eur(F.fraisDossier, 0) + ' inclus. Coût total du crédit ' + eur(res.cout, 2) +
         ', montant total dû ' + eur(res.total, 2) + '. Simulation indicative, sans valeur d\'offre, sous réserve d\'étude et d\'acceptation du dossier par ' + F.preteur +
         '. Le montant de l\'assurance facultative est une estimation. Vous disposez d\'un délai de rétractation de 14 jours. CANACARS intervient en qualité d\'intermédiaire de crédit, sans agir en qualité de prêteur' +
         (F.orias ? ' (ORIAS n° ' + F.orias + ').' : '.');

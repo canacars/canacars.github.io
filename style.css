@@ -732,9 +732,10 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .fin-result .label-caps{color:#bbb}
 .fin-mens{font-size:26px;font-weight:600}
 .fin-mens small{font-size:14px;font-weight:400;color:#bbb}
-.fin-taeg{font-size:30px;font-weight:700}
+.fin-taeg{font-size:16px;font-weight:600;color:#ddd}
 .fin-detail{display:grid;grid-template-columns:auto auto;gap:4px 12px;font-size:13px;margin:8px 0 12px;color:#ddd}
 .fin-detail dd{margin:0;text-align:right}
+.fin-legal b{font-size:14px;color:#333}
 .fin-legal{font-size:12px;color:#666;line-height:1.5;margin-top:12px}
 .fin-warn{font-size:14px;font-weight:600;margin-top:6px}
 @media (max-width:720px){.fin-box{grid-template-columns:1fr;padding:16px}}

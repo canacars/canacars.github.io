@@ -228,7 +228,8 @@
   // ---------------------------------------------------------- Financement
   function finCalc(F, prix, apport, n) {
     var capital = prix - apport;
-    var P = capital + F.fraisDossier;
+    var fd = F.fraisDossierPct != null ? Math.round(capital * F.fraisDossierPct) / 100 : F.fraisDossier;
+    var P = capital + fd;
     var r = F.tauxDebiteur / 100 / 12;
     var m = Math.round(P * r / (1 - Math.pow(1 + r, -n)) * 100) / 100;
     // TAEG : taux annuel t tel que capital versé = somme des échéances actualisées
@@ -239,7 +240,7 @@
       if (pv > capital) lo = t; else hi = t;
     }
     var ass = Math.round(P * F.assuranceDI) / 100;
-    return { capital: capital, m: m, taeg: lo * 100, total: m * n, cout: m * n - capital, ass: ass };
+    return { capital: capital, m: m, taeg: lo * 100, total: m * n, cout: m * n - capital, ass: ass, fd: fd };
   }
   function setupFinancement(v) {
     var F = (window.CANACARS_CONFIG || {}).FINANCEMENT;
@@ -281,7 +282,7 @@
       sec.querySelector('.fin-legal').innerHTML =
         'Exemple pour un véhicule à ' + eur(v.prix, 0) + ' avec un apport de ' + eur(apport, 0) + ' : crédit affecté de ' + eur(res.capital, 2) +
         ' sur ' + n + ' mois, ' + n + ' mensualités de ' + eur(res.m, 2) + ' hors assurance facultative. Taux débiteur fixe ' + pct(F.tauxDebiteur, 3) +
-        ', <b>TAEG fixe ' + pct(res.taeg) + '</b>. Frais de dossier de ' + eur(F.fraisDossier, 0) + ' inclus. Coût total du crédit ' + eur(res.cout, 2) +
+        ', <b>TAEG fixe ' + pct(res.taeg) + '</b>. Frais de dossier de ' + eur(res.fd, 2) + ' inclus. Coût total du crédit ' + eur(res.cout, 2) +
         ', montant total dû ' + eur(res.total, 2) + '. Simulation indicative, sans valeur d\'offre, sous réserve d\'étude et d\'acceptation du dossier par ' + F.preteur +
         '. Le montant de l\'assurance facultative est une estimation. Vous disposez d\'un délai de rétractation de 14 jours. CANACARS intervient en qualité d\'intermédiaire de crédit, sans agir en qualité de prêteur' +
         (F.orias ? ' (ORIAS n° ' + F.orias + ').' : '.');

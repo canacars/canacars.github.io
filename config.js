@@ -7,10 +7,10 @@ window.CANACARS_CONFIG = {
   SUPABASE_ANON_KEY: 'sb_publishable__Pkss7ivszWZp-BKmN27rA_IkjQhQCS',
   PHOTOS_BUCKET: 'photos',
   /* Financement CA Auto Bank – barème « VAC VO > 5 000 € jusqu'à 12 ans »
-     (simulation n° 1542898 du 18/12/2026 : taux débiteur 6,685 %, frais de dossier
-     3 % du crédit, TAEG 8,53 % sur 6 856,76 € / 48 mois). Mettre à jour si le barème change. */
+     (simulation n° 1542898 du 18/12/2026, taux débiteur ajusté le 18/12/2026 à 8,322 %, frais de dossier
+     3 % du crédit, pour un TAEG de 10,33 % sur 6 856,76 € / 48 mois). Mettre à jour si le barème change. */
   FINANCEMENT: {
-    tauxDebiteur: 6.685,      // % fixe annuel
+    tauxDebiteur: 8.322,      // % fixe annuel
     fraisDossierPct: 3,       // % du montant du crédit, financés dans le crédit
     assuranceDI: 0.099,       // % du capital emprunté, par mois (assurance facultative)
     durees: [24, 36, 48, 60],

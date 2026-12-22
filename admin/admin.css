@@ -643,3 +643,17 @@ body.admin.apple { background: #F5F5F7; }
 .fx-actions { align-items: center; }
 .apple .fx-del { color: var(--red); border-color: #F1BFC7; }
 .apple .fx-del:hover { background: #FFF5F6; border-color: var(--red); }
+
+/* ================= Veille concurrentielle ================= */
+.mv-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.mv-row { background: var(--white); border-radius: 10px; padding: 14px 18px; display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.mv-badge { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; margin-top: 2px; }
+.mv-entree { background: #EAF7EE; color: #14532D; }
+.mv-sortie { background: #FDECEE; color: #8A0F22; }
+.mv-baisse { background: #FFF4E0; color: #8A5A00; }
+.mv-main { flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mv-meta { font-size: 13px; color: #86868B; }
+.mv-price { font-weight: 700; white-space: nowrap; }
+.mv-old { color: #8A0F22; text-decoration: line-through; font-weight: 400; margin-right: 6px; }
+.mv-link { font-size: 13px; white-space: nowrap; }
+.v-stock-title { margin: 8px 0 4px; }

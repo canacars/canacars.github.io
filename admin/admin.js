@@ -64,14 +64,16 @@
   function go(view, id) {
     var isG = G_VIEWS.indexOf(view) !== -1;
     $('#view-list').hidden = view !== 'list';
-    $('#view-edit').hidden = view === 'list' || isG || view === 'prospection' || view === 'dashboard';
+    $('#view-edit').hidden = view === 'list' || isG || view === 'prospection' || view === 'dashboard' || view === 'veille';
     if (window.CANACARS_GESTION) window.CANACARS_GESTION.hideAll();
     if (window.CANACARS_DASH) window.CANACARS_DASH.hide();
     if (window.CANACARS_PROSPECTION) window.CANACARS_PROSPECTION.hide();
+    if (window.CANACARS_VEILLE) window.CANACARS_VEILLE.hide();
     var navKey = view === 'mandat' ? 'mandats' : view === 'client' ? 'clients' : view;
     $$('.admin-link[data-go]').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-go') === navKey); });
     if (view === 'list') loadList();
     else if (view === 'prospection') { if (window.CANACARS_PROSPECTION) window.CANACARS_PROSPECTION.show(); }
+    else if (view === 'veille') { if (window.CANACARS_VEILLE) window.CANACARS_VEILLE.show(); }
     else if (view === 'dashboard') {
       if (window.CANACARS_DASH) window.CANACARS_DASH.show();
       else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { go('dashboard'); }, { once: true });

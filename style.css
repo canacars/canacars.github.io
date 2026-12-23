@@ -785,3 +785,9 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
   .call-bar a.call-bar-main:hover { color: var(--white); }
   body { padding-bottom: 72px; }
 }
+
+/* WhatsApp */
+.apple .btn-pill.btn-wa { background: #0B7A4B; border-color: #0B7A4B; color: var(--white); gap: 10px; }
+.apple .btn-pill.btn-wa:hover { background: #086039; border-color: #086039; color: var(--white); }
+.call-bar a.call-bar-wa, .call-bar a.call-bar-wa:hover { color: var(--white); background: #0B7A4B; }
+.call-bar-wa ~ .call-bar-main { flex: 1 !important; }

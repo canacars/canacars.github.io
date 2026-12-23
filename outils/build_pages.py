@@ -5,6 +5,7 @@ import json, pathlib, re, sys
 OUT = pathlib.Path(sys.argv[1])
 PHONE = "06 95 96 76 86"
 TEL = "tel:+33695967686"
+WHATSAPP = "https://wa.me/33695967686"
 EMAIL = "canacars.contact@gmail.com"
 ADDRESS = "15 rue des Halles, 75001 Paris"
 HOURS_WEEK = "9h – 12h et 14h – 18h"
@@ -13,7 +14,7 @@ SITE = "https://canacars-automobiles.fr/"
 PARC = "Villejuif (94), sur rendez-vous"
 DIFFUSION = "49 € pour 2 mois"
 MAJ_LEGALE = "23 décembre 2026"
-V_CSS, V_CONFIG, V_MAIN, V_FORMS = 29, 9, 30, 9   # à augmenter à chaque modification du fichier
+V_CSS, V_CONFIG, V_MAIN, V_FORMS = 30, 9, 31, 9   # à augmenter à chaque modification du fichier
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
 DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
@@ -129,6 +130,7 @@ FOOTER = f"""</main>
 </html>
 """
 
+ICONE_CHAT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.2 18.800L4 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.500 11h7M8.500 14h4.500" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
 CONSENT = '<label class="check"><input type="checkbox" name="consentement" value="oui" required><span>J\'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>.</span></label>'
 HONEYPOT = '<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">'
 
@@ -322,6 +324,7 @@ f"""<div class="container" id="product">
 <a class="fin-link" href="#financement" hidden>Financement possible · <u>simuler ma mensualité</u></a>
 <div class="buy-actions">
 <a class="btn btn-pill btn-black" href="#demande">Demander un essai</a>
+<a class="btn btn-pill btn-wa" data-whatsapp href="{WHATSAPP}" target="_blank" rel="noopener">{ICONE_CHAT}Écrire sur WhatsApp</a>
 <a class="btn btn-pill btn-grey" href="vendre.html#reprise">Faire estimer ma reprise</a>
 <a class="btn btn-pill btn-outline" href="{TEL}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6 6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{PHONE}</a>
 </div>
@@ -555,7 +558,7 @@ f"""<div class="legal">
 <section><h2>Données collectées</h2><p>Via les formulaires de demande de dépôt-vente et de demande d'essai : nom, prénom, téléphone, e-mail, informations sur votre véhicule (plaque, modèle, année, kilométrage) les photos que vous joignez et le contenu de votre message.</p></section>
 <section><h2>Finalités et base légale</h2><ul><li>Répondre à vos demandes et établir une estimation : mesures précontractuelles prises à votre demande.</li><li>Gérer la vente, le dépôt-vente ou la reprise : exécution du contrat.</li><li>Respecter nos obligations comptables et réglementaires : obligation légale.</li></ul></section>
 <section><h2>Durée de conservation</h2><p>Demandes sans suite : 3 ans à compter du dernier contact. Clients : durée de la relation commerciale, puis durées légales de conservation (10 ans pour les pièces comptables).</p></section>
-<section><h2>Destinataires et hébergement</h2><p>Vos données sont destinées à CANACARS et, si nécessaire, à ses prestataires techniques : GitHub, Inc. (hébergement du site) et Formspree, Inc. (transmission des formulaires par e-mail), situés aux États-Unis, ainsi que Supabase (stockage des annonces et des photos envoyées, hébergement en Europe). Les transferts hors Union européenne sont encadrés par les mécanismes prévus aux articles 44 et suivants du RGPD. Vos données ne sont jamais vendues.</p></section>
+<section><h2>Destinataires et hébergement</h2><p>Vos données sont destinées à CANACARS et, si nécessaire, à ses prestataires techniques : GitHub, Inc. (hébergement du site) et Formspree, Inc. (transmission des formulaires par e-mail), situés aux États-Unis, ainsi que Supabase (stockage des annonces et des photos envoyées, hébergement en Europe). Les transferts hors Union européenne sont encadrés par les mécanismes prévus aux articles 44 et suivants du RGPD. Si vous nous écrivez sur WhatsApp, vos échanges transitent par ce service, selon ses propres conditions. Vos données ne sont jamais vendues.</p></section>
 <section><h2>Vos droits</h2><p>Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité de vos données. Pour les exercer : {EMAIL}. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p></section>
 <section><h2>Cookies</h2><p>Le site n'utilise ni outil de mesure d'audience ni cookie publicitaire. Seules des ressources techniques nécessaires à son fonctionnement sont chargées (polices Google Fonts).</p></section>
 </div>
@@ -660,7 +663,7 @@ page_locale("depot-vente-voiture-essonne.html", "Essonne (91)", "en Essonne",
 for name, (title, desc, body) in pages.items():
     html = head(name, title, desc) + header(name) + body + FOOTER
     if name == "vehicule.html":
-        html = html.replace('<a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a>', '<a class="call-bar-main" href="#demande">Demander un essai</a>')
+        html = html.replace('<a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a>', f'<a class="call-bar-wa" data-whatsapp href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a><a class="call-bar-main" href="#demande">Essai</a>')
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
         html = re.sub(r'(href|src)="(?!https?:|/|#|tel:|mailto:)', r'\1="/', html)

@@ -390,6 +390,14 @@
     var mail = document.querySelector('[data-p="mailto"]');
     if (mail) mail.href = mail.getAttribute('href') + '?subject=' + encodeURIComponent('Demande sur ' + title(v) + ' ' + (v.annee || '') + ' (réf. ' + v.id + ')');
 
+    // WhatsApp : message prérempli avec le véhicule et le lien de l'annonce
+    var waText = 'Bonjour, je suis intéressé(e) par votre ' + [title(v), versionText(v), v.annee].filter(Boolean).join(' ') +
+      (v.prix && !isSold(v) ? ' à ' + fmtPrice(v) : '') + '. Est-il toujours disponible ?\n' +
+      'https://canacars-automobiles.fr/vehicule.html?id=' + encodeURIComponent(v.id);
+    document.querySelectorAll('[data-whatsapp]').forEach(function (a) {
+      a.href = a.getAttribute('href') + '?text=' + encodeURIComponent(waText);
+    });
+
     // Infos clés
     var specs = [
       ['Année', v.annee], ['Kilométrage', fmtKm(v)], ['Énergie', v.energie],

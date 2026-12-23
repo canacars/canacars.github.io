@@ -14,7 +14,7 @@ SITE = "https://canacars-automobiles.fr/"
 PARC = "Villejuif (94), sur rendez-vous"
 DIFFUSION = "49 € pour 2 mois"
 MAJ_LEGALE = "23 décembre 2026"
-V_CSS, V_CONFIG, V_MAIN, V_FORMS = 32, 9, 33, 9   # à augmenter à chaque modification du fichier
+V_CSS, V_CONFIG, V_MAIN, V_FORMS = 32, 9, 34, 9   # à augmenter à chaque modification du fichier
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
 DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
@@ -678,7 +678,7 @@ urls = [n for n in pages if n not in ("404.html", "vehicule.html", "mentions-leg
 print("écrit sitemap.xml")
 
 # ---------------------------------------------------------------- ANCIENNES ADRESSES (site Tech3h)
-for ancien, cible in {"formulaire.html": "vendre.html#estimation", "protection-donnees.html": "confidentialite.html"}.items():
+for ancien, cible in {"occasions.html": "vehicules.html", "formulaire.html": "vendre.html#estimation", "protection-donnees.html": "confidentialite.html"}.items():
     (OUT / ancien).write_text(f"""<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><title>CANACARS</title>
 <meta http-equiv="refresh" content="0; url=/{cible}"><link rel="canonical" href="{SITE}{cible.split('#')[0]}"></head>

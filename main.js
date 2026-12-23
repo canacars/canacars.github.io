@@ -28,7 +28,7 @@
     // Annonce toute récente dont la page n'est pas encore générée, ou véhicule retiré
     if (car) window.location.replace('/vehicule.html?id=' + car[1]);
     // Fiches de l'ancien site (/vehicule/peugeot-…)
-    else if (/^\/vehicules?\//.test(path)) window.location.replace('/vehicules.html');
+    else if (/^\/(vehicules?|occasions)\//.test(path)) window.location.replace('/vehicules.html');
   }
 
   /* ---------- 2. DONNÉES ---------- */

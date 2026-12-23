@@ -747,7 +747,7 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .apple .cover-actions { justify-content: flex-start; }
 .cover-photo { position: relative; min-height: 0; }
 .cover-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88% 60%; }
-.cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0B0B0C 0%, rgba(11,11,12,.35) 22%, rgba(11,11,12,0) 45%); }
+.cover-photo::after { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(90deg, #0B0B0C 0%, rgba(11,11,12,.35) 22%, rgba(11,11,12,0) 45%); }
 .cover-rating { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.9); font-size: 15px; font-weight: 500; text-decoration: none; }
 .cover-rating:hover { color: var(--white); text-decoration: underline; }
 @media (max-width: 860px) {

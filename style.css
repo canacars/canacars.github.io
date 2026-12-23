@@ -792,7 +792,7 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .call-bar a.call-bar-wa, .call-bar a.call-bar-wa:hover { color: var(--white); background: #0B7A4B; }
 .call-bar-wa ~ .call-bar-main { flex: 1 !important; }
 
-/* Logo officiel (PNG à fond transparent) */
-.logo-img { display: block; width: auto; height: 48px; }
-.site-footer .logo-img { height: 52px; }
-@media (max-width: 960px) { .site-header .logo-img { height: 42px; } }
+/* Logo officiel (PNG à fond transparent, lettres noires : en-tête et pied de page sont clairs) */
+.logo-img { display: block; width: 172px; height: auto; }
+.site-header .logo { min-height: 44px; }
+@media (max-width: 960px) { .site-header .logo-img { width: 156px; } }

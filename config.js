@@ -22,3 +22,11 @@ window.CANACARS_CONFIG = {
     orias: ''                 // n° ORIAS de CANACARS (intermédiaire), à compléter
   }
 };
+
+/* Connexion sécurisée : bascule vers https dès que le certificat répond.
+   Inutile une fois « Enforce HTTPS » coché dans GitHub (Settings › Pages). */
+if (location.protocol === 'http:' && location.hostname === 'canacars-automobiles.fr') {
+  fetch('https://canacars-automobiles.fr/robots.txt', { mode: 'no-cors', cache: 'no-store' })
+    .then(function () { location.replace(location.href.replace(/^http:/, 'https:')); })
+    .catch(function () {});
+}

@@ -32,9 +32,21 @@
     return fromSupabase
       .catch(function () { return fetch('data/vehicules.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }); })
       .then(function (list) {
-        return soldLast(list.filter(function (v) { return v.publie; })
+        return soldLast(list.filter(function (v) { return v.publie; }).map(normalize)
           .sort(function (a, b) { return (b.date_ajout || '').localeCompare(a.date_ajout || ''); }));
       });
+  }
+
+  /* Corrige les oublis de saisie : année absente, Crit'Air incohérent avec l'énergie */
+  function normalize(v) {
+    var mec = String(v.mise_en_circulation || '').match(/\d{4}/);
+    if (!v.annee && mec) v.annee = +mec[0];
+    if (v.energie === 'Électrique') v.critair = 'Crit\u2019Air 0 (électrique)';
+    else if (critLevel(v.critair) === 0) {
+      // Seuls les véhicules électriques ou hydrogène ont le niveau 0 ; essence depuis 2011 : niveau 1
+      v.critair = /Essence|Hybride/.test(v.energie || '') && v.annee > 2010 ? 'Crit\u2019Air 1' : null;
+    }
+    return v;
   }
 
   /* Véhicules vendus : restent visibles, grisés, toujours en bas de liste */
@@ -82,8 +94,9 @@
   }
   function card(v) {
     return el('a', { class: 'car-card' + (isSold(v) ? ' is-sold' : ''), href: 'vehicule.html?id=' + encodeURIComponent(v.id) }, [
-      el('span', { class: 'car-photo' }, [photoOrPlaceholder(v, 0), badgeFor(v)]),
+      el('span', { class: 'car-photo' }, [photoOrPlaceholder(v, 0)]),
       el('span', { class: 'car-info' }, [
+        badgeFor(v),
         el('span', { class: 'car-name' }, [document.createTextNode(v.marque + ' '), el('span', { class: 'car-model', text: v.modele })]),
         el('span', { class: 'car-version', text: versionText(v) || [v.energie, v.boite].filter(Boolean).join(' · ') }),
         el('span', { class: 'car-line' }, [el('span', { text: fmtKm(v) || '' }), el('span', { text: v.annee ? String(v.annee) : '' })]),
@@ -159,6 +172,19 @@
       form.querySelectorAll('[data-body]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
       setTimeout(apply, 0);
     });
+
+    // Mobile : filtres repliés derrière un bouton
+    var fBtn = document.querySelector('.filters-toggle');
+    function toggleFilters(open) {
+      form.classList.toggle('open', open);
+      fBtn.setAttribute('aria-expanded', String(open));
+      fBtn.textContent = open ? 'Masquer les filtres' : 'Filtrer les véhicules';
+    }
+    if (fBtn) {
+      fBtn.addEventListener('click', function () { toggleFilters(!form.classList.contains('open')); });
+      form.querySelector('.filters-close').addEventListener('click', function () { toggleFilters(false); fBtn.scrollIntoView({ block: 'center' }); });
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
 
     function checked(name) {
       return Array.from(form.querySelectorAll('input[name="' + name + '"]:checked')).map(function (i) { return i.value; });
@@ -300,8 +326,38 @@
     var link = document.querySelector('.fin-link'); if (link) link.hidden = false;
   }
 
+  /* Référencement : description, adresse canonique et données structurées propres au véhicule */
+  function seoVehicle(v) {
+    var url = 'https://canacars-automobiles.fr/vehicule.html?id=' + encodeURIComponent(v.id);
+    var name = [title(v), versionText(v), v.annee].filter(Boolean).join(' ');
+    var desc = name + ' d\u2019occasion' + (v.km != null ? ', ' + fmtKm(v) : '') + (v.energie ? ', ' + v.energie.toLowerCase() : '') +
+      (v.prix && !isSold(v) ? ', ' + fmtPrice(v) : '') + '. Garantie 6 mois, essai à Villejuif (94) sur rendez-vous.';
+    var m = document.querySelector('meta[name="description"]');
+    if (m) m.setAttribute('content', desc);
+    document.head.appendChild(el('link', { rel: 'canonical', href: url }));
+    var data = {
+      '@context': 'https://schema.org', '@type': 'Car', name: name, url: url, description: desc,
+      image: (v.photos || []).slice(0, 5), brand: { '@type': 'Brand', name: v.marque }, model: v.modele,
+      itemCondition: 'https://schema.org/UsedCondition'
+    };
+    if (v.annee) data.vehicleModelDate = String(v.annee);
+    if (v.km != null) data.mileageFromOdometer = { '@type': 'QuantitativeValue', value: v.km, unitCode: 'KMT' };
+    if (v.energie) data.fuelType = v.energie;
+    if (v.boite) data.vehicleTransmission = v.boite;
+    if (v.couleur) data.color = v.couleur;
+    if (v.prix) data.offers = {
+      '@type': 'Offer', price: v.prix, priceCurrency: 'EUR', url: url,
+      availability: 'https://schema.org/' + (isSold(v) ? 'SoldOut' : 'InStock'),
+      seller: { '@type': 'AutoDealer', name: 'CANACARS' }
+    };
+    var tag = el('script', { type: 'application/ld+json' });
+    tag.textContent = JSON.stringify(data);
+    document.head.appendChild(tag);
+  }
+
   function fillProduct(v, list) {
     document.title = title(v) + ' ' + (v.annee || '') + ' – CANACARS';
+    seoVehicle(v);
     setText('[data-p="brand"]', v.marque);
     if (isSold(v)) {
       var sp = document.querySelector('.status-pill');
@@ -325,7 +381,7 @@
     // Infos clés
     var specs = [
       ['Année', v.annee], ['Kilométrage', fmtKm(v)], ['Énergie', v.energie],
-      ['Boîte', v.boite === 'Automatique' ? 'Boîte automatique' : v.boite === 'Manuelle' ? 'Boîte manuelle' : v.boite]
+      ['Boîte', v.boite]
     ].filter(function (s) { return s[1]; });
     var grid = document.querySelector('[data-p="specs"]');
     specs.forEach(function (s) {
@@ -379,8 +435,8 @@
     else eq.closest('section').hidden = true;
 
     // Badge
-    var main = document.querySelector('.gallery-main');
-    main.appendChild(badgeFor(v));
+    var row = document.querySelector('.status-row');
+    if (row && !isSold(v)) row.appendChild(badgeFor(v));
 
     // Galerie
     var photos = v.photos || [];

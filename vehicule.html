@@ -6,12 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.supabase.co; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
 <title>Véhicule d'occasion – CANACARS</title>
 <meta name="description" content="Fiche détaillée du véhicule : caractéristiques, historique, équipements. Garantie 6 mois, essai à Villejuif.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CANACARS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Véhicule d'occasion – CANACARS">
+<meta property="og:description" content="Fiche détaillée du véhicule : caractéristiques, historique, équipements. Garantie 6 mois, essai à Villejuif.">
+<meta property="og:url" content="https://canacars-automobiles.fr/vehicule.html">
+<meta property="og:image" content="https://canacars-automobiles.fr/images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -52,6 +60,7 @@
 <div class="price-card">
 <span class="label-caps">Prix de vente</span>
 <span class="price-big" data-p="price"></span>
+<span class="p-fees">Hors frais de mise à la route : 389 € (garantie 6 mois et démarches de carte grise comprises) et hors coût de la carte grise.</span>
 <span class="p-ref" data-p="ref"></span>
 <a class="fin-link" href="#financement" hidden>Financement possible · <u>simuler ma mensualité</u></a>
 <div class="buy-actions">
@@ -59,7 +68,7 @@
 <a class="btn btn-pill btn-grey" href="vendre.html#reprise">Faire estimer ma reprise</a>
 <a class="btn btn-pill btn-outline" href="tel:+33695967686"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6 6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>06 95 96 76 86</a>
 </div>
-<ul class="buy-perks"><li>Garantie 6 mois incluse<span class="perk-sub">Extension possible jusqu'à 5 ans : plus de pièces couvertes, plafond plus élevé.</span></li><li>Carte grise réalisée par nos soins</li><li>Livraison possible</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
+<ul class="buy-perks"><li>Garantie 6 mois<span class="perk-sub">Extension possible jusqu'à 5 ans : plus de pièces couvertes, plafond plus élevé.</span></li><li>Carte grise réalisée par nos soins</li><li>Livraison possible, nous consulter</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
 <a class="p-rating" href="https://www.google.com/maps/place/?q=place_id:ChIJTcWQQ6Vv5kcRaFaNtY6rihQ" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 4,9/5 · 96 avis Google</a>
 </div>
 </aside>
@@ -72,7 +81,7 @@
 <label class="field">Nom et prénom *<input type="text" name="nom" required autocomplete="name"></label>
 <label class="field">Téléphone *<input type="tel" name="telephone" required autocomplete="tel"></label>
 <label class="field">E-mail *<input type="email" name="email" required autocomplete="email"></label>
-<label class="field">Disponibilités (facultatif)<input type="text" name="disponibilites" placeholder="Ex. samedi matin"></label>
+<label class="field">Disponibilités (facultatif)<input type="text" name="disponibilites" placeholder="Ex. mardi après-midi"></label>
 <label class="field">Message (facultatif)<textarea name="message" rows="3" placeholder="Reprise de votre véhicule, questions…"></textarea></label>
 <label class="check"><input type="checkbox" name="consentement" value="oui" required><span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>.</span></label>
 <button class="btn btn-red btn-block" type="submit">Demander un essai</button>
@@ -118,9 +127,9 @@
 <h2 class="light-title">Questions fréquentes</h2>
 <details><summary data-p="faq-dispo">Ce véhicule est-il toujours disponible ?</summary><p>Oui, tant que l'annonce est en ligne : elle est retirée dès la vente. Appelez-nous au 06 95 96 76 86 ou demandez un essai ci-dessus pour le réserver.</p></details>
 <details><summary>Puis-je l'essayer avant d'acheter ?</summary><p>Oui, sur rendez-vous à Villejuif (94). Prévoyez votre permis de conduire.</p></details>
-<details><summary>Quelle garantie est incluse ?</summary><p>Tous nos véhicules sont vendus avec une garantie de 6 mois, incluse dans le prix affiché. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
+<details><summary>Quelle garantie est incluse ?</summary><p>Tous nos véhicules sont vendus avec une garantie de 6 mois, comprise dans les frais de mise à la route (389 €). Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
 <details><summary>Reprenez-vous mon véhicule actuel ?</summary><p>Oui. Nous l'estimons gratuitement et déduisons la reprise du prix d'achat. Vous pouvez aussi nous le confier en dépôt-vente.</p></details>
-<details><summary>Vous occupez-vous de la carte grise et de la livraison ?</summary><p>Oui, nous réalisons la carte grise à votre nom et pouvons livrer le véhicule chez vous.</p></details>
+<details><summary>Vous occupez-vous de la carte grise et de la livraison ?</summary><p>Oui, nous réalisons la carte grise à votre nom. La livraison est possible sur demande, tarif selon votre adresse.</p></details>
 </div></section>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galerie photos">
 <button class="lb-close" type="button" aria-label="Fermer">×</button>
@@ -137,9 +146,9 @@
 <p>Véhicules d'occasion, dépôt-vente et reprise à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
 </div>
 <div class="footer-col">
-<span class="title">Show-room</span>
-<span>15 rue des Halles, 75001 Paris</span>
-<span>06 95 96 76 86</span>
+<span class="title">Contact</span>
+<span>Parc : Villejuif (94), sur rendez-vous</span>
+<a href="tel:+33695967686">06 95 96 76 86</a>
 <a href="mailto:canacars.contact@gmail.com">canacars.contact@gmail.com</a>
 </div>
 <nav class="footer-col" aria-label="Liens du site">
@@ -147,14 +156,18 @@
 <a href="vehicules.html">Nos véhicules</a>
 <a href="vendre.html">Dépôt-vente et reprise</a>
 <a href="contact.html">Contact</a>
+<a href="depot-vente-voiture-paris.html">Dépôt-vente Paris</a>
+<a href="depot-vente-voiture-val-de-marne.html">Dépôt-vente Val-de-Marne</a>
+<a href="depot-vente-voiture-essonne.html">Dépôt-vente Essonne</a>
 <a href="mentions-legales.html">Mentions légales</a>
 <a href="confidentialite.html">Confidentialité</a>
 </nav>
 </div>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
-<script src="config.js?v=8"></script>
-<script src="main.js?v=28"></script>
+<div class="call-bar"><a class="call-bar-tel" href="tel:+33695967686">Appeler</a><a class="call-bar-main" href="#demande">Demander un essai</a></div>
+<script src="config.js?v=9"></script>
+<script src="main.js?v=29"></script>
 <script src="forms.js?v=9"></script>
 </body>
 </html>

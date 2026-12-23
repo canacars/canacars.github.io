@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Génère les pages HTML statiques du site CANACARS (en-tête et pied de page communs)."""
-import sys, pathlib
+import json, pathlib, re, sys
 
 OUT = pathlib.Path(sys.argv[1])
 PHONE = "06 95 96 76 86"
@@ -9,6 +9,12 @@ EMAIL = "canacars.contact@gmail.com"
 ADDRESS = "15 rue des Halles, 75001 Paris"
 HOURS_WEEK = "9h – 12h et 14h – 18h"
 HOURS_SAT = "Fermé"
+SITE = "https://canacars-automobiles.fr/"
+PARC = "Villejuif (94), sur rendez-vous"
+FRAIS_ROUTE = "389 €"   # frais de mise à la route : garantie 6 mois + démarches de carte grise
+DIFFUSION = "49 € pour 2 mois"
+MAJ_LEGALE = "23 décembre 2026"
+V_CSS, V_CONFIG, V_MAIN, V_FORMS = 28, 9, 29, 9   # à augmenter à chaque modification du fichier
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
 DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
@@ -20,7 +26,32 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' 
 NAV = [("vehicules.html", "Nos véhicules"), ("vendre.html", "Dépôt-vente"), ("vendre.html#reprise", "Reprise"), ("contact.html", "Contact")]
 
 
-def head(title, desc):
+ORGANISATION = {
+    "@context": "https://schema.org", "@type": "AutoDealer", "name": "CANACARS", "url": SITE,
+    "image": SITE + "images/partage.jpg", "telephone": "+33695967686", "email": EMAIL,
+    "address": {"@type": "PostalAddress", "streetAddress": "15 rue des Halles", "postalCode": "75001",
+                "addressLocality": "Paris", "addressCountry": "FR"},
+    "areaServed": ["Paris", "Val-de-Marne", "Essonne"],
+}
+
+
+def head(name, title, desc):
+    url = SITE + ("" if name == "index.html" else name)
+    if name == "404.html":
+        seo = '<meta name="robots" content="noindex">'
+    else:
+        # vehicule.html : l'adresse canonique dépend du véhicule, main.js l'ajoute
+        seo = "" if name == "vehicule.html" else f'<link rel="canonical" href="{url}">\n'
+        seo += f"""<meta property="og:type" content="website">
+<meta property="og:site_name" content="CANACARS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">"""
+        if name == "index.html":
+            seo += '\n<script type="application/ld+json">' + json.dumps(ORGANISATION, ensure_ascii=False) + "</script>"
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -29,12 +60,13 @@ def head(title, desc):
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+{seo}
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v={V_CSS}">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -71,9 +103,9 @@ FOOTER = f"""</main>
 <p>Véhicules d'occasion, dépôt-vente et reprise à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
 </div>
 <div class="footer-col">
-<span class="title">Show-room</span>
-<span>{ADDRESS}</span>
-<span>{PHONE}</span>
+<span class="title">Contact</span>
+<span>Parc : {PARC}</span>
+<a href="{TEL}">{PHONE}</a>
 <a href="mailto:{EMAIL}">{EMAIL}</a>
 </div>
 <nav class="footer-col" aria-label="Liens du site">
@@ -81,15 +113,19 @@ FOOTER = f"""</main>
 <a href="vehicules.html">Nos véhicules</a>
 <a href="vendre.html">Dépôt-vente et reprise</a>
 <a href="contact.html">Contact</a>
+<a href="depot-vente-voiture-paris.html">Dépôt-vente Paris</a>
+<a href="depot-vente-voiture-val-de-marne.html">Dépôt-vente Val-de-Marne</a>
+<a href="depot-vente-voiture-essonne.html">Dépôt-vente Essonne</a>
 <a href="mentions-legales.html">Mentions légales</a>
 <a href="confidentialite.html">Confidentialité</a>
 </nav>
 </div>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
-<script src="config.js?v=8"></script>
-<script src="main.js?v=28"></script>
-<script src="forms.js?v=9"></script>
+<div class="call-bar"><a class="call-bar-tel" href="{TEL}">Appeler</a><a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a></div>
+<script src="config.js?v={V_CONFIG}"></script>
+<script src="main.js?v={V_MAIN}"></script>
+<script src="forms.js?v={V_FORMS}"></script>
 </body>
 </html>
 """
@@ -104,6 +140,7 @@ pages["index.html"] = ("CANACARS – Véhicules d'occasion et dépôt-vente à V
 "Véhicules d'occasion garantis 6 mois et dépôt-vente automobile à Villejuif (94). Estimation gratuite, reprise, carte grise et livraison.",
 f"""<section class="cover">
 <div class="cover-inner">
+<a class="cover-rating" href="#avis"><span class="stars" aria-hidden="true">★★★★★</span> 4,9/5 · 96 avis Google</a>
 <h1>Votre voiture d'occasion.<br><span>À Villejuif.</span></h1>
 <p class="cover-lead">Des occasions sélectionnées et garanties 6 mois. Un dépôt-vente pour vendre la vôtre au juste prix.</p>
 <div class="cover-actions">
@@ -111,6 +148,7 @@ f"""<section class="cover">
 <a class="btn-cover btn-cover-line" href="vendre.html">Vendre <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>
 </div>
+<div class="cover-photo"><img src="images/hero.jpg" alt="Peugeot 5008 noir présenté par CANACARS" width="1228" height="924" fetchpriority="high"></div>
 </section>
 
 <section class="ap-section">
@@ -125,16 +163,16 @@ f"""<section class="cover">
 <div class="ap-wrap">
 <h2 class="ap-h2">Acheter chez CANACARS.<br><span>En toute confiance.</span></h2>
 <div class="ap-bento">
-<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Garantie</p><p class="ap-tile-big">6 mois.</p><p class="ap-tile-text">Incluse sur chacun de nos véhicules, sans supplément.</p></div>
+<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Garantie</p><p class="ap-tile-big">6 mois.</p><p class="ap-tile-text">Sur chacun de nos véhicules, comprise dans les frais de mise à la route. Extension possible jusqu'à 5 ans.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Historique</p><p class="ap-tile-mid">Transparent.</p><p class="ap-tile-text">Entretien, contrôle technique et kilométrage communiqués.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Carte grise</p><p class="ap-tile-mid">Faite pour vous.</p><p class="ap-tile-text">Nous réalisons l'immatriculation à votre nom.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Reprise</p><p class="ap-tile-mid">Votre ancienne voiture.</p><p class="ap-tile-text">Estimée gratuitement et déduite de votre achat.</p></div>
-<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Livraison</p><p class="ap-tile-mid">Chez vous.</p><p class="ap-tile-text">Votre véhicule livré à l'adresse de votre choix.</p></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Livraison</p><p class="ap-tile-mid">Possible chez vous.</p><p class="ap-tile-text">Sur demande, tarif selon votre adresse.</p></div>
 </div>
 </div>
 </section>
 
-<section class="ap-section">
+<section class="ap-section" id="avis">
 <div class="ap-wrap ap-narrow ap-center">
 <p class="ap-rating"><span class="stars" aria-hidden="true">★★★★★</span></p>
 <h2 class="ap-h2" style="margin-bottom:20px">4,9 sur 5.<br><span>96 avis Google.</span></h2>
@@ -158,7 +196,7 @@ f"""<section class="cover">
 <div class="ap-card ap-card-dark">
 <p class="ap-tile-kicker">Dépôt-vente</p>
 <p class="ap-card-title">Le meilleur prix.</p>
-<dl><dt>Principe</dt><dd>Nous vendons votre véhicule pour vous, au prix du marché</dd><dt>Annonces, appels, visites</dt><dd>Gérés par CANACARS</dd><dt>Rémunération</dt><dd>{COMMISSION}, uniquement si vendu</dd></dl>
+<dl><dt>Principe</dt><dd>Nous vendons votre véhicule pour vous, au prix du marché</dd><dt>Annonces, appels, visites</dt><dd>Gérés par CANACARS</dd><dt>Rémunération</dt><dd>{COMMISSION}, uniquement si vendu. Frais de diffusion : {DIFFUSION}</dd></dl>
 <a class="ap-btn" href="vendre.html">Découvrir le dépôt-vente</a>
 </div>
 <div class="ap-card">
@@ -185,7 +223,7 @@ f"""<section class="cover">
 </div>
 <button class="ap-btn ap-btn-block" type="submit">Être rappelé</button>
 <p class="form-status"></p>
-<p class="ap-note">Réponse sous {DELAI_REPONSE}, sans engagement.</p>
+<p class="ap-note">Réponse sous {DELAI_REPONSE}, sans engagement. Vos données servent uniquement à traiter votre demande (<a href="confidentialite.html">confidentialité</a>).</p>
 </form>
 </div>
 </section>
@@ -195,17 +233,18 @@ f"""<section class="cover">
 <p class="ap-tile-big ap-red">25 ans.</p>
 <h2 class="ap-h2" style="margin-bottom:24px">D'expérience dans l'automobile.</h2>
 <p class="ap-lead" style="margin:0 auto 28px">CANACARS est une entreprise familiale fondée par Frédéric Canario. Chaque véhicule est choisi, contrôlé et présenté avec son historique, pour que vous achetiez ou vendiez en confiance.</p>
-<a class="ap-link" href="contact.html">Venir au show-room ›</a>
+<a class="ap-link" href="contact.html">Prendre rendez-vous ›</a>
 </div>
 </section>
 
 <section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow ap-faq">
 <h2 class="ap-h2">Questions fréquentes.</h2>
-<details><summary>Que couvre la garantie 6 mois ?</summary><p>[DÉTAIL DE LA GARANTIE] Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
+<details><summary>Que couvre la garantie 6 mois ?</summary><p>C'est une garantie assurée par notre organisme partenaire, qui s'ajoute à la garantie légale de conformité pour les véhicules de notre stock. La liste des pièces couvertes et les plafonds figurent dans les conditions de garantie, communiquées sur demande. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
 <details><summary>Dépôt-vente ou reprise : que choisir ?</summary><p>Le dépôt-vente vous rapporte généralement plus, la reprise est immédiate. Nous vous présentons les deux options lors de l'estimation.</p></details>
 <details><summary>Combien de temps dure le mandat de dépôt-vente ?</summary><p>2 mois, renouvelable si le véhicule n'est pas vendu. Vous pouvez reprendre votre véhicule à tout moment : seuls les frais de diffusion (49 €) restent dus.</p></details>
-<details><summary>Livrez-vous partout en France ?</summary><p>[ZONE ET TARIF DE LIVRAISON]</p></details>
+<details><summary>Livrez-vous le véhicule ?</summary><p>La livraison est possible sur demande. Indiquez-nous votre adresse : nous vous communiquons la faisabilité et le tarif avant tout engagement.</p></details>
+<details><summary>Que comprennent les frais de mise à la route ?</summary><p>Ils s'élèvent à {FRAIS_ROUTE} et s'ajoutent au prix affiché. Ils comprennent la garantie 6 mois et les démarches de carte grise. Le coût de la carte grise elle-même dépend de votre département et du véhicule.</p></details>
 </div>
 </section>
 """)
@@ -217,6 +256,7 @@ pages["vehicules.html"] = ("Nos véhicules d'occasion – CANACARS Villejuif",
 <p><span data-count>…</span> véhicules disponibles à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
 </section>
 <div class="container stock-layout">
+<button class="filters-toggle" type="button" aria-expanded="false" aria-controls="filters">Filtrer les véhicules</button>
 <form class="filters" id="filters" aria-label="Filtres">
 <label class="field">Marque<select name="marque"><option value="">Toutes les marques</option></select></label>
 <fieldset><legend>Budget</legend>
@@ -243,6 +283,7 @@ pages["vehicules.html"] = ("Nos véhicules d'occasion – CANACARS Villejuif",
 <label class="check"><input type="checkbox" name="type" value="stock">Stock CANACARS</label>
 <label class="check"><input type="checkbox" name="type" value="depot-vente">Dépôt-vente</label>
 </fieldset>
+<button class="btn btn-red filters-close" type="button">Voir les résultats</button>
 <button class="btn btn-outline" type="reset">Réinitialiser les filtres</button>
 </form>
 <div class="results">
@@ -278,6 +319,7 @@ f"""<div class="container" id="product">
 <div class="price-card">
 <span class="label-caps">Prix de vente</span>
 <span class="price-big" data-p="price"></span>
+<span class="p-fees">Hors frais de mise à la route : {FRAIS_ROUTE} (garantie 6 mois et démarches de carte grise comprises) et hors coût de la carte grise.</span>
 <span class="p-ref" data-p="ref"></span>
 <a class="fin-link" href="#financement" hidden>Financement possible · <u>simuler ma mensualité</u></a>
 <div class="buy-actions">
@@ -285,7 +327,7 @@ f"""<div class="container" id="product">
 <a class="btn btn-pill btn-grey" href="vendre.html#reprise">Faire estimer ma reprise</a>
 <a class="btn btn-pill btn-outline" href="{TEL}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6 6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{PHONE}</a>
 </div>
-<ul class="buy-perks"><li>Garantie 6 mois incluse<span class="perk-sub">Extension possible jusqu'à 5 ans : plus de pièces couvertes, plafond plus élevé.</span></li><li>Carte grise réalisée par nos soins</li><li>Livraison possible</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
+<ul class="buy-perks"><li>Garantie 6 mois<span class="perk-sub">Extension possible jusqu'à 5 ans : plus de pièces couvertes, plafond plus élevé.</span></li><li>Carte grise réalisée par nos soins</li><li>Livraison possible, nous consulter</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
 <a class="p-rating" href="https://www.google.com/maps/place/?q=place_id:ChIJTcWQQ6Vv5kcRaFaNtY6rihQ" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 4,9/5 · 96 avis Google</a>
 </div>
 </aside>
@@ -298,7 +340,7 @@ f"""<div class="container" id="product">
 <label class="field">Nom et prénom *<input type="text" name="nom" required autocomplete="name"></label>
 <label class="field">Téléphone *<input type="tel" name="telephone" required autocomplete="tel"></label>
 <label class="field">E-mail *<input type="email" name="email" required autocomplete="email"></label>
-<label class="field">Disponibilités (facultatif)<input type="text" name="disponibilites" placeholder="Ex. samedi matin"></label>
+<label class="field">Disponibilités (facultatif)<input type="text" name="disponibilites" placeholder="Ex. mardi après-midi"></label>
 <label class="field">Message (facultatif)<textarea name="message" rows="3" placeholder="Reprise de votre véhicule, questions…"></textarea></label>
 {CONSENT}
 <button class="btn btn-red btn-block" type="submit">Demander un essai</button>
@@ -344,9 +386,9 @@ f"""<div class="container" id="product">
 <h2 class="light-title">Questions fréquentes</h2>
 <details><summary data-p="faq-dispo">Ce véhicule est-il toujours disponible ?</summary><p>Oui, tant que l'annonce est en ligne : elle est retirée dès la vente. Appelez-nous au {PHONE} ou demandez un essai ci-dessus pour le réserver.</p></details>
 <details><summary>Puis-je l'essayer avant d'acheter ?</summary><p>Oui, sur rendez-vous à Villejuif (94). Prévoyez votre permis de conduire.</p></details>
-<details><summary>Quelle garantie est incluse ?</summary><p>Tous nos véhicules sont vendus avec une garantie de 6 mois, incluse dans le prix affiché. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
+<details><summary>Quelle garantie est incluse ?</summary><p>Tous nos véhicules sont vendus avec une garantie de 6 mois, comprise dans les frais de mise à la route ({FRAIS_ROUTE}). Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
 <details><summary>Reprenez-vous mon véhicule actuel ?</summary><p>Oui. Nous l'estimons gratuitement et déduisons la reprise du prix d'achat. Vous pouvez aussi nous le confier en dépôt-vente.</p></details>
-<details><summary>Vous occupez-vous de la carte grise et de la livraison ?</summary><p>Oui, nous réalisons la carte grise à votre nom et pouvons livrer le véhicule chez vous.</p></details>
+<details><summary>Vous occupez-vous de la carte grise et de la livraison ?</summary><p>Oui, nous réalisons la carte grise à votre nom. La livraison est possible sur demande, tarif selon votre adresse.</p></details>
 </div></section>
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Galerie photos">
 <button class="lb-close" type="button" aria-label="Fermer">×</button>
@@ -377,7 +419,7 @@ f"""<div>
 <div class="ap-tile"><p class="ap-tile-kicker">Diffusion</p><p class="ap-tile-mid">La Centrale et notre site.</p><p class="ap-tile-text">Photos soignées, annonce rédigée par nos soins.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Acheteurs</p><p class="ap-tile-mid">Appels, visites, essais.</p><p class="ap-tile-text">Nous gérons tout, sur notre parc de Villejuif.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Démarches</p><p class="ap-tile-mid">Carte grise et cession.</p><p class="ap-tile-text">Les papiers sont faits pour vous.</p></div>
-<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Rémunération</p><p class="ap-tile-mid">Uniquement si vendu.</p><p class="ap-tile-text">Commission de {COMMISSION}. Pas de vente, pas de commission.</p></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Rémunération</p><p class="ap-tile-mid">Uniquement si vendu.</p><p class="ap-tile-text">Commission de {COMMISSION}. Pas de vente, pas de commission. Frais de diffusion : {DIFFUSION}.</p></div>
 </div>
 </div>
 </section>
@@ -457,7 +499,7 @@ f"""<div>
 <section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow ap-faq">
 <h2 class="ap-h2">Questions fréquentes.</h2>
-<details><summary>Combien coûte le dépôt-vente ?</summary><p>Notre commission est de 990 € pour un prix de vente inférieur à 25 000 €, et de 1 500 € au-delà. Elle n'est due qu'en cas de vente.</p></details>
+<details><summary>Combien coûte le dépôt-vente ?</summary><p>Notre commission est de 990 € pour un prix de vente inférieur à 25 000 €, et de 1 500 € au-delà. Elle n'est due qu'en cas de vente. Les frais de diffusion de l'annonce s'élèvent à {DIFFUSION}.</p></details>
 <details><summary>Combien de temps dure le mandat ?</summary><p>Le mandat est signé pour 2 mois, renouvelable si le véhicule n'est pas vendu.</p></details>
 <details><summary>Qui assure le véhicule pendant le dépôt ?</summary><p>Vous conservez votre assurance jusqu'à la vente. Le véhicule est stationné sur notre parc de Villejuif pendant toute la durée du dépôt.</p></details>
 <details><summary>Puis-je reprendre mon véhicule en cours de mandat ?</summary><p>Oui, à tout moment. Seuls les frais de diffusion de l'annonce, 49 € pour 2 mois, restent à votre charge.</p></details>
@@ -487,7 +529,7 @@ f"""<section class="ap-page-head">
 <div><p class="ap-tile-kicker">Téléphone</p><p class="ap-card-title"><a href="{TEL}" style="color:inherit;text-decoration:none">{PHONE}</a></p></div>
 <div class="ap-contact-grid">
 <div><p class="ap-tile-kicker">E-mail</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
-<div><p class="ap-tile-kicker">Show-room</p><p>{ADDRESS}</p></div>
+<div><p class="ap-tile-kicker">Où voir les véhicules</p><p>Parc de {PARC}<br><span class="ap-dim">Siège social : {ADDRESS} (pas de véhicules sur place)</span></p></div>
 <div><p class="ap-tile-kicker">Horaires</p><p>Lundi – vendredi : {HOURS_WEEK}<br>Samedi : {HOURS_SAT}<br><span class="ap-dim">Dimanche : Fermé</span></p></div>
 </div>
 </div>
@@ -497,12 +539,12 @@ f"""<section class="ap-page-head">
 # ---------------------------------------------------------------- LÉGAL
 pages["mentions-legales.html"] = ("Mentions légales – CANACARS", "Mentions légales du site CANACARS.",
 f"""<div class="legal">
-<div><h1>Mentions légales</h1><p class="muted" style="margin-top:8px">Dernière mise à jour : [DATE]</p></div>
-<section><h2>Éditeur du site</h2><p>CANACARS, société par actions simplifiée unipersonnelle (SASU) au capital de [CAPITAL] €<br>Siège social : 15 rue des Halles, 75001 Paris<br>SIREN 898 738 570 – RCS Paris<br>N° TVA intracommunautaire : [N° TVA]<br>Show-room : {ADDRESS}<br>Téléphone : {PHONE} – E-mail : {EMAIL}</p></section>
+<div><h1>Mentions légales</h1><p class="muted" style="margin-top:8px">Dernière mise à jour : {MAJ_LEGALE}</p></div>
+<section><h2>Éditeur du site</h2><p>CANACARS, société par actions simplifiée unipersonnelle (SASU) au capital de 5 000 €<br>Siège social : 15 rue des Halles, 75001 Paris<br>SIREN 898 738 570 – RCS Paris<br>N° TVA intracommunautaire : FR36898738570<br>Parc automobile : {PARC}<br>Téléphone : {PHONE} – E-mail : {EMAIL}</p></section>
 <section><h2>Directeur de la publication</h2><p>Frédéric Canario, en qualité de représentant légal de CANACARS.</p></section>
 <section><h2>Hébergement</h2><p>Site hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Formulaires traités par Formspree, Inc. (formspree.io), États-Unis.</p></section>
-<section><h2>Annonces et prix</h2><p>Les annonces sont publiées à titre informatif et sous réserve de disponibilité. Les prix sont indiqués toutes taxes comprises, hors frais d'immatriculation sauf mention contraire. Seul le bon de commande signé fait foi. Les photos sont non contractuelles.</p></section>
-<section><h2>Médiation de la consommation</h2><p>Conformément aux articles L.612-1 et suivants du Code de la consommation, le client peut recourir gratuitement au médiateur suivant : [NOM DU MÉDIATEUR, ADRESSE, SITE].</p></section>
+<section><h2>Annonces et prix</h2><p>Les annonces sont publiées à titre informatif et sous réserve de disponibilité. Les prix sont indiqués toutes taxes comprises, hors frais de mise à la route ({FRAIS_ROUTE}) et hors coût de la carte grise, sauf mention contraire. Seul le bon de commande signé fait foi. Les photos sont non contractuelles.</p></section>
+<section><h2>Médiation de la consommation</h2><p>Conformément aux articles L.612-1 et suivants du Code de la consommation, le client peut recourir gratuitement à un médiateur de la consommation après une réclamation écrite restée sans solution. Ses coordonnées sont communiquées sur simple demande à {EMAIL}.</p></section>
 <section><h2>Propriété intellectuelle</h2><p>L'ensemble des contenus du site (textes, photos, logo, mise en page) est la propriété de CANACARS, sauf mention contraire. Toute reproduction sans autorisation écrite est interdite.</p></section>
 <section><h2>Données personnelles</h2><p>Le traitement des données collectées via les formulaires est décrit dans notre <a href="confidentialite.html">politique de confidentialité</a>.</p></section>
 </div>
@@ -510,12 +552,12 @@ f"""<div class="legal">
 
 pages["confidentialite.html"] = ("Politique de confidentialité – CANACARS", "Politique de confidentialité et traitement des données personnelles du site CANACARS.",
 f"""<div class="legal">
-<div><h1>Politique de confidentialité</h1><p class="muted" style="margin-top:8px">Dernière mise à jour : [DATE]</p></div>
+<div><h1>Politique de confidentialité</h1><p class="muted" style="margin-top:8px">Dernière mise à jour : {MAJ_LEGALE}</p></div>
 <section><h2>Responsable du traitement</h2><p>CANACARS, SASU, 15 rue des Halles, 75001 Paris, SIREN 898 738 570. Contact : {EMAIL}.</p></section>
-<section><h2>Données collectées</h2><p>Via les formulaires de demande de dépôt-vente et de demande d'essai : nom, prénom, téléphone, e-mail, informations sur votre véhicule (plaque, modèle, année, kilométrage) et le contenu de votre message.</p></section>
+<section><h2>Données collectées</h2><p>Via les formulaires de demande de dépôt-vente et de demande d'essai : nom, prénom, téléphone, e-mail, informations sur votre véhicule (plaque, modèle, année, kilométrage) les photos que vous joignez et le contenu de votre message.</p></section>
 <section><h2>Finalités et base légale</h2><ul><li>Répondre à vos demandes et établir une estimation : mesures précontractuelles prises à votre demande.</li><li>Gérer la vente, le dépôt-vente ou la reprise : exécution du contrat.</li><li>Respecter nos obligations comptables et réglementaires : obligation légale.</li></ul></section>
 <section><h2>Durée de conservation</h2><p>Demandes sans suite : 3 ans à compter du dernier contact. Clients : durée de la relation commerciale, puis durées légales de conservation (10 ans pour les pièces comptables).</p></section>
-<section><h2>Destinataires et hébergement</h2><p>Vos données sont destinées à CANACARS et, si nécessaire, à ses prestataires techniques : GitHub, Inc. (hébergement du site) et Formspree, Inc. (transmission des formulaires par e-mail), situés aux États-Unis. Ces transferts sont encadrés par [GARANTIES APPLICABLES]. Vos données ne sont jamais vendues.</p></section>
+<section><h2>Destinataires et hébergement</h2><p>Vos données sont destinées à CANACARS et, si nécessaire, à ses prestataires techniques : GitHub, Inc. (hébergement du site) et Formspree, Inc. (transmission des formulaires par e-mail), situés aux États-Unis, ainsi que Supabase (stockage des annonces et des photos envoyées, hébergement en Europe). Les transferts hors Union européenne sont encadrés par les mécanismes prévus aux articles 44 et suivants du RGPD. Vos données ne sont jamais vendues.</p></section>
 <section><h2>Vos droits</h2><p>Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité de vos données. Pour les exercer : {EMAIL}. Vous pouvez aussi adresser une réclamation à la CNIL (cnil.fr).</p></section>
 <section><h2>Cookies</h2><p>Le site n'utilise ni outil de mesure d'audience ni cookie publicitaire. Seules des ressources techniques nécessaires à son fonctionnement sont chargées (polices Google Fonts).</p></section>
 </div>
@@ -529,10 +571,106 @@ pages["404.html"] = ("Page introuvable – CANACARS", "Page introuvable.",
 </section>
 """)
 
+# ---------------------------------------------------------------- PAGES LOCALES (dépôt-vente)
+def page_locale(slug, lieu, dans, intro, blocs, faq):
+    tuiles = "\n".join(f'<div class="ap-tile"><p class="ap-tile-kicker">{k}</p><h3 class="ap-tile-mid">{t}</h3><p class="ap-tile-text">{x}</p></div>' for k, t, x in blocs)
+    questions = "\n".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
+    pages[slug] = (f"Dépôt-vente voiture {lieu} – CANACARS",
+f"Vendre sa voiture {dans} sans s'en occuper : estimation gratuite, annonces, visites et papiers gérés par CANACARS. Commission uniquement si vendu.",
+f"""<section class="ap-hero">
+<p class="ap-eyebrow">Dépôt-vente automobile</p>
+<h1>Vendre sa voiture<br><span>{dans}.</span></h1>
+<p class="ap-lead">{intro}</p>
+<div class="ap-ctas"><a class="ap-btn" href="#estimation">Demander une estimation</a><a class="ap-link" href="{TEL}">{PHONE}</a></div>
+</section>
+
+<section class="ap-section ap-grey">
+<div class="ap-wrap">
+<h2 class="ap-h2">Ce que nous faisons.<br><span>Du premier appel au virement.</span></h2>
+<div class="ap-bento">
+{tuiles}
+</div>
+</div>
+</section>
+
+<section class="ap-section">
+<div class="ap-wrap ap-narrow ap-center">
+<h2 class="ap-h2" style="margin-bottom:24px">Des conditions claires.</h2>
+<p class="ap-lead" style="margin:0 auto 28px">Commission de {COMMISSION}, due uniquement si le véhicule est vendu. Frais de diffusion de l'annonce : {DIFFUSION}. Mandat de 2 mois, renouvelable.</p>
+<a class="ap-link" href="vendre.html">Comparer dépôt-vente et reprise immédiate ›</a>
+</div>
+</section>
+
+<section class="ap-section ap-grey" id="estimation">
+<div class="ap-wrap ap-narrow">
+<h2 class="ap-h2">Votre estimation.<br><span>Gratuite et sans engagement.</span></h2>
+<form class="ap-form ap-form-inline" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande d'estimation">
+<input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
+<input type="hidden" name="origine" value="Page dépôt-vente {lieu}">
+{HONEYPOT}
+<div class="ap-grid ap-grid-3">
+<label class="ap-field"><span>Marque et modèle</span><input type="text" name="modele" required autocomplete="off"></label>
+<label class="ap-field"><span>Kilométrage</span><input type="text" name="kilometrage" inputmode="numeric" required></label>
+<label class="ap-field"><span>Téléphone</span><input type="tel" name="telephone" required autocomplete="tel"></label>
+</div>
+<button class="ap-btn ap-btn-block" type="submit">Être rappelé</button>
+<p class="form-status"></p>
+<p class="ap-note">Réponse sous {DELAI_REPONSE}, sans engagement. Vos données servent uniquement à traiter votre demande (<a href="confidentialite.html">confidentialité</a>).</p>
+</form>
+</div>
+</section>
+
+<section class="ap-section">
+<div class="ap-wrap ap-narrow ap-faq">
+<h2 class="ap-h2">Questions fréquentes.</h2>
+{questions}
+</div>
+</section>
+""")
+
+
+page_locale("depot-vente-voiture-paris.html", "Paris", "à Paris",
+"Pas de place pour recevoir des acheteurs, pas de temps pour les appels ? Votre voiture quitte la rue ou le parking : nous la présentons et la vendons depuis notre parc de Villejuif, aux portes de Paris.",
+[("Visites", "Plus d'inconnus en bas de chez vous.", "Les acheteurs sont reçus sur notre parc, sur rendez-vous. Vous n'avez ni visite ni essai à organiser."),
+ ("Stationnement", "Une place libérée.", "Votre véhicule reste sur notre parc pendant toute la durée du mandat."),
+ ("Annonce", "La Centrale et notre site.", "Photos, rédaction et réponses aux appels sont assurées par nos soins."),
+ ("Paiement", "Virement instantané.", "Vous recevez le prix convenu le jour de la vente. Nous préparons les papiers de cession.")],
+[("Où déposer ma voiture depuis Paris ?", "Sur notre parc de Villejuif (94), sur rendez-vous. La ville est au sud de Paris et desservie par les lignes 7 et 14 du métro, pratiques pour rentrer après le dépôt."),
+ ("Dois-je garder mon assurance ?", "Oui, vous conservez votre assurance jusqu'à la vente."),
+ ("Et si je veux vendre tout de suite ?", "Nous pouvons aussi racheter votre véhicule : le prix est plus bas qu'en dépôt-vente, mais la vente est immédiate.")])
+
+page_locale("depot-vente-voiture-val-de-marne.html", "Val-de-Marne (94)", "dans le Val-de-Marne",
+"CANACARS est implanté à Villejuif. Que vous habitiez Vitry, Créteil, Ivry, L'Haÿ-les-Roses ou Thiais, vous déposez votre voiture près de chez vous et nous nous chargeons de la vendre.",
+[("Proximité", "Un parc à Villejuif.", "Vous rencontrez directement la personne qui s'occupe de votre véhicule, sur rendez-vous."),
+ ("Prix", "Fixé ensemble.", "Nous partons des annonces comparables, de l'historique et de l'état réel de votre voiture."),
+ ("Acheteurs", "Appels, visites, essais.", "Nous répondons, filtrons les demandes et accompagnons chaque essai."),
+ ("Démarches", "Cession et carte grise.", "Nous préparons les documents. Vous êtes payé par virement instantané le jour de la vente.")],
+[("Quels documents prévoir pour le dépôt ?", "La carte grise, un contrôle technique de moins de 6 mois, le carnet d'entretien et les factures, une pièce d'identité et le double des clés."),
+ ("Puis-je reprendre ma voiture avant la vente ?", "Oui, à tout moment. Seuls les frais de diffusion de l'annonce restent à votre charge."),
+ ("Acceptez-vous tous les véhicules ?", "Nous étudions chaque demande selon le modèle, le kilométrage et l'état. Envoyez-nous ces informations : nous vous répondons sous 24 h ouvrées.")])
+
+page_locale("depot-vente-voiture-essonne.html", "Essonne (91)", "en Essonne",
+"Depuis Athis-Mons, Massy, Savigny-sur-Orge, Évry ou Corbeil, confiez-nous votre voiture : un seul déplacement pour le dépôt, puis nous gérons la vente jusqu'au paiement.",
+[("Avant de venir", "Une estimation à distance.", "Décrivez votre véhicule en ligne et joignez vos photos : vous connaissez notre prix conseillé avant de vous déplacer."),
+ ("Dépôt", "Un seul rendez-vous.", "Mandat, photos et dépôt du véhicule sont regroupés sur notre parc de Villejuif."),
+ ("Vente", "Nous gérons tout.", "Annonces, appels, visites et essais : vous n'avez pas à revenir pour chaque acheteur."),
+ ("Paiement", "Le jour de la vente.", "Vous recevez le prix convenu par virement instantané.")],
+[("Comment obtenir une estimation sans me déplacer ?", 'Remplissez notre <a href="vendre.html#estimation">formulaire détaillé</a> avec le modèle, la finition, le kilométrage et quelques photos. Nous vous répondons sous 24 h ouvrées.'),
+ ("Combien de temps dure le mandat ?", "2 mois, renouvelable si le véhicule n'est pas vendu."),
+ ("Dépôt-vente ou reprise ?", "Le dépôt-vente vous rapporte généralement plus. La reprise est immédiate, à un prix plus bas.")])
+
 for name, (title, desc, body) in pages.items():
-    html = head(title, desc) + header(name) + body + FOOTER
+    html = head(name, title, desc) + header(name) + body + FOOTER
+    if name == "vehicule.html":
+        html = html.replace('<a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a>', '<a class="call-bar-main" href="#demande">Demander un essai</a>')
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = html.replace('href="style.css?v=27"', 'href="/style.css"').replace('src="main.js"', 'src="/main.js"').replace('src="forms.js"', 'src="/forms.js"').replace('href="favicon.svg"', 'href="/favicon.svg"')
+        html = re.sub(r'(href|src)="(?!https?:|/|#|tel:|mailto:)', r'\1="/', html)
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)
+
+# ---------------------------------------------------------------- PLAN DU SITE
+urls = [n for n in pages if n not in ("404.html", "vehicule.html", "mentions-legales.html", "confidentialite.html")]
+(OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"<url><loc>{SITE}{'' if n == 'index.html' else n}</loc></url>\n" for n in urls) + "</urlset>\n", encoding="utf-8")
+print("écrit sitemap.xml")

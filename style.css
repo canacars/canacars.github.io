@@ -411,8 +411,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 }
 
 /* ---------- ACCUEIL : grande couverture plein écran ---------- */
-.cover { position: relative; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); padding: 96px 24px;
-  background: linear-gradient(rgba(11,11,12,.62), rgba(11,11,12,.72)), url("images/hero.jpg") center / cover no-repeat, radial-gradient(ellipse at 50% 30%, #2A2A2E 0%, #0B0B0C 70%); }
+.cover { position: relative; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); padding: 96px 24px; background: #0B0B0C; }
 .cover-inner { max-width: 1200px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .cover h1 { font-size: clamp(32px, 4.6vw, 68px); font-weight: 300; line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; }
 .cover-lead { font-size: clamp(15px, 1.3vw, 18px); font-weight: 300; color: #E4E4E7; max-width: 720px; margin: 0; }
@@ -582,7 +581,7 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .ap-section .cars-grid-4 { gap: 24px; }
 
 /* Stock : filtres */
-.apple .stock-layout { padding-top: 0; }
+.apple .stock-layout { padding: 0 24px 96px; }
 .apple .filters { background: #F5F5F7; border-radius: 22px; padding: 28px 24px; align-self: flex-start; }
 .apple .filters legend, .apple .filters .field { font-size: 13px; font-weight: 600; color: #1D1D1F; }
 .apple .field input, .apple .field select, .apple .field textarea, .apple .results-bar select { border-radius: 12px; border-color: #D2D2D7; font-size: 16px; padding: 12px 14px; }
@@ -740,3 +739,49 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .fin-warn{font-size:14px;font-weight:600;margin-top:6px}
 @media (max-width:720px){.fin-box{grid-template-columns:1fr;padding:16px}}
 .fin-detail .fin-note{grid-column:1/-1;color:#999;font-size:12px;margin-top:4px}
+
+/* ---------- Accueil : texte à gauche, véhicule à droite ---------- */
+.apple .cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: stretch; text-align: left; padding: 0; min-height: min(760px, calc(100svh - 78px)); overflow: hidden; }
+.apple .cover-inner { align-items: flex-start; justify-content: center; padding: 64px 0 64px max(28px, calc((100vw - 1240px) / 2)); position: relative; z-index: 1; }
+.apple .cover h1 { font-size: clamp(38px, 4.7vw, 68px); }
+.apple .cover-actions { justify-content: flex-start; }
+.cover-photo { position: relative; min-height: 0; }
+.cover-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88% 60%; }
+.cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0B0B0C 0%, rgba(11,11,12,.35) 22%, rgba(11,11,12,0) 45%); }
+.cover-rating { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.9); font-size: 15px; font-weight: 500; text-decoration: none; }
+.cover-rating:hover { color: var(--white); text-decoration: underline; }
+@media (max-width: 860px) {
+  .apple .cover { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .apple .cover-inner { padding: 44px 24px 32px; gap: 20px; }
+  .apple .cover-actions { width: 100%; }
+  .cover-photo { aspect-ratio: 4 / 3; }
+  .cover-photo::after { background: linear-gradient(180deg, #0B0B0C 0%, rgba(11,11,12,0) 28%); }
+}
+
+/* Badges : dans le texte, plus sur la photo (ils masquaient le logo) */
+.car-info .badge, .status-row .badge { position: static; align-self: flex-start; }
+.car-info .badge { font-size: 12px; }
+.status-row .badge { align-self: center; padding: 8px 14px; }
+.p-fees { display: block; font-size: 13px; line-height: 1.45; color: #6E6E73; }
+
+/* Filtres repliés sur mobile */
+.filters-toggle, .apple .filters-close { display: none; }
+@media (max-width: 860px) {
+  .filters-toggle { display: block; width: 100%; font: inherit; font-size: 17px; font-weight: 500; min-height: 52px; color: #1D1D1F; background: #F5F5F7; border: 1px solid #D2D2D7; border-radius: 980px; cursor: pointer; }
+  .apple .stock-layout { gap: 24px; }
+  .ap-page-head { padding-top: 48px !important; padding-bottom: 32px !important; }
+  .apple .filters { display: none; }
+  .apple .filters.open { display: flex; }
+  .apple .filters-close { display: inline-flex; }
+}
+
+/* Barre d'appel fixe sur mobile */
+.call-bar { display: none; }
+@media (max-width: 720px) {
+  .call-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-top: 1px solid #E5E5EA; }
+  .call-bar a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 980px; font-size: 16px; font-weight: 500; text-decoration: none; }
+  .call-bar-tel { color: #1D1D1F; border: 1px solid #D2D2D7; background: var(--white); }
+  .call-bar-main { flex: 1.5 !important; color: var(--white); background: var(--red); }
+  .call-bar a.call-bar-main:hover { color: var(--white); }
+  body { padding-bottom: 72px; }
+}

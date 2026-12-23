@@ -53,8 +53,11 @@ CSP stricte en `<meta>` sur chaque page : `script-src 'self'` → aucun `<script
 
 ## Déploiement
 
-GitHub Pages, à chaque push sur `main`. Adresse provisoire : https://canacars.github.io/. Domaine final prévu : canacars-automobiles.fr (actuellement chez Tech3h) → fichier `CNAME` à ajouter le moment venu.
+GitHub Pages, à chaque push sur `main`. Domaine : https://canacars-automobiles.fr/ (fichier `CNAME`). Cocher « Enforce HTTPS » dans Settings › Pages dès que le certificat est émis.
+
+Ne jamais modifier les pages HTML à la main : changer `outils/build_pages.py`, puis le relancer. Il génère aussi `sitemap.xml` et les pages locales de dépôt-vente (Paris, Val-de-Marne, Essonne). À chaque modification de `style.css`, `main.js`, `config.js` ou `forms.js`, augmenter le numéro de version correspondant en tête du script.
 
 ## À compléter
 
-Les textes entre crochets `[...]` : téléphone, adresse du show-room, horaires, commission du dépôt-vente, délais, détail de la garantie, durée du mandat, capital, n° TVA, médiateur de la consommation.
+- `mentions-legales.html` : nom et coordonnées du médiateur de la consommation (adhésion à confirmer).
+- `config.js` : n° ORIAS (intermédiaire en crédit).

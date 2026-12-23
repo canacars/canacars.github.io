@@ -6,12 +6,21 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.supabase.co; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
 <title>Nos véhicules d'occasion – CANACARS Villejuif</title>
 <meta name="description" content="Tous les véhicules d'occasion disponibles chez CANACARS à Villejuif : citadines, compactes, SUV et familiales, garantis 6 mois.">
+<link rel="canonical" href="https://canacars-automobiles.fr/vehicules.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CANACARS">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Nos véhicules d'occasion – CANACARS Villejuif">
+<meta property="og:description" content="Tous les véhicules d'occasion disponibles chez CANACARS à Villejuif : citadines, compactes, SUV et familiales, garantis 6 mois.">
+<meta property="og:url" content="https://canacars-automobiles.fr/vehicules.html">
+<meta property="og:image" content="https://canacars-automobiles.fr/images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27">
+<link rel="stylesheet" href="style.css?v=28">
 </head>
 <body class="apple">
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -37,6 +46,7 @@
 <p><span data-count>…</span> véhicules disponibles à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
 </section>
 <div class="container stock-layout">
+<button class="filters-toggle" type="button" aria-expanded="false" aria-controls="filters">Filtrer les véhicules</button>
 <form class="filters" id="filters" aria-label="Filtres">
 <label class="field">Marque<select name="marque"><option value="">Toutes les marques</option></select></label>
 <fieldset><legend>Budget</legend>
@@ -63,6 +73,7 @@
 <label class="check"><input type="checkbox" name="type" value="stock">Stock CANACARS</label>
 <label class="check"><input type="checkbox" name="type" value="depot-vente">Dépôt-vente</label>
 </fieldset>
+<button class="btn btn-red filters-close" type="button">Voir les résultats</button>
 <button class="btn btn-outline" type="reset">Réinitialiser les filtres</button>
 </form>
 <div class="results">
@@ -81,9 +92,9 @@
 <p>Véhicules d'occasion, dépôt-vente et reprise à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
 </div>
 <div class="footer-col">
-<span class="title">Show-room</span>
-<span>15 rue des Halles, 75001 Paris</span>
-<span>06 95 96 76 86</span>
+<span class="title">Contact</span>
+<span>Parc : Villejuif (94), sur rendez-vous</span>
+<a href="tel:+33695967686">06 95 96 76 86</a>
 <a href="mailto:canacars.contact@gmail.com">canacars.contact@gmail.com</a>
 </div>
 <nav class="footer-col" aria-label="Liens du site">
@@ -91,14 +102,18 @@
 <a href="vehicules.html">Nos véhicules</a>
 <a href="vendre.html">Dépôt-vente et reprise</a>
 <a href="contact.html">Contact</a>
+<a href="depot-vente-voiture-paris.html">Dépôt-vente Paris</a>
+<a href="depot-vente-voiture-val-de-marne.html">Dépôt-vente Val-de-Marne</a>
+<a href="depot-vente-voiture-essonne.html">Dépôt-vente Essonne</a>
 <a href="mentions-legales.html">Mentions légales</a>
 <a href="confidentialite.html">Confidentialité</a>
 </nav>
 </div>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
-<script src="config.js?v=8"></script>
-<script src="main.js?v=28"></script>
+<div class="call-bar"><a class="call-bar-tel" href="tel:+33695967686">Appeler</a><a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a></div>
+<script src="config.js?v=9"></script>
+<script src="main.js?v=29"></script>
 <script src="forms.js?v=9"></script>
 </body>
 </html>

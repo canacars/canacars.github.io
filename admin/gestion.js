@@ -1159,6 +1159,16 @@
     });
     d.showModal();
   }
+  /* Garantie 6 mois : non applicable au-delà de 20 ans (même règle que main.js, côté site) */
+  function garantieOk(m, an) {
+    var limit = new Date(); limit.setFullYear(limit.getFullYear() - 20);
+    var iso = String(m.date_mec || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    var fr = String(an.mise_en_circulation || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    var d = iso ? new Date(+iso[1], iso[2] - 1, +iso[3]) : fr ? new Date(+fr[3], fr[2] - 1, +fr[1]) : null;
+    if (d) return d >= limit;
+    var y = parseInt(m.annee || an.annee, 10);
+    return !y || y >= limit.getFullYear();
+  }
   function parebriseHTML(m) {
     var an = annoncesCache.filter(function (v) { return v.id === m.annonce_id; })[0] || {};
     var h = an.historique || {};
@@ -1172,6 +1182,7 @@
     var crit = an.critair || '';
     var critN = /vert|électrique/i.test(crit) ? '0' : (crit.match(/[1-5]/) || [''])[0];
     var perks = ['Garantie 6 mois incluse', 'Reprise de votre véhicule', 'Carte grise faite pour vous', 'Historique et entretien sur demande'];
+    if (!garantieOk(m, an)) perks.shift();
     return '<article class="pbx">' +
       '<header class="pbx-head">' + LOGO + '<div class="pbx-tag">Véhicule d’occasion sélectionné</div></header>' +
       '<div class="pbx-main">' +

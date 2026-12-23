@@ -128,7 +128,15 @@
   if (latest) {
     loadVehicles().then(function (list) {
       // Section titrée « Garantis 6 mois » : véhicules garantis uniquement
-      renderGrid(latest, list.filter(function (v) { return v.garantie; }).slice(0, 6));
+      renderGrid(latest, list.filter(function (v) { return v.garantie; }).slice(0, 12));
+      // Toujours des lignes complètes : 2 lignes sur grand écran, 6 véhicules sur mobile et tablette
+      function fullRows() {
+        var cols = getComputedStyle(latest).gridTemplateColumns.split(' ').length;
+        var n = cols > 2 ? cols * 2 : 6;
+        latest.querySelectorAll('.car-card').forEach(function (c, i) { c.style.display = i < n ? '' : 'none'; });
+      }
+      fullRows();
+      window.addEventListener('resize', fullRows);
       var brandSelect = document.getElementById('qs-marque');
       if (brandSelect) fillBrands(brandSelect, list);
     }).catch(function () { latest.textContent = ''; });

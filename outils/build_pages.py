@@ -8,8 +8,7 @@ TEL = "tel:+33695967686"
 WHATSAPP = "https://wa.me/33695967686"
 EMAIL = "canacars.contact@gmail.com"
 ADDRESS = "15 rue des Halles, 75001 Paris"
-HOURS_WEEK = "9h – 12h et 14h – 18h"
-HOURS_SAT = "sur rendez-vous"
+HOURS_WEEK = "10h – 12h et 14h – 18h"   # identiques à la fiche Google
 SITE = "https://canacars-automobiles.fr/"
 PARC = "Villejuif (94), sur rendez-vous"
 DIFFUSION = "49 € pour 2 mois"
@@ -532,7 +531,7 @@ f"""<section class="ap-page-head">
 <div class="ap-contact-grid">
 <div><p class="ap-tile-kicker">E-mail</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><p class="ap-tile-kicker">Où voir les véhicules</p><p>Parc de {PARC}<br><span class="ap-dim">Siège social : {ADDRESS} (pas de véhicules sur place)</span></p></div>
-<div><p class="ap-tile-kicker">Horaires</p><p>Lundi – vendredi : {HOURS_WEEK}<br>Samedi : {HOURS_SAT}<br><span class="ap-dim">Dimanche : Fermé</span></p></div>
+<div><p class="ap-tile-kicker">Horaires</p><p>Lundi – samedi : {HOURS_WEEK}<br><span class="ap-dim">Dimanche : Fermé</span></p></div>
 </div>
 </div>
 </div>

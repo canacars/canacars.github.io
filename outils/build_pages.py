@@ -8,13 +8,12 @@ TEL = "tel:+33695967686"
 EMAIL = "canacars.contact@gmail.com"
 ADDRESS = "15 rue des Halles, 75001 Paris"
 HOURS_WEEK = "9h – 12h et 14h – 18h"
-HOURS_SAT = "Fermé"
+HOURS_SAT = "sur rendez-vous"
 SITE = "https://canacars-automobiles.fr/"
 PARC = "Villejuif (94), sur rendez-vous"
-FRAIS_ROUTE = "389 €"   # frais de mise à la route : garantie 6 mois + démarches de carte grise
 DIFFUSION = "49 € pour 2 mois"
 MAJ_LEGALE = "23 décembre 2026"
-V_CSS, V_CONFIG, V_MAIN, V_FORMS = 29, 9, 29, 9   # à augmenter à chaque modification du fichier
+V_CSS, V_CONFIG, V_MAIN, V_FORMS = 29, 9, 30, 9   # à augmenter à chaque modification du fichier
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
 DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
@@ -163,7 +162,7 @@ f"""<section class="cover">
 <div class="ap-wrap">
 <h2 class="ap-h2">Acheter chez CANACARS.<br><span>En toute confiance.</span></h2>
 <div class="ap-bento">
-<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Garantie</p><p class="ap-tile-big">6 mois.</p><p class="ap-tile-text">Sur chacun de nos véhicules, comprise dans les frais de mise à la route. Extension possible jusqu'à 5 ans.</p></div>
+<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Garantie</p><p class="ap-tile-big">6 mois.</p><p class="ap-tile-text">Sur nos véhicules de moins de 20 ans. Extension possible jusqu'à 5 ans.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Historique</p><p class="ap-tile-mid">Transparent.</p><p class="ap-tile-text">Entretien, contrôle technique et kilométrage communiqués.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Carte grise</p><p class="ap-tile-mid">Faite pour vous.</p><p class="ap-tile-text">Nous réalisons l'immatriculation à votre nom.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Reprise</p><p class="ap-tile-mid">Votre ancienne voiture.</p><p class="ap-tile-text">Estimée gratuitement et déduite de votre achat.</p></div>
@@ -240,11 +239,10 @@ f"""<section class="cover">
 <section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow ap-faq">
 <h2 class="ap-h2">Questions fréquentes.</h2>
-<details><summary>Que couvre la garantie 6 mois ?</summary><p>C'est une garantie assurée par notre organisme partenaire, qui s'ajoute à la garantie légale de conformité pour les véhicules de notre stock. La liste des pièces couvertes et les plafonds figurent dans les conditions de garantie, communiquées sur demande. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
+<details><summary>Que couvre la garantie 6 mois ?</summary><p>Elle concerne nos véhicules de moins de 20 ans. C'est une garantie assurée par notre organisme partenaire, qui s'ajoute à la garantie légale de conformité pour les véhicules de notre stock. La liste des pièces couvertes et les plafonds figurent dans les conditions de garantie, communiquées sur demande. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
 <details><summary>Dépôt-vente ou reprise : que choisir ?</summary><p>Le dépôt-vente vous rapporte généralement plus, la reprise est immédiate. Nous vous présentons les deux options lors de l'estimation.</p></details>
 <details><summary>Combien de temps dure le mandat de dépôt-vente ?</summary><p>2 mois, renouvelable si le véhicule n'est pas vendu. Vous pouvez reprendre votre véhicule à tout moment : seuls les frais de diffusion (49 €) restent dus.</p></details>
 <details><summary>Livrez-vous le véhicule ?</summary><p>La livraison est possible sur demande. Indiquez-nous votre adresse : nous vous communiquons la faisabilité et le tarif avant tout engagement.</p></details>
-<details><summary>Que comprennent les frais de mise à la route ?</summary><p>Ils s'élèvent à {FRAIS_ROUTE} et s'ajoutent au prix affiché. Ils comprennent la garantie 6 mois et les démarches de carte grise. Le coût de la carte grise elle-même dépend de votre département et du véhicule.</p></details>
 </div>
 </section>
 """)
@@ -319,7 +317,7 @@ f"""<div class="container" id="product">
 <div class="price-card">
 <span class="label-caps">Prix de vente</span>
 <span class="price-big" data-p="price"></span>
-<span class="p-fees">Hors frais de mise à la route : {FRAIS_ROUTE} (garantie 6 mois et démarches de carte grise comprises) et hors coût de la carte grise.</span>
+<span class="p-fees">Hors frais de mise à la route et coût de la carte grise.</span>
 <span class="p-ref" data-p="ref"></span>
 <a class="fin-link" href="#financement" hidden>Financement possible · <u>simuler ma mensualité</u></a>
 <div class="buy-actions">
@@ -327,7 +325,7 @@ f"""<div class="container" id="product">
 <a class="btn btn-pill btn-grey" href="vendre.html#reprise">Faire estimer ma reprise</a>
 <a class="btn btn-pill btn-outline" href="{TEL}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6 6l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{PHONE}</a>
 </div>
-<ul class="buy-perks"><li>Garantie 6 mois<span class="perk-sub">Extension possible jusqu'à 5 ans : plus de pièces couvertes, plafond plus élevé.</span></li><li>Carte grise réalisée par nos soins</li><li>Livraison possible, nous consulter</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
+<ul class="buy-perks"><li data-p="garantie">Garantie 6 mois<span class="perk-sub">Extension possible jusqu'à 5 ans : plus de pièces couvertes, plafond plus élevé.</span></li><li>Carte grise réalisée par nos soins</li><li>Livraison possible, nous consulter</li><li>Visible à Villejuif (94), sur rendez-vous</li></ul>
 <a class="p-rating" href="https://www.google.com/maps/place/?q=place_id:ChIJTcWQQ6Vv5kcRaFaNtY6rihQ" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span> 4,9/5 · 96 avis Google</a>
 </div>
 </aside>
@@ -340,7 +338,7 @@ f"""<div class="container" id="product">
 <label class="field">Nom et prénom *<input type="text" name="nom" required autocomplete="name"></label>
 <label class="field">Téléphone *<input type="tel" name="telephone" required autocomplete="tel"></label>
 <label class="field">E-mail *<input type="email" name="email" required autocomplete="email"></label>
-<label class="field">Disponibilités (facultatif)<input type="text" name="disponibilites" placeholder="Ex. mardi après-midi"></label>
+<label class="field">Disponibilités (facultatif)<input type="text" name="disponibilites" placeholder="Ex. samedi matin"></label>
 <label class="field">Message (facultatif)<textarea name="message" rows="3" placeholder="Reprise de votre véhicule, questions…"></textarea></label>
 {CONSENT}
 <button class="btn btn-red btn-block" type="submit">Demander un essai</button>
@@ -386,7 +384,7 @@ f"""<div class="container" id="product">
 <h2 class="light-title">Questions fréquentes</h2>
 <details><summary data-p="faq-dispo">Ce véhicule est-il toujours disponible ?</summary><p>Oui, tant que l'annonce est en ligne : elle est retirée dès la vente. Appelez-nous au {PHONE} ou demandez un essai ci-dessus pour le réserver.</p></details>
 <details><summary>Puis-je l'essayer avant d'acheter ?</summary><p>Oui, sur rendez-vous à Villejuif (94). Prévoyez votre permis de conduire.</p></details>
-<details><summary>Quelle garantie est incluse ?</summary><p>Tous nos véhicules sont vendus avec une garantie de 6 mois, comprise dans les frais de mise à la route ({FRAIS_ROUTE}). Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
+<details><summary>Quelle garantie est proposée ?</summary><p>Nos véhicules de moins de 20 ans bénéficient d'une garantie de 6 mois. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
 <details><summary>Reprenez-vous mon véhicule actuel ?</summary><p>Oui. Nous l'estimons gratuitement et déduisons la reprise du prix d'achat. Vous pouvez aussi nous le confier en dépôt-vente.</p></details>
 <details><summary>Vous occupez-vous de la carte grise et de la livraison ?</summary><p>Oui, nous réalisons la carte grise à votre nom. La livraison est possible sur demande, tarif selon votre adresse.</p></details>
 </div></section>
@@ -543,8 +541,8 @@ f"""<div class="legal">
 <section><h2>Éditeur du site</h2><p>CANACARS, société par actions simplifiée unipersonnelle (SASU) au capital de 5 000 €<br>Siège social : 15 rue des Halles, 75001 Paris<br>SIREN 898 738 570 – RCS Paris<br>N° TVA intracommunautaire : FR36898738570<br>Parc automobile : {PARC}<br>Téléphone : {PHONE} – E-mail : {EMAIL}</p></section>
 <section><h2>Directeur de la publication</h2><p>Frédéric Canario, en qualité de représentant légal de CANACARS.</p></section>
 <section><h2>Hébergement</h2><p>Site hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Formulaires traités par Formspree, Inc. (formspree.io), États-Unis.</p></section>
-<section><h2>Annonces et prix</h2><p>Les annonces sont publiées à titre informatif et sous réserve de disponibilité. Les prix sont indiqués toutes taxes comprises, hors frais de mise à la route ({FRAIS_ROUTE}) et hors coût de la carte grise, sauf mention contraire. Seul le bon de commande signé fait foi. Les photos sont non contractuelles.</p></section>
-<section><h2>Médiation de la consommation</h2><p>Conformément aux articles L.612-1 et suivants du Code de la consommation, le client peut recourir gratuitement à un médiateur de la consommation après une réclamation écrite restée sans solution. Ses coordonnées sont communiquées sur simple demande à {EMAIL}.</p></section>
+<section><h2>Annonces et prix</h2><p>Les annonces sont publiées à titre informatif et sous réserve de disponibilité. Les prix sont indiqués toutes taxes comprises, hors frais de mise à la route et hors coût de la carte grise, sauf mention contraire. Seul le bon de commande signé fait foi. Les photos sont non contractuelles.</p></section>
+<section><h2>Médiation de la consommation</h2><p>Conformément aux articles L.612-1 et suivants du Code de la consommation, le client peut recourir gratuitement au médiateur de la consommation dont relève CANACARS, après une réclamation écrite restée sans solution :<br>Médiateur de Mobilians, 43 bis route de Vaugirard, CS 80016, 92197 Meudon Cedex<br>mediateur@mediateur-mobilians.fr – <a href="https://www.mediateur-mobilians.fr" target="_blank" rel="noopener">www.mediateur-mobilians.fr</a></p></section>
 <section><h2>Propriété intellectuelle</h2><p>L'ensemble des contenus du site (textes, photos, logo, mise en page) est la propriété de CANACARS, sauf mention contraire. Toute reproduction sans autorisation écrite est interdite.</p></section>
 <section><h2>Données personnelles</h2><p>Le traitement des données collectées via les formulaires est décrit dans notre <a href="confidentialite.html">politique de confidentialité</a>.</p></section>
 </div>

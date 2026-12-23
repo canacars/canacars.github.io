@@ -59,5 +59,4 @@ Ne jamais modifier les pages HTML à la main : changer `outils/build_pages.py`, 
 
 ## À compléter
 
-- `mentions-legales.html` : nom et coordonnées du médiateur de la consommation (adhésion à confirmer).
 - `config.js` : n° ORIAS (intermédiaire en crédit).

@@ -46,7 +46,18 @@
       // Seuls les véhicules électriques ou hydrogène ont le niveau 0 ; essence depuis 2011 : niveau 1
       v.critair = /Essence|Hybride/.test(v.energie || '') && v.annee > 2010 ? 'Crit\u2019Air 1' : null;
     }
+    // Garantie 6 mois : non applicable au-delà de 20 ans, y compris dans le texte de l'annonce
+    v.garantie = underTwenty(v);
+    if (!v.garantie && v.description) {
+      v.description = v.description.split('\n').filter(function (l) { return !/garantie/i.test(l); }).join('\n');
+    }
     return v;
+  }
+  function underTwenty(v) {
+    var limit = new Date(); limit.setFullYear(limit.getFullYear() - 20);
+    var d = String(v.mise_en_circulation || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (d) return new Date(+d[3], d[2] - 1, +d[1]) >= limit;
+    return !v.annee || v.annee >= limit.getFullYear();
   }
 
   /* Véhicules vendus : restent visibles, grisés, toujours en bas de liste */
@@ -76,7 +87,7 @@
     if (isSold(v)) return el('span', { class: 'badge badge-sold', text: 'Vendu' });
     if (v.type === 'depot-vente') return el('span', { class: 'badge badge-red', text: 'Dépôt-vente' });
     if (v.nouveaute) return el('span', { class: 'badge badge-red', text: 'Nouveauté' });
-    return el('span', { class: 'badge', text: 'Garantie 6 mois' });
+    return v.garantie ? el('span', { class: 'badge', text: 'Garantie 6 mois' }) : null;
   }
   function photoOrPlaceholder(v, i) {
     var src = v.photos && v.photos[i || 0];
@@ -116,7 +127,8 @@
   var latest = document.getElementById('latest-cars');
   if (latest) {
     loadVehicles().then(function (list) {
-      renderGrid(latest, list.slice(0, 6));
+      // Section titrée « Garantis 6 mois » : véhicules garantis uniquement
+      renderGrid(latest, list.filter(function (v) { return v.garantie; }).slice(0, 6));
       var brandSelect = document.getElementById('qs-marque');
       if (brandSelect) fillBrands(brandSelect, list);
     }).catch(function () { latest.textContent = ''; });
@@ -331,7 +343,7 @@
     var url = 'https://canacars-automobiles.fr/vehicule.html?id=' + encodeURIComponent(v.id);
     var name = [title(v), versionText(v), v.annee].filter(Boolean).join(' ');
     var desc = name + ' d\u2019occasion' + (v.km != null ? ', ' + fmtKm(v) : '') + (v.energie ? ', ' + v.energie.toLowerCase() : '') +
-      (v.prix && !isSold(v) ? ', ' + fmtPrice(v) : '') + '. Garantie 6 mois, essai à Villejuif (94) sur rendez-vous.';
+      (v.prix && !isSold(v) ? ', ' + fmtPrice(v) : '') + '.' + (v.garantie ? ' Garantie 6 mois, essai' : ' Essai') + ' à Villejuif (94) sur rendez-vous.';
     var m = document.querySelector('meta[name="description"]');
     if (m) m.setAttribute('content', desc);
     document.head.appendChild(el('link', { rel: 'canonical', href: url }));
@@ -436,7 +448,10 @@
 
     // Badge
     var row = document.querySelector('.status-row');
-    if (row && !isSold(v)) row.appendChild(badgeFor(v));
+    var bdg = badgeFor(v);
+    if (row && bdg && !isSold(v)) row.appendChild(bdg);
+    var gar = document.querySelector('[data-p="garantie"]');
+    if (gar && !v.garantie) gar.hidden = true;
 
     // Galerie
     var photos = v.photos || [];

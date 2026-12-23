@@ -22,8 +22,10 @@ body.admin { background: var(--grey-50); }
 .admin-app[hidden] { display: none; }
 .admin-nav { flex: 1 1 220px; max-width: 100%; background: var(--black); color: var(--white); padding: 24px 16px; display: flex; flex-direction: column; gap: 4px; }
 .admin-nav .logo { color: var(--white); padding: 0 12px 24px; }
-.admin-nav .logo-bar { width: 8px; height: 22px; }
-.admin-nav .logo-text { font-size: 19px; }
+.admin-nav .logo, .login-side .logo { flex-wrap: wrap; }
+.admin-nav .logo-img { width: 150px; }
+.admin-nav .admin-tag { margin-left: 0; }
+.login-side .logo-img { width: 200px; }
 .admin-link { font: inherit; text-align: left; background: none; border: 0; border-left: 3px solid transparent; color: var(--grey-on-dark); padding: 12px; border-radius: 6px; font-size: 15px; cursor: pointer; text-decoration: none; min-height: 44px; }
 .admin-link:hover { color: var(--white); background: #1C1C1F; }
 .admin-link.active { color: var(--white); background: #1C1C1F; font-weight: 600; border-left-color: var(--red); }
@@ -262,8 +264,7 @@ body.admin.apple { background: #F5F5F7; }
 .mv-page { box-sizing: border-box; height: 296mm; overflow: hidden; padding: 14mm 14mm 10mm; min-height: 0; display: flex; flex-direction: column; gap: 10px; break-after: page; page-break-after: always; }
 .mv-page:last-child { break-after: auto; page-break-after: auto; }
 .mv-head { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 12px; border-bottom: 1px solid #D2D2D7; margin-bottom: 4px; }
-.mv-logo { display: flex; align-items: center; gap: 7px; font-size: 15pt; font-weight: 700; letter-spacing: .06em; }
-.mv-logo i { display: inline-block; width: 5px; height: 17px; background: #C8102E; }
+.mv-logo { display: block; width: 46mm; height: auto; margin: 2px 0 3mm; }
 .mv-addr { font-size: 7.2pt; color: #6E6E73; margin-top: 6px; }
 .mv-title { text-align: right; }
 .mv-title h1 { font-size: 20pt; font-weight: 600; letter-spacing: -0.03em; margin: 0; line-height: 1.05; }
@@ -315,8 +316,7 @@ body.admin.apple { background: #F5F5F7; }
 .pbx { box-sizing: border-box; width: 297mm; height: 209mm; overflow: hidden; padding: 12mm 14mm 10mm; display: flex; flex-direction: column; gap: 6mm;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Manrope", Arial, sans-serif; color: #1D1D1F; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .pbx-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 4mm; border-bottom: 1px solid #D2D2D7; }
-.pbx-head .mv-logo { font-size: 20pt; }
-.pbx-head .mv-logo i { width: 6px; height: 22px; }
+.pbx-head .mv-logo { width: 82mm; margin: 0; }
 .pbx-tag { font-size: 11pt; color: #6E6E73; }
 .pbx-main { flex: 1; display: grid; grid-template-columns: 1.45fr 1fr; gap: 10mm; min-height: 0; }
 .pbx-brand { margin: 0; font-size: 20pt; font-weight: 600; color: #C8102E; letter-spacing: -0.01em; }

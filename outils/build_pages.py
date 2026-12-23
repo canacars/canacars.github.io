@@ -14,7 +14,7 @@ SITE = "https://canacars-automobiles.fr/"
 PARC = "Villejuif (94), sur rendez-vous"
 DIFFUSION = "49 € pour 2 mois"
 MAJ_LEGALE = "23 décembre 2026"
-V_CSS, V_CONFIG, V_MAIN, V_FORMS = 30, 9, 32, 9   # à augmenter à chaque modification du fichier
+V_CSS, V_CONFIG, V_MAIN, V_FORMS = 31, 9, 32, 9   # à augmenter à chaque modification du fichier
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
 DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
@@ -28,7 +28,7 @@ NAV = [("vehicules.html", "Nos véhicules"), ("vendre.html", "Dépôt-vente"), (
 
 ORGANISATION = {
     "@context": "https://schema.org", "@type": "AutoDealer", "name": "CANACARS", "url": SITE,
-    "image": SITE + "images/partage.jpg", "telephone": "+33695967686", "email": EMAIL,
+    "image": SITE + "images/partage.jpg", "logo": SITE + "images/logo-canacars.png", "telephone": "+33695967686", "email": EMAIL,
     "address": {"@type": "PostalAddress", "streetAddress": "15 rue des Halles", "postalCode": "75001",
                 "addressLocality": "Paris", "addressCountry": "FR"},
     "areaServed": ["Paris", "Val-de-Marne", "Essonne"],
@@ -62,7 +62,8 @@ def head(name, title, desc):
 <meta name="description" content="{desc}">
 {seo}
 <meta name="theme-color" content="#0B0B0C">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="images/icone-onglet.png" type="image/png">
+<link rel="apple-touch-icon" href="images/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -80,7 +81,7 @@ def header(active):
     cta = '<a class="btn btn-red" href="vendre.html#estimation">Estimer mon véhicule</a>' if active != "index.html" else '<a class="btn btn-red" href="vehicules.html">Voir le stock</a>'
     return f"""<header class="site-header">
 <div class="container header-inner">
-<a class="logo" href="index.html" aria-label="CANACARS, accueil"><span class="logo-bar" aria-hidden="true"></span><span class="logo-text">CANACARS</span></a>
+<a class="logo" href="index.html" aria-label="CANACARS, accueil"><img class="logo-img" src="images/logo-canacars.png" alt="CANACARS" width="393" height="114"></a>
 <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
 {links}
 </nav>
@@ -99,7 +100,7 @@ FOOTER = f"""</main>
 <footer class="site-footer">
 <div class="container footer-top">
 <div class="footer-col">
-<a class="logo" href="index.html"><span class="logo-bar" aria-hidden="true"></span><span class="logo-text">CANACARS</span></a>
+<a class="logo" href="index.html"><img class="logo-img" src="images/logo-canacars.png" alt="CANACARS" width="393" height="114"></a>
 <p>Véhicules d'occasion, dépôt-vente et reprise à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
 </div>
 <div class="footer-col">

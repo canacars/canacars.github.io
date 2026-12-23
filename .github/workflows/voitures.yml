@@ -1,0 +1,34 @@
+# Met à jour les pages voitures/ à partir des annonces de l'espace pro
+name: Pages véhicules
+on:
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["vehicule.html", "vehicules.html", "outils/**", ".github/workflows/voitures.yml"]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: voitures
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python3 outils/build_voitures.py
+      - name: Publier si quelque chose a changé
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A voitures images/voitures data/photos-partage.json vehicules.html sitemap.xml
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git config user.name "CANACARS automatique"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Mise à jour automatique des pages véhicules"
+          git pull --rebase -q origin main
+          git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true

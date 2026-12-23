@@ -14,7 +14,7 @@ SITE = "https://canacars-automobiles.fr/"
 PARC = "Villejuif (94), sur rendez-vous"
 DIFFUSION = "49 € pour 2 mois"
 MAJ_LEGALE = "23 décembre 2026"
-V_CSS, V_CONFIG, V_MAIN, V_FORMS = 32, 9, 32, 9   # à augmenter à chaque modification du fichier
+V_CSS, V_CONFIG, V_MAIN, V_FORMS = 32, 9, 33, 9   # à augmenter à chaque modification du fichier
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
 DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
@@ -138,7 +138,7 @@ HONEYPOT = '<input class="hp" type="text" name="_gotcha" tabindex="-1" autocompl
 pages = {}
 
 # ---------------------------------------------------------------- ACCUEIL
-pages["index.html"] = ("CANACARS – Véhicules d'occasion et dépôt-vente à Villejuif",
+pages["index.html"] = ("Voitures d'occasion et dépôt-vente à Villejuif (94) – CANACARS",
 "Véhicules d'occasion garantis 6 mois et dépôt-vente automobile à Villejuif (94). Estimation gratuite, reprise, carte grise et livraison.",
 f"""<section class="cover">
 <div class="cover-inner">
@@ -402,7 +402,7 @@ f"""<div class="container" id="product">
 """)
 
 # ---------------------------------------------------------------- VENDRE
-pages["vendre.html"] = ("Dépôt-vente et reprise de véhicule – CANACARS Villejuif",
+pages["vendre.html"] = ("Dépôt-vente voiture à Villejuif (94) et reprise – CANACARS",
 "Vendez votre voiture au juste prix : dépôt-vente ou reprise immédiate à Villejuif. Estimation gratuite et sans engagement.",
 f"""<div>
 
@@ -667,7 +667,7 @@ for name, (title, desc, body) in pages.items():
         html = html.replace('<a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a>', f'<a class="call-bar-wa" data-whatsapp href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a><a class="call-bar-main" href="#demande">Essai</a>')
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
-        html = re.sub(r'(href|src)="(?!https?:|/|#|tel:|mailto:)', r'\1="/', html)
+        html = re.sub(r'(href|src)="(?!https?:|/|#|tel:|mailto:)', r'\1="/', html).replace("<body", "<body data-404", 1)
     (OUT / name).write_text(html, encoding="utf-8")
     print("écrit", name)
 
@@ -676,3 +676,12 @@ urls = [n for n in pages if n not in ("404.html", "vehicule.html", "mentions-leg
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{SITE}{'' if n == 'index.html' else n}</loc></url>\n" for n in urls) + "</urlset>\n", encoding="utf-8")
 print("écrit sitemap.xml")
+
+# ---------------------------------------------------------------- ANCIENNES ADRESSES (site Tech3h)
+for ancien, cible in {"formulaire.html": "vendre.html#estimation", "protection-donnees.html": "confidentialite.html"}.items():
+    (OUT / ancien).write_text(f"""<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>CANACARS</title>
+<meta http-equiv="refresh" content="0; url=/{cible}"><link rel="canonical" href="{SITE}{cible.split('#')[0]}"></head>
+<body><p><a href="/{cible}">Continuer vers CANACARS</a></p></body></html>
+""", encoding="utf-8")
+print("Relancer ensuite outils/build_voitures.py (ou laisser l'automatisation GitHub le faire)")

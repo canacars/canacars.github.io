@@ -21,6 +21,16 @@
     });
   }
 
+  /* ---------- ANCIENNES ADRESSES (page 404) ---------- */
+  if (document.body.hasAttribute('data-404')) {
+    var path = window.location.pathname;
+    var car = path.match(/^\/voitures\/([a-z0-9-]+)(?:\.html)?$/);
+    // Annonce toute récente dont la page n'est pas encore générée, ou véhicule retiré
+    if (car) window.location.replace('/vehicule.html?id=' + car[1]);
+    // Fiches de l'ancien site (/vehicule/peugeot-…)
+    else if (/^\/vehicules?\//.test(path)) window.location.replace('/vehicules.html');
+  }
+
   /* ---------- 2. DONNÉES ---------- */
   function loadVehicles() {
     var cfg = window.CANACARS_CONFIG || {};
@@ -30,7 +40,7 @@
         }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
       : Promise.reject();
     return fromSupabase
-      .catch(function () { return fetch('data/vehicules.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }); })
+      .catch(function () { return fetch('/data/vehicules.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }); })
       .then(function (list) {
         return soldLast(list.filter(function (v) { return v.publie; }).map(normalize)
           .sort(function (a, b) { return (b.date_ajout || '').localeCompare(a.date_ajout || ''); }));
@@ -68,6 +78,8 @@
   function fmtNumber(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function fmtPrice(v) { return v.prix ? fmtNumber(v.prix) + ' €' : 'Prix sur demande'; }
   function fmtKm(v) { return v.km != null ? fmtNumber(v.km) + ' km' : null; }
+  // Page propre à chaque véhicule, générée par outils/build_voitures.py
+  function pageUrl(v) { return '/voitures/' + encodeURIComponent(v.id) + '.html'; }
   function title(v) { return v.marque + ' ' + v.modele; }
   function meta(v) {
     return [v.annee, fmtKm(v), v.energie, v.boite === 'Automatique' ? 'Auto' : v.boite]
@@ -92,7 +104,7 @@
   function photoOrPlaceholder(v, i) {
     var src = v.photos && v.photos[i || 0];
     if (src) return el('img', { src: src, alt: title(v) + (i ? ' – photo ' + (i + 1) : ''), loading: 'lazy' });
-    return el('img', { src: 'images/placeholder-voiture.svg', alt: '', class: 'placeholder-car' });
+    return el('img', { src: '/images/placeholder-voiture.svg', alt: '', class: 'placeholder-car' });
   }
 
   /* ---------- 4. CARTE VÉHICULE ---------- */
@@ -104,7 +116,7 @@
     return (mot + ' ' + ver).trim();
   }
   function card(v) {
-    return el('a', { class: 'car-card' + (isSold(v) ? ' is-sold' : ''), href: 'vehicule.html?id=' + encodeURIComponent(v.id) }, [
+    return el('a', { class: 'car-card' + (isSold(v) ? ' is-sold' : ''), href: pageUrl(v) }, [
       el('span', { class: 'car-photo' }, [photoOrPlaceholder(v, 0)]),
       el('span', { class: 'car-info' }, [
         badgeFor(v),
@@ -150,7 +162,7 @@
         var val = quick.elements[k].value;
         if (val) p.set(k, val);
       });
-      window.location.href = 'vehicules.html' + (p.toString() ? '?' + p.toString() : '');
+      window.location.href = '/vehicules.html' + (p.toString() ? '?' + p.toString() : '');
     });
   }
   function fillBrands(select, list) {
@@ -245,7 +257,7 @@
   /* ---------- 7. FICHE VÉHICULE ---------- */
   var product = document.getElementById('product');
   if (product) {
-    var id = new URLSearchParams(window.location.search).get('id');
+    var id = product.getAttribute('data-id') || new URLSearchParams(window.location.search).get('id');
     loadVehicles().then(function (list) {
       var v = list.filter(function (x) { return x.id === id; })[0];
       if (!v) {
@@ -253,7 +265,7 @@
         document.querySelectorAll('.similar-band, .faq').forEach(function (n) { (n.closest('section') || n).hidden = true; });
         product.appendChild(el('div', { class: 'empty-state' }, [
           el('p', { text: 'Ce véhicule n’est plus disponible. ' }),
-          el('a', { href: 'vehicules.html', text: 'Voir tous nos véhicules' })
+          el('a', { href: '/vehicules.html', text: 'Voir tous nos véhicules' })
         ]));
         return;
       }
@@ -348,12 +360,14 @@
 
   /* Référencement : description, adresse canonique et données structurées propres au véhicule */
   function seoVehicle(v) {
-    var url = 'https://canacars-automobiles.fr/vehicule.html?id=' + encodeURIComponent(v.id);
+    var url = 'https://canacars-automobiles.fr' + pageUrl(v);
     var name = [title(v), versionText(v), v.annee].filter(Boolean).join(' ');
     var desc = name + ' d\u2019occasion' + (v.km != null ? ', ' + fmtKm(v) : '') + (v.energie ? ', ' + v.energie.toLowerCase() : '') +
       (v.prix && !isSold(v) ? ', ' + fmtPrice(v) : '') + '.' + (v.garantie ? ' Garantie 6 mois, essai' : ' Essai') + ' à Villejuif (94) sur rendez-vous.';
     var m = document.querySelector('meta[name="description"]');
     if (m) m.setAttribute('content', desc);
+    // Page déjà complète (voitures/…) : on ne double pas les balises
+    if (document.querySelector('link[rel="canonical"]')) return;
     document.head.appendChild(el('link', { rel: 'canonical', href: url }));
     var data = {
       '@context': 'https://schema.org', '@type': 'Car', name: name, url: url, description: desc,
@@ -376,7 +390,10 @@
   }
 
   function fillProduct(v, list) {
-    document.title = title(v) + ' ' + (v.annee || '') + ' – CANACARS';
+    // Contenu pré-rempli pour Google : remplacé par les données du moment
+    ['specs', 'history', 'table', 'equip'].forEach(function (k) { document.querySelector('[data-p="' + k + '"]').innerHTML = ''; });
+    document.querySelector('[data-p="highlights"] ul').innerHTML = '';
+    document.title = title(v) + ' ' + (v.annee || '') + ' d\u2019occasion à Villejuif – CANACARS';
     seoVehicle(v);
     setText('[data-p="brand"]', v.marque);
     if (isSold(v)) {
@@ -401,7 +418,7 @@
     // WhatsApp : message prérempli avec le véhicule et le lien de l'annonce
     var waText = 'Bonjour, je suis intéressé(e) par votre ' + [title(v), versionText(v), v.annee].filter(Boolean).join(' ') +
       (v.prix && !isSold(v) ? ' à ' + fmtPrice(v) : '') + '. Est-il toujours disponible ?\n' +
-      'https://canacars-automobiles.fr/vehicule.html?id=' + encodeURIComponent(v.id);
+      'https://canacars-automobiles.fr' + pageUrl(v);
     document.querySelectorAll('[data-whatsapp]').forEach(function (a) {
       a.href = a.getAttribute('href') + '?text=' + encodeURIComponent(waText);
     });

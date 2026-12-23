@@ -57,6 +57,10 @@ GitHub Pages, à chaque push sur `main`. Domaine : https://canacars-automobiles.
 
 Ne jamais modifier les pages HTML à la main : changer `outils/build_pages.py`, puis le relancer. Il génère aussi `sitemap.xml` et les pages locales de dépôt-vente (Paris, Val-de-Marne, Essonne). À chaque modification de `style.css`, `main.js`, `config.js` ou `forms.js`, augmenter le numéro de version correspondant en tête du script.
 
+## Pages véhicules automatiques
+
+`.github/workflows/voitures.yml` lance `outils/build_voitures.py` toutes les 30 minutes : une page par annonce publiée (`voitures/<id>.html`), photo de partage légère, liste du stock et `sitemap.xml`. Ne pas modifier `voitures/` à la main. Lancement manuel : onglet Actions › Pages véhicules › Run workflow. Une annonce plus récente que la dernière mise à jour reste accessible : la page 404 redirige vers `vehicule.html?id=…`.
+
 ## À compléter
 
 - `config.js` : n° ORIAS (intermédiaire en crédit).

@@ -945,7 +945,7 @@
                if (!d || !d.access_token) throw new Error('Lien invalide ou expiré.');
                       if (d.expires_in && !d.expires_at) d.expires_at = Date.now() + d.expires_in * 1000;
                              session = d;
-               saveSession();
+               saveSession(d);
                recoveryToken = d.access_token;
                history.replaceState(null, '', location.pathname);
         }).catch(function () {

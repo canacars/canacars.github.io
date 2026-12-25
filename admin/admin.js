@@ -867,7 +867,96 @@
   window.CANACARS_ADMIN = { api: api, el: el, $: $, $$: $$, fmtNum: fmtNum, int: int, txt: txt, status: status, go: go,
     annonceFromMandat: annonceFromMandat, annonces: function () { return all; }, loadAnnonces: loadList };
 
-  /* ---------------- Démarrage ---------------- */
+  /* ---------------- Réinitialisation du mot de passe ---------------- */
+   /* Supabase Auth émet l'événement PASSWORD_RECOVERY quand le lien de réinitialisation reçu par e-mail ouvre l'espace pro. Ce site utilise l'API REST de Supabase (sans client supabase-js) : l'équivalent est donc le jeton de récupération présent dans l'URL (#access_token=...&type=recovery, ?token_hash=...&type=recovery ou ?code=...). */
+   var recoveryToken = null;
+   var recoveryPending = false;
+   function recoveryFromUrl() {
+        var h = new URLSearchParams(location.hash.slice(1));
+        if (h.get('type') === 'recovery' && h.get('access_token')) return { access_token: h.get('access_token'), refresh_token: h.get('refresh_token') || '' };
+             var q = new URLSearchParams(location.search);
+        if (q.get('type') === 'recovery' && q.get('token_hash')) return { token_hash: q.get('token_hash') };
+             if (q.get('code')) return { code: q.get('code') };
+                  return null;
+   }
+   function exchangeRecovery(r) {
+        if (r.access_token) return Promise.resolve(r);
+             var path = r.token_hash ? '/auth/v1/verify' : '/auth/v1/token?grant_type=pkce';
+        var body = r.token_hash ? { token_hash: r.token_hash, type: 'recovery' } : { auth_code: r.code };
+        return fetch(URL_ + path, { method: 'POST', headers: { 'apikey': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (res) { return res.json().then(function (d) { if (!res.ok) throw new Error(d.error_description || d.msg || d.message || ('HTTP ' + res.status)); return d; }); });
+   }
+   function buildResetView() {
+        var old = document.getElementById('view-reset');
+        if (old) return old;
+             var s = document.createElement('section');
+        s.id = 'view-reset';
+        s.className = 'login';
+        s.hidden = true;
+        s.innerHTML = '<div class="login-side"><span class="logo">CANACARS</span><div class="login-pitch"><h1>Choisissez un nouveau mot de passe.</h1><p>Ce lien de réinitialisation est valable une seule fois.</p></div><p class="muted-dark">Accès réservé à l’équipe CANACARS.</p></div><main class="login-main"><form id="reset-form" class="form-card login-card" aria-label="Nouveau mot de passe"><div><h2>Nouveau mot de passe</h2><p class="muted" style="font-size:14px;margin-top:4px">Saisissez votre nouveau mot de passe, puis confirmez-le.</p></div><label class="field">Nouveau mot de passe<input type="password" id="reset-password" name="password" required minlength="6" autocomplete="new-password"></label><label class="field">Confirmer le mot de passe<input type="password" id="reset-password-confirm" name="password_confirm" required minlength="6" autocomplete="new-password"></label><button class="btn btn-red btn-block" type="submit">Enregistrer le nouveau mot de passe</button><p class="form-status" id="reset-status"></p><a href="../index.html" style="font-size:13px;text-align:center">Retour au site</a></form></main>';
+        document.getElementById('view-login').after(s);
+        return s;
+   }
+   function showResetView() {
+        var v = buildResetView();
+        ['view-login', 'view-app', 'view-config'].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = true; });
+        v.hidden = false;
+        var pw = document.getElementById('reset-password');
+        if (pw) pw.focus();
+   }
+   function updatePassword(pw) {
+        var tok = recoveryToken || (session && session.access_token);
+        if (!tok) return Promise.reject(new Error('Session de réinitialisation expirée.'));
+             return fetch(URL_ + '/auth/v1/user', { method: 'PUT', headers: { 'apikey': KEY, 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw }) }).then(function (res) { return res.json().then(function (d) { if (!res.ok) throw new Error(d.error_description || d.msg || d.message || ('HTTP ' + res.status)); return d; }); });
+   }
+   function initResetForm() {
+        var f = document.getElementById('reset-form');
+        if (!f || f.dataset.bound) return;
+             f.dataset.bound = '1';
+        f.addEventListener('submit', function (e) {
+               e.preventDefault();
+               var pw = document.getElementById('reset-password').value;
+               var pw2 = document.getElementById('reset-password-confirm').value;
+               var st = document.getElementById('reset-status');
+               if (pw.length < 6) return status(st, 'err', 'Le mot de passe doit contenir au moins 6 caractères.');
+                      if (pw !== pw2) return status(st, 'err', 'Les deux mots de passe ne correspondent pas.');
+                             var btn = f.querySelector('button[type="submit"]');
+               btn.disabled = true;
+               updatePassword(pw).then(function () {
+                        status(st, 'ok', 'Mot de passe mis à jour. Connexion à votre espace pro...');
+                        setTimeout(function () { location.replace(location.pathname); }, 1200);
+               }).catch(function (err) {
+                        status(st, 'err', err.message || 'Impossible de mettre à jour le mot de passe.');
+                        btn.disabled = false;
+               });
+        });
+   }
+   function handlePasswordRecovery() {
+        var r = recoveryFromUrl();
+        if (!r) return;
+             recoveryPending = true;
+        var _showApp = showApp;
+        var _showLogin = showLogin;
+        showApp = function () { if (recoveryPending) { showResetView(); return; } _showApp(); };
+        showLogin = function () { if (recoveryPending) { showResetView(); return; } _showLogin(); };
+        buildResetView();
+        initResetForm();
+        showResetView();
+        exchangeRecovery(r).then(function (d) {
+               if (!d || !d.access_token) throw new Error('Lien invalide ou expiré.');
+                      if (d.expires_in && !d.expires_at) d.expires_at = Date.now() + d.expires_in * 1000;
+                             session = d;
+               saveSession();
+               recoveryToken = d.access_token;
+               history.replaceState(null, '', location.pathname);
+        }).catch(function () {
+               recoveryPending = false;
+               history.replaceState(null, '', location.pathname);
+               showLogin();
+               status($('#login-status'), 'err', 'Lien de réinitialisation invalide ou expiré. Demandez un nouveau lien de réinitialisation.');
+        });
+   }
+   handlePasswordRecovery();
+   /* ---------------- Démarrage ---------------- */
   loadSession();
   if (session) {
     token().then(function () { showApp(); go('dashboard'); }).catch(showLogin);

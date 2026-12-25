@@ -51,8 +51,6 @@
 <button type="button" class="admin-link" data-go="clients">Clients</button>
 <span class="nav-group">Prospection</span>
 <button type="button" class="admin-link" data-go="prospection">Leboncoin</button>
-<span class="nav-group">Veille</span>
-<button type="button" class="admin-link" data-go="veille">Concurrents</button>
 <a class="admin-link" href="../index.html" target="_blank" rel="noopener">Voir le site ↗</a>
 <span class="spacer"></span>
 <button type="button" class="admin-link subtle" id="logout">Se déconnecter</button>
@@ -374,35 +372,6 @@ André, CANACARS</textarea>
 </form>
 </section>
 
-<!-- ================= VEILLE CONCURRENTIELLE ================= -->
-<section id="view-veille" hidden>
-<div class="admin-head">
-<div><h1>Veille concurrentielle</h1><p class="muted">Arrivées, ventes et baisses de prix chez les concurrents · données privées, visibles uniquement ici.</p></div>
-<div class="seg" id="v-concurrent" role="group" aria-label="Concurrent">
-<button type="button" class="on" data-c="car_market_77" aria-pressed="true">Le Car Market 77</button>
-<button type="button" data-c="lks_auto" aria-pressed="false">LKS Auto</button>
-</div>
-</div>
-<div id="veille-setup" class="panel g-setup" hidden><h2>Une étape pour activer la veille</h2><p>Les tables de veille n'existent pas encore. Ouvrez Supabase &gt; SQL Editor, collez le contenu du fichier <strong>outils/veille.sql</strong> et cliquez sur « Run ». Cela crée les tables et charge le stock relevé le 22 décembre 2026 ; les veilles quotidiennes alimenteront ensuite l'onglet automatiquement.</p></div>
-<div id="veille-content" hidden>
-<div class="stats">
-<div class="stat"><span>Stock actuel</span><strong id="v-stat-stock">–</strong></div>
-<div class="stat"><span>Entrées · 7 jours</span><strong id="v-stat-entrees">–</strong></div>
-<div class="stat"><span>Ventes · 7 jours</span><strong id="v-stat-sorties">–</strong></div>
-<div class="stat"><span>Baisses · 7 jours</span><strong id="v-stat-baisses">–</strong></div>
-</div>
-<div class="g-toolbar">
-<div class="seg" id="v-type" role="group" aria-label="Type de mouvement"><button type="button" class="on" data-f="tous">Tous</button><button type="button" data-f="entree">Entrées</button><button type="button" data-f="sortie">Ventes</button><button type="button" data-f="baisse">Baisses</button></div>
-<div class="seg" id="v-periode" role="group" aria-label="Période"><button type="button" data-p="7">7 jours</button><button type="button" class="on" data-p="30">30 jours</button><button type="button" data-p="tout">Tout</button></div>
-</div>
-<div id="v-mouvements" class="mv-list"></div>
-<h2 class="v-stock-title">Stock actuel du concurrent</h2>
-<p class="muted" id="v-releve" style="font-size:13px"></p>
-<div class="list-search"><input type="search" id="v-search" placeholder="Rechercher : modèle, version…" autocomplete="off" aria-label="Rechercher dans le stock du concurrent"><span id="v-stock-count" class="muted"></span></div>
-<div class="table-card"><table class="admin-table"><thead><tr><th scope="col">Véhicule</th><th scope="col">Année</th><th scope="col">Km</th><th scope="col">Boîte</th><th scope="col">Énergie</th><th scope="col">Prix</th><th scope="col">En ligne</th><th scope="col"></th></tr></thead><tbody id="v-rows"><tr><td colspan="8" class="muted">Chargement…</td></tr></tbody></table></div>
-</div>
-</section>
-
 <div id="g-setup" class="panel g-setup" hidden><h2>Une étape avant de commencer</h2><p>Les tables « clients » et « mandats » n'existent pas encore dans votre base Supabase. Ouvrez Supabase &gt; SQL Editor, collez le contenu du fichier <strong>outils/gestion.sql</strong> du site et cliquez sur « Run ». C'est à faire une seule fois.</p></div>
 </main>
 </div>
@@ -415,10 +384,9 @@ André, CANACARS</textarea>
 <script src="../config.js?v=83"></script>
 <script src="modeles.js?v=83"></script>
 <script src="equipements.js?v=83"></script>
-<script src="admin.js?v=84"></script>
+<script src="admin.js?v=85"></script>
 <script src="gestion.js?v=86"></script>
 <script src="prospection.js?v=83"></script>
-<script src="veille.js?v=84"></script>
 <script src="dashboard.js?v=83"></script>
 <div id="print-area" aria-hidden="true"></div>
 </body>

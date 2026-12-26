@@ -796,3 +796,52 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .logo-img { display: block; width: 172px; height: auto; }
 .site-header .logo { min-height: 44px; }
 @media (max-width: 960px) { .site-header .logo-img { width: 156px; } }
+
+/* ---------- Page garantie ---------- */
+.gar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.gar-card { --gar: #A1A1A6; background: var(--white); border-radius: 28px; padding: 32px 26px; display: flex; flex-direction: column; }
+.gar-orange { --gar: #EB5536; } .gar-turquoise { --gar: #42A3D2; } .gar-bleue { --gar: #2C5DB2; }
+.gar-basic { background: #000; color: var(--white); --gar: var(--red); }
+.gar-card h3 { font-size: 34px; line-height: 1.1; margin: 6px 0 10px; }
+.apple .gar-basic h3 { color: var(--white); }
+.gar-status { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ap-grey); }
+.gar-status::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--gar); }
+.gar-pitch { font-size: 16px; line-height: 1.4; color: var(--ap-grey); min-height: 3.6em; }
+.gar-cap { display: flex; flex-direction: column; margin-top: 20px; font-size: 14px; color: var(--ap-grey); }
+.gar-cap strong { font-size: 40px; font-weight: 600; letter-spacing: -.035em; line-height: 1.15; color: var(--ap-text); white-space: nowrap; }
+.gar-time { margin-top: 14px; font-size: 16px; font-weight: 600; }
+.gar-list-title { margin-top: 24px; padding-top: 20px; border-top: 1px solid #E5E5EA; font-size: 14px; color: var(--ap-grey); }
+.gar-card ul, .gar-rules ul { list-style: none; margin: 0; padding: 0; }
+.gar-card ul { margin: 6px 0 28px; }
+.gar-card li { position: relative; padding: 7px 0 7px 24px; font-size: 15px; line-height: 1.4; }
+.gar-card li::before { content: ""; position: absolute; left: 3px; top: 11px; width: 6px; height: 11px; border: solid var(--red); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.gar-card li b { display: block; font-weight: 600; }
+.gar-basic .gar-status, .gar-basic .gar-pitch, .gar-basic .gar-cap, .gar-basic .gar-list-title { color: #A1A1A6; }
+.gar-basic .gar-cap strong { color: var(--white); }
+.gar-basic .gar-list-title { border-color: #2C2C2E; }
+.gar-basic li::before { border-color: var(--red-light); }
+.gar-card .ap-btn { margin-top: auto; padding: 12px 16px; font-size: 16px; }
+.gar-note { margin-top: 28px; }
+.gar-bento .ap-tile:not(.ap-tile-dark) { background: var(--ap-bg); min-height: 210px; }
+.gar-table-wrap { overflow-x: auto; background: var(--white); border-radius: 28px; padding: 12px 28px; }
+.gar-table { width: 100%; min-width: 860px; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.gar-table th, .gar-table td { text-align: left; vertical-align: top; padding: 18px 14px; border-bottom: 1px solid #E5E5EA; }
+.gar-table thead th { font-size: 19px; font-weight: 600; }
+.gar-table tbody th { width: 21%; padding-left: 0; font-weight: 600; }
+.gar-table tbody td:nth-child(2) { width: 24%; }
+.gar-table tr:last-child > * { border-bottom: 0; }
+.gar-table small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--ap-grey); }
+.gar-rules { margin-top: 20px; }
+.gar-rules .ap-card-title { margin-bottom: 8px; font-size: 32px; }
+.gar-rules li { padding: 14px 0; border-top: 1px solid #E5E5EA; font-size: 16px; line-height: 1.45; }
+.gar-rules li:first-child { border-top: 0; }
+.gar-end { margin-bottom: 24px; }
+.gar-lead { margin: 0 auto 28px; }
+@media (max-width: 1080px) { .gar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gar-pitch { min-height: 0; } }
+@media (max-width: 1080px) and (min-width: 961px) { .apple .main-nav { gap: 20px; } }
+@media (max-width: 620px) { .gar-grid { grid-template-columns: minmax(0, 1fr); } .gar-table-wrap { padding: 8px 20px; border-radius: 22px; } }
+@media (max-width: 860px) {
+  .gar-table-wrap { padding: 8px 12px 8px 0; }
+  .gar-table { min-width: 800px; }
+  .gar-table tbody th, .gar-table thead td { position: sticky; left: 0; width: 132px; min-width: 132px; padding-left: 18px; background: var(--white); font-size: 14px; box-shadow: 1px 0 0 #E5E5EA; }
+}

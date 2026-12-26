@@ -13,7 +13,7 @@ SITE = "https://canacars-automobiles.fr/"
 PARC = "Villejuif (94), sur rendez-vous"
 DIFFUSION = "49 € pour 2 mois"
 MAJ_LEGALE = "23 décembre 2026"
-V_CSS, V_CONFIG, V_MAIN, V_FORMS = 32, 9, 34, 9   # à augmenter à chaque modification du fichier
+V_CSS, V_CONFIG, V_MAIN, V_FORMS = 33, 9, 34, 9   # à augmenter à chaque modification du fichier
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
 DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
@@ -22,7 +22,7 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' 
        "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.supabase.co; "
        "form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'")
 
-NAV = [("vehicules.html", "Nos véhicules"), ("vendre.html", "Dépôt-vente"), ("vendre.html#reprise", "Reprise"), ("contact.html", "Contact")]
+NAV = [("vehicules.html", "Nos véhicules"), ("vendre.html", "Dépôt-vente"), ("vendre.html#reprise", "Reprise"), ("garantie.html", "Garantie"), ("contact.html", "Contact")]
 
 
 ORGANISATION = {
@@ -112,6 +112,7 @@ FOOTER = f"""</main>
 <span class="title">Liens</span>
 <a href="vehicules.html">Nos véhicules</a>
 <a href="vendre.html">Dépôt-vente et reprise</a>
+<a href="garantie.html">Garantie et extensions</a>
 <a href="contact.html">Contact</a>
 <a href="depot-vente-voiture-paris.html">Dépôt-vente Paris</a>
 <a href="depot-vente-voiture-val-de-marne.html">Dépôt-vente Val-de-Marne</a>
@@ -164,7 +165,7 @@ f"""<section class="cover">
 <div class="ap-wrap">
 <h2 class="ap-h2">Acheter chez CANACARS.<br><span>En toute confiance.</span></h2>
 <div class="ap-bento">
-<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Garantie</p><p class="ap-tile-big">6 mois.</p><p class="ap-tile-text">Sur nos véhicules de moins de 20 ans. Extension possible jusqu'à 5 ans.</p></div>
+<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Garantie</p><p class="ap-tile-big">6 mois.</p><p class="ap-tile-text">Sur nos véhicules de moins de 20 ans. Extension possible jusqu'à 5 ans.</p><a class="ap-link ap-link-white" href="garantie.html">Découvrir nos garanties ›</a></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Historique</p><p class="ap-tile-mid">Transparent.</p><p class="ap-tile-text">Entretien, contrôle technique et kilométrage communiqués.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Carte grise</p><p class="ap-tile-mid">Faite pour vous.</p><p class="ap-tile-text">Nous réalisons l'immatriculation à votre nom.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Reprise</p><p class="ap-tile-mid">Votre ancienne voiture.</p><p class="ap-tile-text">Estimée gratuitement et déduite de votre achat.</p></div>
@@ -241,7 +242,7 @@ f"""<section class="cover">
 <section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow ap-faq">
 <h2 class="ap-h2">Questions fréquentes.</h2>
-<details><summary>Que couvre la garantie 6 mois ?</summary><p>Elle concerne nos véhicules de moins de 20 ans. C'est une garantie assurée par notre organisme partenaire, qui s'ajoute à la garantie légale de conformité pour les véhicules de notre stock. La liste des pièces couvertes et les plafonds figurent dans les conditions de garantie, communiquées sur demande. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
+<details><summary>Que couvre la garantie 6 mois ?</summary><p>Elle concerne nos véhicules de moins de 20 ans. C'est une garantie assurée par notre organisme partenaire, qui s'ajoute à la garantie légale de conformité pour les véhicules de notre stock. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé. Pièces couvertes, plafonds et conditions sont détaillés sur la page <a href="garantie.html">Garantie</a>.</p></details>
 <details><summary>Dépôt-vente ou reprise : que choisir ?</summary><p>Le dépôt-vente vous rapporte généralement plus, la reprise est immédiate. Nous vous présentons les deux options lors de l'estimation.</p></details>
 <details><summary>Combien de temps dure le mandat de dépôt-vente ?</summary><p>2 mois, renouvelable si le véhicule n'est pas vendu. Vous pouvez reprendre votre véhicule à tout moment : seuls les frais de diffusion (49 €) restent dus.</p></details>
 <details><summary>Livrez-vous le véhicule ?</summary><p>La livraison est possible sur demande. Indiquez-nous votre adresse : nous vous communiquons la faisabilité et le tarif avant tout engagement.</p></details>
@@ -387,7 +388,7 @@ f"""<div class="container" id="product">
 <h2 class="light-title">Questions fréquentes</h2>
 <details><summary data-p="faq-dispo">Ce véhicule est-il toujours disponible ?</summary><p>Oui, tant que l'annonce est en ligne : elle est retirée dès la vente. Appelez-nous au {PHONE} ou demandez un essai ci-dessus pour le réserver.</p></details>
 <details><summary>Puis-je l'essayer avant d'acheter ?</summary><p>Oui, sur rendez-vous à Villejuif (94). Prévoyez votre permis de conduire.</p></details>
-<details><summary>Quelle garantie est proposée ?</summary><p>Nos véhicules de moins de 20 ans bénéficient d'une garantie de 6 mois. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé.</p></details>
+<details><summary>Quelle garantie est proposée ?</summary><p>Nos véhicules de moins de 20 ans bénéficient d'une garantie de 6 mois. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé. <a href="garantie.html">Comparer les garanties</a></p></details>
 <details><summary>Reprenez-vous mon véhicule actuel ?</summary><p>Oui. Nous l'estimons gratuitement et déduisons la reprise du prix d'achat. Vous pouvez aussi nous le confier en dépôt-vente.</p></details>
 <details><summary>Vous occupez-vous de la carte grise et de la livraison ?</summary><p>Oui, nous réalisons la carte grise à votre nom. La livraison est possible sur demande, tarif selon votre adresse.</p></details>
 </div></section>
@@ -571,6 +572,158 @@ pages["404.html"] = ("Page introuvable – CANACARS", "Page introuvable.",
 <div class="ap-ctas"><a class="ap-btn" href="vehicules.html">Voir nos véhicules</a><a class="ap-link" href="index.html">Retour à l'accueil ›</a></div>
 </section>
 """)
+
+# ---------------------------------------------------------------- GARANTIE
+# Sources : conditions particulières « Easy » (Label Garantie) et fiches Cirano Orange SV (02/2026),
+# Turquoise et Bleue (06/2026). Mettre à jour ici si les fiches changent.
+def formule(cle, nom, statut, accroche, plafond, plafond_note, duree, titre, pieces, bouton):
+    items = "\n".join(f"<li>{x}</li>" for x in pieces)
+    return f"""<article class="gar-card gar-{cle}">
+<p class="gar-status">{statut}</p>
+<h3>{nom}</h3>
+<p class="gar-pitch">{accroche}</p>
+<p class="gar-cap"><span>Prise en charge jusqu'à</span><strong>{plafond}</strong><span>{plafond_note}</span></p>
+<p class="gar-time">{duree}</p>
+<p class="gar-list-title">{titre}</p>
+<ul>
+{items}
+</ul>
+{bouton}
+</article>"""
+
+
+DEVIS = '<a class="ap-btn ap-btn-line" href="#devis">Demander le tarif</a>'
+ORGANES = ["Moteur et volant moteur", "Boîte de vitesses", "Pont", "Turbo", "Alimentation", "Direction", "Transmission", "Freinage",
+           "Refroidissement", "Circuit électrique et électronique", "Climatisation", "Airbags et sécurité"]
+FORMULES = "\n".join([
+    formule("basic", "Basic", "Incluse 6 mois", "L'essentiel de la mécanique, dès le départ.", "3 000 €", "TTC par intervention", "6 mois",
+            "Pièces couvertes", ["Moteur : pièces internes lubrifiées, culasse", "Boîte de vitesses : pièces internes", "Pont : pièces internes", "Turbocompresseur",
+             "Pompe à eau, sonde de température", "Alternateur et démarreur", "Maître-cylindre de freins"], '<a class="ap-btn" href="vehicules.html">Voir nos véhicules</a>'),
+    formule("orange", "Orange", "Extension", "La couverture flexible, qui suit le kilométrage.", "7 000 €", "TTC par dommage", "De 6 mois à 5 ans",
+            "Selon le kilométrage au jour de la panne", ["<b>Moins de 50 000 km</b> Toutes les pièces, hors exclusions", "<b>Moins de 100 000 km</b> Mêmes organes que la Turquoise",
+             "<b>Moins de 150 000 km</b> Moteur, boîte, pont, turbo, direction, refroidissement, alimentation, alternateur, démarreur",
+             "<b>Au-delà</b> Pièces internes du moteur, de la boîte et du pont"], DEVIS),
+    formule("turquoise", "Turquoise", "Extension", "La couverture complète, organe par organe.", "8 000 €", "TTC par dommage", "De 6 mois à 5 ans",
+            "Organes couverts", ORGANES, DEVIS),
+    formule("bleue", "Bleue", "Extension", "La plus étendue, de type constructeur.", "10 000 €", "TTC par dommage", "De 6 mois à 5 ans",
+            "Toutes les pièces, hors exclusions", ["Tous les organes de la Turquoise", "Injecteurs, FAP et système AdBlue", "Calculateurs, capteurs et sondes", "Écran, GPS et autoradio, jusqu'à 3 000 €",
+             "Combiné de bord", "Régulateur et limiteur de vitesse", "Courroie de distribution"], DEVIS),
+])
+
+pages["garantie.html"] = ("Garantie voiture d'occasion 6 mois et extensions jusqu'à 5 ans – CANACARS",
+"Garantie 6 mois incluse et trois extensions au choix, jusqu'à 5 ans et 10 000 € par dommage. Comparez les pièces couvertes, les plafonds et les conditions.",
+f"""<section class="ap-hero">
+<p class="ap-eyebrow">Garantie</p>
+<h1>6 mois inclus.<br><span>Jusqu'à 5 ans en option.</span></h1>
+<p class="ap-lead">Chaque véhicule éligible part avec une garantie panne mécanique. Trois extensions permettent d'aller plus loin, selon votre voiture et votre usage.</p>
+<div class="ap-ctas"><a class="ap-btn" href="#formules">Comparer les formules</a><a class="ap-link" href="#devis">Demander un tarif ›</a></div>
+</section>
+
+<section class="ap-section ap-grey" id="formules">
+<div class="ap-wrap ap-wide">
+<h2 class="ap-h2">Quatre niveaux.<br><span>Une garantie adaptée à votre voiture.</span></h2>
+<div class="gar-grid">
+{FORMULES}
+</div>
+<p class="ap-note gar-note">Listes résumées. Les conditions contractuelles remises avant la signature font foi.</p>
+</div>
+</section>
+
+<section class="ap-section">
+<div class="ap-wrap">
+<h2 class="ap-h2">Avec chaque extension.<br><span>Plus que la réparation.</span></h2>
+<div class="ap-bento gar-bento">
+<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Assistance routière</p><p class="ap-tile-big">24h/24, 7j/7.</p><p class="ap-tile-text">Dès 0 km de chez vous : dépannage, remorquage, poursuite du trajet ou hébergement. Jusqu'à 250 € TTC par intervention. Poursuite du trajet ou hébergement : jusqu'à 76 € TTC par personne.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Remboursement</p><p class="ap-tile-mid">Aucun frais à avancer.</p><p class="ap-tile-text">Pour les réparations prises en charge, le garage est réglé directement.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Franchise et vétusté</p><p class="ap-tile-mid">Zéro.</p><p class="ap-tile-text">Pièces et main-d'œuvre couvertes dans la limite du plafond.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Réparation</p><p class="ap-tile-mid">Le garage de votre choix.</p><p class="ap-tile-text">Chez tout professionnel de l'Union européenne, hors DOM-TOM.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Revente</p><p class="ap-tile-mid">Garantie transmissible.</p><p class="ap-tile-text">Le contrat se cède sans frais, de particulier à particulier.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ap-section ap-grey" id="conditions">
+<div class="ap-wrap ap-wide">
+<h2 class="ap-h2">Les conditions.<br><span>En clair.</span></h2>
+<div class="gar-table-wrap" tabindex="0" role="region" aria-label="Tableau comparatif des garanties">
+<table class="gar-table">
+<thead><tr><td></td><th scope="col">Basic</th><th scope="col">Orange</th><th scope="col">Turquoise</th><th scope="col">Bleue</th></tr></thead>
+<tbody>
+<tr><th scope="row">Durée</th><td>6 mois</td><td colspan="3">6, 12, 24, 36, 48 ou 60 mois</td></tr>
+<tr><th scope="row">Plafond TTC</th><td>3 000 € par intervention<small>1 500 € au-delà de 200 000 km ou de 10 ans</small></td><td>7 000 € par dommage</td><td>8 000 € par dommage</td><td>10 000 € par dommage</td></tr>
+<tr><th scope="row">Limite de valeur</th><td>Valeur de remplacement à dire d'expert</td><td colspan="3">Valeur Argus kilométrique au jour de la panne</td></tr>
+<tr><th scope="row">Véhicule à la souscription</th><td>Moins de 20 ans et 250 000 km</td><td>Jusqu'à 14 ans et 180 000 km</td><td colspan="2">Selon étude du véhicule</td></tr>
+<tr><th scope="row">Kilométrage maximal au jour de la panne</th><td>Pas de limite indiquée</td><td colspan="3">200 000 km</td></tr>
+<tr><th scope="row">Vétusté</th><td>10 % dès 150 000 km, puis 10 % par tranche de 10 000 km<small>50 % maximum, sauf expertise</small></td><td colspan="3">Aucune</td></tr>
+<tr><th scope="row">Diagnostic et fluides<small>si la panne est couverte</small></th><td>50 € de diagnostic et 50 € de fluides</td><td colspan="3">100 € au total</td></tr>
+<tr><th scope="row">Organes propres aux hybrides</th><td>Non couverts</td><td>Couverts sous 150 000 km</td><td colspan="2">Couverts<small>batterie de traction sous conditions</small></td></tr>
+</tbody>
+</table>
+</div>
+<div class="ap-compare gar-rules">
+<div class="ap-card">
+<p class="ap-card-title">Non couverts.</p>
+<ul>
+<li>Entretien normal du véhicule et pièces d'usure : pneus, plaquettes, disques de frein, disque d'embrayage, batterie de démarrage, ampoules</li>
+<li>Carrosserie, vitrages, phares et feux</li>
+<li>Ligne d'échappement et catalyseur</li>
+<li>Usure normale liée au kilométrage, entrées d'eau</li>
+<li>Avec les extensions : taxi, auto-école, ambulance, location, fret et compétition</li>
+<li>Avec les extensions : certaines marques et versions sportives ou de forte puissance</li>
+</ul>
+</div>
+<div class="ap-card">
+<p class="ap-card-title">À respecter.</p>
+<ul>
+<li>Extensions : délai de carence de 30 jours, sauf panne électrique ou électronique</li>
+<li>Extensions : engagement de 12 mois minimum, sauf contrat de 6 mois</li>
+<li>Entretien suivi chez un professionnel, factures à l'appui</li>
+<li>Véhicule non modifié, pièces agréées par le constructeur</li>
+<li>Accord de l'organisme de garantie obtenu avant toute réparation</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ap-section">
+<div class="ap-wrap">
+<h2 class="ap-h2">En cas de panne.<br><span>Avec une extension.</span></h2>
+<ol class="ap-steps">
+<li><span>1</span><h3>Assistance</h3><p>Véhicule immobilisé : appelez l'assistance, jour et nuit, au <a href="tel:+33360037056">03 60 03 70 56</a>.</p></li>
+<li><span>2</span><h3>Diagnostic</h3><p>Confiez le véhicule au garage professionnel de votre choix.</p></li>
+<li><span>3</span><h3>Accord</h3><p>La demande est adressée à Cirano dans les 5 jours ouvrés, avant toute intervention.</p></li>
+<li><span>4</span><h3>Réparation</h3><p>Après accord, Cirano rembourse directement le réparateur.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="ap-section ap-grey">
+<div class="ap-wrap ap-narrow ap-faq">
+<h2 class="ap-h2">Questions fréquentes.</h2>
+<details><summary>Quelle extension choisir ?</summary><p>La Bleue couvre le plus de pièces, avec le plafond le plus élevé. La Turquoise garde les mêmes organes couverts quel que soit le kilométrage, jusqu'à 200 000 km. La couverture Orange est large sur une voiture peu kilométrée, puis se réduit au fil des kilomètres. Nous vous conseillons selon votre véhicule et vos trajets.</p></details>
+<details><summary>Combien coûte une extension ?</summary><p>Le tarif dépend du véhicule, de la formule et de la durée. Nous vous le communiquons par écrit avant toute souscription.</p></details>
+<details><summary>Quand souscrire ?</summary><p>Au moment de l'achat de votre véhicule. L'extension est facultative.</p></details>
+<details><summary>Qui assure ces garanties ?</summary><p>La garantie Basic est portée par Label Garantie, les extensions Orange, Turquoise et Bleue par Cirano. Ce sont deux organismes spécialisés, indépendants de CANACARS.</p></details>
+<details><summary>Et mes garanties légales ?</summary><p>Elles s'appliquent dans tous les cas, sans supplément. Pour un véhicule de notre stock acheté par un consommateur, la garantie légale de conformité dure deux ans à compter de la livraison (articles L. 217-3 et suivants du Code de la consommation). La garantie des vices cachés s'applique également (articles 1641 et suivants du Code civil). Pour un véhicule en dépôt-vente, vendu par un particulier, seule la garantie des vices cachés est due par le vendeur.</p></details>
+</div>
+</section>
+
+<section class="ap-section" id="devis">
+<div class="ap-wrap ap-narrow ap-center">
+<h2 class="ap-h2 gar-end">Un tarif pour votre voiture.<br><span>Sans engagement.</span></h2>
+<p class="ap-lead gar-lead">Indiquez-nous le véhicule qui vous intéresse, la formule et la durée souhaitées.</p>
+<div class="ap-ctas"><a class="ap-btn" href="{TEL}">{PHONE}</a><a class="ap-link" href="mailto:{EMAIL}?subject=Extension%20de%20garantie">{EMAIL}</a></div>
+</div>
+</section>
+""")
+
+# espaces insécables (montants, kilométrages, ponctuation) : évite les coupures sur mobile
+_t, _d, _b = pages["garantie.html"]
+_b = re.sub(r"(\d) (?=\d{3}\b)", "\\1\u00a0", _b)
+_b = re.sub(r"(\d) (?=(€|km|%|mois|ans)\b|€|%)", "\\1\u00a0", _b)
+_b = re.sub(r" (?=[?:;›])", "\u00a0", _b)
+pages["garantie.html"] = (_t, _d, _b)
 
 # ---------------------------------------------------------------- PAGES LOCALES (dépôt-vente)
 def page_locale(slug, lieu, dans, intro, blocs, faq):

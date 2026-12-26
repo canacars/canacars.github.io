@@ -549,6 +549,75 @@
     lb.querySelector('.lb-nav.prev').addEventListener('click', function () { lbMove(-1); });
     lb.querySelector('.lb-nav.next').addEventListener('click', function () { lbMove(1); });
     lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+    // Balayage au doigt dans la visionneuse : la photo suit le doigt, puis la suivante arrive
+    var lbFig = lb.querySelector('.lb-figure');
+    var sw = null, swBusy = false;
+    var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function lbSlide(x, ms) {
+      lbFig.style.transition = ms && !calme ? 'transform ' + ms + 'ms ease-out' : 'none';
+      lbFig.style.transform = x ? 'translateX(' + x + 'px)' : '';
+    }
+    function lbPreload() {
+      [1, -1].forEach(function (d) { new Image().src = lbItems[(lbIdx + d + lbItems.length) % lbItems.length].src; });
+    }
+    function lbSwipe(d) {
+      var w = window.innerWidth;
+      swBusy = true;
+      lbSlide(-d * w, 160);
+      setTimeout(function () {
+        if (lb.hidden) { lbSlide(0); swBusy = false; return; }
+        lbMove(d);
+        lbSlide(d * w);
+        var fait = false;
+        var entre = function () {
+          if (fait) return;
+          fait = true;
+          void lbFig.offsetWidth; // applique la position de départ avant l'animation
+          lbSlide(0, 200);
+          swBusy = false;
+          if (!lb.hidden) lbPreload();
+        };
+        if (lbImg.complete) entre();
+        else {
+          lbImg.addEventListener('load', entre, { once: true });
+          lbImg.addEventListener('error', entre, { once: true });
+          setTimeout(entre, 1500);
+        }
+      }, calme ? 0 : 160);
+    }
+    lb.addEventListener('touchstart', function (e) {
+      // Deux doigts ou photo déjà zoomée : on laisse le zoom du téléphone agir
+      var zoom = window.visualViewport && window.visualViewport.scale > 1.05;
+      if (e.touches.length > 1 || zoom || swBusy || lbItems.length < 2) {
+        if (sw && sw.h) lbSlide(0, 200);
+        sw = null;
+        return;
+      }
+      sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), dx: 0, h: false };
+      lbPreload();
+    }, { passive: true });
+    lb.addEventListener('touchmove', function (e) {
+      if (!sw) return;
+      var dx = e.touches[0].clientX - sw.x, dy = e.touches[0].clientY - sw.y;
+      if (!sw.h) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        if (Math.abs(dy) > Math.abs(dx)) { sw = null; return; }
+        sw.h = true;
+      }
+      if (e.cancelable) e.preventDefault();
+      sw.dx = dx;
+      lbSlide(dx);
+    }, { passive: false });
+    lb.addEventListener('touchend', function () {
+      if (!sw) return;
+      var s = sw;
+      sw = null;
+      if (!s.h) return;
+      var rapide = Date.now() - s.t < 300 && Math.abs(s.dx) > 25;
+      if (rapide || Math.abs(s.dx) > window.innerWidth * 0.2) lbSwipe(s.dx < 0 ? 1 : -1);
+      else lbSlide(0, 200);
+    });
+    lb.addEventListener('touchcancel', function () { if (sw && sw.h) lbSlide(0, 200); sw = null; });
     document.addEventListener('keydown', function (e) {
       if (lb.hidden) return;
       if (e.key === 'Escape') closeLb();

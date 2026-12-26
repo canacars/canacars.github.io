@@ -300,6 +300,18 @@
     var ass = Math.round(P * F.assuranceDI) / 100;
     return { capital: capital, m: m, taeg: lo * 100, total: m * n, cout: m * n - capital, ass: ass, fd: fd };
   }
+  /* Volets de la fiche : un lien #financement ou #demande ouvre le volet concerné */
+  function openTarget(id) {
+    var t = document.getElementById(id); if (!t) return false;
+    var d = t.closest('details') || t.querySelector('details'); if (!d) return false;
+    d.open = true;
+    d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+  }
+  if (document.getElementById('product')) document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && openTarget(a.getAttribute('href').slice(1))) e.preventDefault();
+  });
   function setupFinancement(v) {
     var F = (window.CANACARS_CONFIG || {}).FINANCEMENT;
     var sec = document.getElementById('financement');
@@ -351,7 +363,7 @@
       var msg = document.querySelector('#demande textarea[name="message"]');
       if (msg) msg.value = 'Demande de financement : apport ' + eur(parseInt(range.value, 10) || 0, 0) + ', durée ' + n + ' mois, mensualité estimée ' + eur(res.m, 2) + ' (hors assurance).';
       var f = document.getElementById('demande');
-      if (f) { f.scrollIntoView({ behavior: 'smooth', block: 'start' }); var nom = f.querySelector('input[name="nom"]'); if (nom) setTimeout(function () { nom.focus({ preventScroll: true }); }, 400); }
+      if (f) { openTarget('demande'); var nom = f.querySelector('input[name="nom"]'); if (nom) setTimeout(function () { nom.focus({ preventScroll: true }); }, 400); }
     });
     render();
     sec.hidden = false;
@@ -391,7 +403,7 @@
 
   function fillProduct(v, list) {
     // Contenu pré-rempli pour Google : remplacé par les données du moment
-    ['specs', 'history', 'table', 'equip'].forEach(function (k) { document.querySelector('[data-p="' + k + '"]').innerHTML = ''; });
+    ['specs', 'history', 'equip'].forEach(function (k) { document.querySelector('[data-p="' + k + '"]').innerHTML = ''; });
     document.querySelector('[data-p="highlights"] ul').innerHTML = '';
     document.title = title(v) + ' ' + (v.annee || '') + ' d\u2019occasion à Villejuif – CANACARS';
     seoVehicle(v);
@@ -406,7 +418,6 @@
     var vt = versionText(v);
     setText('[data-p="version"]', vt);
     setText('[data-p="price"]', isSold(v) ? 'Vendu' : fmtPrice(v));
-    if (isSold(v)) { var lbl = document.querySelector('.price-card .label-caps'); if (lbl) lbl.textContent = 'Statut'; }
     setText('[data-p="ref"]', 'Réf. ' + v.id);
     setText('[data-p="faq-dispo"]', 'Le véhicule ' + title(v) + ' ' + (v.annee || '') + ' est-il toujours disponible ?');
     setText('[data-p="desc"]', v.description || '');
@@ -425,8 +436,11 @@
 
     // Infos clés
     var specs = [
-      ['Année', v.annee], ['Kilométrage', fmtKm(v)], ['Énergie', v.energie],
-      ['Boîte', v.boite]
+      ['Kilométrage', fmtKm(v)], [v.mise_en_circulation ? 'Mise en circulation' : 'Année', v.mise_en_circulation || v.annee],
+      ['Énergie', v.energie], ['Boîte', v.boite],
+      ['Puissance', v.puissance_ch ? v.puissance_ch + ' ch' : null], ['Puissance fiscale', v.puissance_fiscale ? v.puissance_fiscale + ' CV' : null],
+      ['Couleur', v.couleur], ['Carrosserie', v.carrosserie],
+      ['Portes', v.portes], ['Places', v.places]
     ].filter(function (s) { return s[1]; });
     var grid = document.querySelector('[data-p="specs"]');
     specs.forEach(function (s) {
@@ -463,20 +477,12 @@
       histGrid.appendChild(el('div', {}, [el('span', { text: s[0] }), el('strong', { text: s[1] })]));
     }); else histGrid.closest('section').hidden = true;
 
-    // Caractéristiques
-    var rows = [
-      ['Version', versionText(v)], ['Puissance', v.puissance_ch ? v.puissance_ch + ' ch' : null], ['Crit’Air', v.critair], ['Première mise en circulation', v.mise_en_circulation], ['Carrosserie', [v.carrosserie, v.portes ? v.portes + ' portes' : null].filter(Boolean).join(' · ')],
-      ['Couleur', v.couleur], ['Puissance fiscale', v.puissance_fiscale ? v.puissance_fiscale + ' CV' : null],
-      ['Places', v.places], ['Référence', v.id]
-    ].filter(function (r) { return r[1]; });
-    var tbody = document.querySelector('[data-p="table"]');
-    rows.forEach(function (r) {
-      tbody.appendChild(el('tr', {}, [el('th', { scope: 'row', text: r[0] }), el('td', { text: String(r[1]) })]));
-    });
-
     // Équipements
     var eq = document.querySelector('[data-p="equip"]');
-    if (v.equipements && v.equipements.length) v.equipements.forEach(function (e) { eq.appendChild(el('li', { text: e })); });
+    if (v.equipements && v.equipements.length) {
+      v.equipements.forEach(function (e) { eq.appendChild(el('li', { text: e })); });
+      eq.closest('details').querySelector('summary span').appendChild(el('span', { class: 'f-count', text: String(v.equipements.length) }));
+    }
     else eq.closest('section').hidden = true;
 
     // Badge
@@ -506,6 +512,9 @@
       holder.innerHTML = '';
       holder.appendChild(photoOrPlaceholder(v, current));
       thumbs.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-current', j === current ? 'true' : 'false'); });
+      // Garde la miniature active visible, sans faire défiler la page
+      var on = thumbs.children[current];
+      if (on) thumbs.scrollTo({ left: on.offsetLeft - (thumbs.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
     }
     function lbShow() {
       var it = lbItems[lbIdx];
@@ -547,15 +556,15 @@
       else if (e.key === 'ArrowRight') lbMove(1);
     });
     if (photos.length) {
-      var MAX = 5;
-      photos.slice(0, MAX).forEach(function (src, i) {
-        var kids = [el('img', { src: src, alt: '', loading: 'lazy' })];
-        var extra = photos.length - MAX;
-        var isMore = i === MAX - 1 && extra > 0;
-        if (isMore) kids.push(el('span', { class: 'more', text: '+' + (extra + 1) }));
-        var b = el('button', { type: 'button', 'aria-label': isMore ? 'Voir les ' + photos.length + ' photos' : 'Afficher la photo ' + (i + 1) }, kids);
-        b.addEventListener('click', function () { if (isMore) openLb('gallery', i); else show(i); });
+      photos.forEach(function (src, i) {
+        // Tec3h fournit une version réduite : évite de charger 20 photos pleine taille
+        var b = el('button', { type: 'button', 'aria-label': 'Afficher la photo ' + (i + 1) }, [el('img', { src: src.replace('/l2560/', '/l320/'), alt: '', loading: 'lazy' })]);
+        b.addEventListener('click', function () { show(i); });
         thumbs.appendChild(b);
+      });
+      document.querySelectorAll('.f-strip-nav').forEach(function (n) {
+        n.hidden = photos.length < 6;
+        n.addEventListener('click', function () { thumbs.scrollBy({ left: (n.classList.contains('prev') ? -1 : 1) * thumbs.clientWidth * 0.8, behavior: 'smooth' }); });
       });
       count.textContent = 'Voir la galerie · ' + photos.length;
       openBtn.addEventListener('click', function () { openLb('gallery'); });

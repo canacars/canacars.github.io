@@ -126,11 +126,11 @@ def fiche(modele, v, image):
     span("crumb", titre(v)); span("brand", v["marque"]); span("title", v["modele"]); span("version", version(v))
     span("price", "Vendu" if vendu(v) else prix or "Prix sur demande"); span("ref", "Réf. " + v["id"]); span("desc", v.get("description") or "")
     if vendu(v): rep(r'(<span class="status-pill">).*?(</span>)', "Vendu")
+    mec = v.get("mise_en_circulation")
     rep(r'(data-p="specs">)(</div>)', "".join(f"<div><span>{a}</span><strong>{esc(b)}</strong></div>" for a, b in
-        (("Année", v.get("annee")), ("Kilométrage", km), ("Énergie", v.get("energie")), ("Boîte", v.get("boite"))) if b))
-    rep(r'(data-p="table">)(</tbody>)', "".join(f'<tr><th scope="row">{a}</th><td>{esc(b)}</td></tr>' for a, b in
-        (("Version", version(v)), ("Puissance", f"{v['puissance_ch']} ch" if v.get("puissance_ch") else None), ("Crit’Air", v.get("critair")),
-         ("Première mise en circulation", v.get("mise_en_circulation")), ("Carrosserie", v.get("carrosserie")), ("Couleur", v.get("couleur"))) if b))
+        (("Kilométrage", km), ("Mise en circulation" if mec else "Année", mec or v.get("annee")), ("Énergie", v.get("energie")), ("Boîte", v.get("boite")),
+         ("Puissance", f"{v['puissance_ch']} ch" if v.get("puissance_ch") else None), ("Puissance fiscale", f"{v['puissance_fiscale']} CV" if v.get("puissance_fiscale") else None),
+         ("Couleur", v.get("couleur")), ("Carrosserie", v.get("carrosserie")), ("Portes", v.get("portes")), ("Places", v.get("places"))) if b))
     rep(r'(data-p="equip">)(</ul>)', "".join(f"<li>{esc(e)}</li>" for e in v.get("equipements") or []))
     if v.get("photos"):
         rep(r'(data-p="photo" class="gallery-photo">)(</div>)', f'<img src="{esc(v["photos"][0])}" alt="{esc(titre(v))}">')

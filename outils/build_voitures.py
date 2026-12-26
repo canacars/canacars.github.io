@@ -22,8 +22,8 @@ def charger():
     if len(sys.argv) > 1:
         return json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
     cfg = (ROOT / "config.js").read_text(encoding="utf-8")
-    url = re.search(r"SUPABASE_URL: '([^']+)'", cfg).group(1)
-    cle = re.search(r"SUPABASE_ANON_KEY: '([^']+)'", cfg).group(1)
+    url = re.search(r"SUPABASE_URL:\s*'([^']+)'", cfg).group(1)
+    cle = re.search(r"SUPABASE_ANON_KEY:\s*'([^']+)'", cfg).group(1)
     return json.loads(http(url + "/rest/v1/vehicules?select=*&publie=eq.true", {"apikey": cle}))
 
 

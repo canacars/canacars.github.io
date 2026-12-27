@@ -659,7 +659,8 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .lb-figure img { max-width: 100%; max-height: calc(100vh - 200px); }
 .lb-caption { color: var(--white); font-size: 17px; text-align: center; background: rgba(255,255,255,.1); padding: 8px 16px; border-radius: 980px; }
 .lb-caption[hidden] { display: none; }
-@media (max-width: 720px) { .lb-figure { max-width: 100%; } }
+/* Mobile : largeur imposée, sinon Safari iPhone garde parfois une photo en petit */
+@media (max-width: 720px) { .lb-figure { width: 100%; max-width: 100%; } .lb-figure img { width: 100%; height: auto; } }
 .def-section[hidden] { display: none; }
 
 /* Pastille Crit'Air discrète */

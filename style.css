@@ -759,7 +759,16 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 .cover-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; max-width: 1240px; margin: 0 auto; padding: 36px 24px 0; }
 .cover-trust p { margin: 0; font-size: 15px; line-height: 1.45; color: #6E6E73; }
 .cover-trust .cover-trust-t { margin-bottom: 6px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: #1D1D1F; }
-@media (max-width: 1240px) {
+@media (min-width: 861px) and (max-width: 1340px) {
+  .apple .cover { aspect-ratio: 1440 / 790; }
+  .apple .cover-inner { gap: clamp(8px, .95vw, 14px); }
+  .apple .cover-lead { font-size: clamp(16px, 1.5vw, 19px); }
+  .apple .cover-actions { margin-top: 4px; }
+  .apple .btn-cover { min-height: 48px; min-width: 170px; padding: 10px 26px; }
+  .cover-photo img { height: auto; aspect-ratio: 16 / 9; }
+  .cover-photo::after { background: linear-gradient(180deg, #FFF 5%, rgba(255,255,255,.92) 12%, rgba(255,255,255,.84) 27%, rgba(255,255,255,.45) 40%, rgba(255,255,255,0) 54%); }
+}
+@media (max-width: 860px) {
   .apple .cover { display: flex; flex-direction: column; align-items: stretch; aspect-ratio: auto; }
   .apple .cover-inner { padding: 28px 24px 8px; }
   .cover-photo { order: -1; position: relative; inset: auto; aspect-ratio: 16 / 9; }

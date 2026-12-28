@@ -741,23 +741,33 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 @media (max-width:720px){.fin-box{grid-template-columns:1fr;padding:16px}}
 .fin-detail .fin-note{grid-column:1/-1;color:#999;font-size:12px;margin-top:4px}
 
-/* ---------- Accueil : texte à gauche, véhicule à droite ---------- */
-.apple .cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: stretch; text-align: left; padding: 0; min-height: min(760px, calc(100svh - 78px)); overflow: hidden; }
-.apple .cover-inner { align-items: flex-start; justify-content: center; padding: 64px 0 64px max(28px, calc((100vw - 1240px) / 2)); position: relative; z-index: 1; }
-.apple .cover h1 { font-size: clamp(38px, 4.7vw, 68px); }
-.apple .cover-actions { justify-content: flex-start; }
-.cover-photo { position: relative; min-height: 0; }
-.cover-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 88% 60%; }
-.cover-photo::after { content: ""; position: absolute; inset: 0 0 0 -2px; background: linear-gradient(90deg, #0B0B0C 0%, rgba(11,11,12,.35) 22%, rgba(11,11,12,0) 45%); }
-.cover-rating { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.9); font-size: 15px; font-weight: 500; text-decoration: none; }
-.cover-rating:hover { color: var(--white); text-decoration: underline; }
-@media (max-width: 860px) {
-  .apple .cover { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-  .apple .cover-inner { padding: 44px 24px 32px; gap: 20px; }
+/* ---------- Accueil : véhicule de profil, texte centré en haut ---------- */
+.apple .cover { display: block; padding: 0; min-height: 0; aspect-ratio: 1440 / 732; overflow: hidden; background: var(--white); color: #1D1D1F; }
+.apple .cover-inner { position: relative; z-index: 1; max-width: none; padding: 2vw 24px 0; gap: 14px; }
+.apple .cover h1 { font-size: clamp(38px, 4.7vw, 88px); color: #1D1D1F; }
+.apple .cover h1 span { color: #5F5F64; white-space: nowrap; }
+.apple .cover-lead { color: #333336; max-width: 900px; font-size: 19px; line-height: 1.45; }
+.apple .cover-actions { margin-top: 8px; gap: 14px; }
+.apple .cover .btn-cover-line { background: #1D1D1F; border-color: #1D1D1F; }
+.apple .cover .btn-cover-line:hover { background: #3A3A3D; border-color: #3A3A3D; }
+.cover-photo { position: absolute; inset: 0; }
+.cover-photo img { position: absolute; left: 0; bottom: -5.5%; width: 100%; height: 110.7%; object-fit: cover; }
+.cover-photo::after { content: ""; position: absolute; inset: -3px; background: linear-gradient(180deg, #FFF 1%, rgba(255,255,255,.94) 5%, rgba(255,255,255,.84) 22%, rgba(255,255,255,.45) 36%, rgba(255,255,255,0) 51%); }
+.cover-rating { display: inline-flex; align-items: center; gap: 8px; color: #1D1D1F; font-size: 15px; font-weight: 500; text-decoration: none; }
+.cover-rating .stars { color: #B45F06; }
+.cover-rating:hover { color: #1D1D1F; text-decoration: underline; }
+.cover-trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; max-width: 1240px; margin: 0 auto; padding: 36px 24px 0; }
+.cover-trust p { margin: 0; font-size: 15px; line-height: 1.45; color: #6E6E73; }
+.cover-trust .cover-trust-t { margin-bottom: 6px; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: #1D1D1F; }
+@media (max-width: 1240px) {
+  .apple .cover { display: flex; flex-direction: column; align-items: stretch; aspect-ratio: auto; }
+  .apple .cover-inner { padding: 28px 24px 8px; }
+  .cover-photo { order: -1; position: relative; inset: auto; aspect-ratio: 16 / 9; }
+  .cover-photo img { bottom: 0; height: 100%; }
+  .cover-photo::after { display: none; }
   .apple .cover-actions { width: 100%; }
-  .cover-photo { aspect-ratio: 4 / 3; }
-  .cover-photo::after { background: linear-gradient(180deg, #0B0B0C 0%, rgba(11,11,12,0) 28%); }
 }
+@media (max-width: 860px) { .cover-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Badges : dans le texte, plus sur la photo (ils masquaient le logo) */
 .car-info .badge, .status-row .badge { position: static; align-self: flex-start; }

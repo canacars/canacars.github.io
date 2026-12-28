@@ -936,3 +936,15 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 }
 .vehicle-sold .f-specs { margin-bottom: 28px; }
 .fin-link[hidden] { display: none; }
+
+/* ---------- Photos d'ambiance ---------- */
+.ph { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 22px; }
+.ph-wide { max-width: 1192px; margin-top: 40px; aspect-ratio: 2.2 / 1; object-position: 50% 50%; }
+.ap-hero:has(.ph-wide) { padding-bottom: 80px; }
+.ph-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.ph-split .ph { aspect-ratio: 4 / 3; object-position: 47% 50%; }
+.ph-split .ap-h2 { text-align: left; font-size: clamp(30px, 3.4vw, 46px); }
+@media (max-width: 860px) {
+  .ph-split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .ph-wide { aspect-ratio: 1.9 / 1; margin-top: 28px; border-radius: 16px; }
+}

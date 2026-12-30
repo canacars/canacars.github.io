@@ -218,9 +218,10 @@ f"""<section class="cover">
 <input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
 <input type="hidden" name="origine" value="Page d'accueil">
 {HONEYPOT}
-<div class="ap-grid ap-grid-3">
+<div class="ap-grid">
 <label class="ap-field"><span>Marque et modèle</span><input type="text" name="modele" required autocomplete="off"></label>
 <label class="ap-field"><span>Kilométrage</span><input type="text" name="kilometrage" inputmode="numeric" required></label>
+<label class="ap-field"><span>Nom et prénom</span><input type="text" name="nom" required autocomplete="name"></label>
 <label class="ap-field"><span>Téléphone</span><input type="tel" name="telephone" required autocomplete="tel"></label>
 </div>
 <button class="ap-btn ap-btn-block" type="submit">Être rappelé</button>
@@ -753,9 +754,10 @@ f"""<section class="ap-hero">
 <input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
 <input type="hidden" name="origine" value="Page dépôt-vente {lieu}">
 {HONEYPOT}
-<div class="ap-grid ap-grid-3">
+<div class="ap-grid">
 <label class="ap-field"><span>Marque et modèle</span><input type="text" name="modele" required autocomplete="off"></label>
 <label class="ap-field"><span>Kilométrage</span><input type="text" name="kilometrage" inputmode="numeric" required></label>
+<label class="ap-field"><span>Nom et prénom</span><input type="text" name="nom" required autocomplete="name"></label>
 <label class="ap-field"><span>Téléphone</span><input type="tel" name="telephone" required autocomplete="tel"></label>
 </div>
 <button class="ap-btn ap-btn-block" type="submit">Être rappelé</button>

@@ -587,7 +587,7 @@ DEVIS = '<a class="ap-btn ap-btn-line" href="#devis">Demander le tarif</a>'
 ORGANES = ["Moteur et volant moteur", "Boîte de vitesses", "Pont", "Turbo", "Alimentation", "Direction", "Transmission", "Freinage",
            "Refroidissement", "Circuit électrique et électronique", "Climatisation", "Airbags et sécurité"]
 FORMULES = "\n".join([
-    formule("basic", "Basic", "Incluse 6 mois", "L'essentiel de la mécanique, dès le départ.", "3 000 €", "TTC par intervention", "6 mois",
+    formule("basic", "Basic", '<span style="color:#fff;font-weight:600">Incluse avec votre véhicule</span>', "L'essentiel de la mécanique, dès le départ.", "3 000 €", "TTC par intervention", "6 mois",
             "Pièces couvertes", ["Moteur : pièces internes lubrifiées, culasse", "Boîte de vitesses : pièces internes", "Pont : pièces internes", "Turbocompresseur",
              "Pompe à eau, sonde de température", "Alternateur et démarreur", "Maître-cylindre de freins"], '<a class="ap-btn" href="vehicules.html">Voir nos véhicules</a>'),
     formule("orange", "Orange", "Extension", "La couverture flexible, qui suit le kilométrage.", "7 000 €", "TTC par dommage", "De 6 mois à 5 ans",

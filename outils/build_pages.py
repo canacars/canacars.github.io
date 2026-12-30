@@ -143,7 +143,7 @@ pages["index.html"] = ("Voitures d'occasion et dépôt-vente à Villejuif (94) �
 f"""<section class="cover">
 <div class="cover-inner">
 <a class="cover-rating" href="#avis"><span class="stars" aria-hidden="true">★★★★★</span> 4,9/5 · 96 avis Google</a>
-<h1>Votre voiture d'occasion.<br><span>À Villejuif.</span></h1>
+<h1>Votre voiture d'occasion<br><span>À Villejuif</span></h1>
 <p class="cover-lead">Des occasions sélectionnées et garanties 6 mois. Un dépôt-vente pour vendre la vôtre au juste prix.</p>
 <div class="cover-actions">
 <a class="btn-cover btn-cover-fill" href="vehicules.html">Acheter <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -155,7 +155,7 @@ f"""<section class="cover">
 
 <section class="ap-section">
 <div class="ap-wrap ap-wide">
-<h2 class="ap-h2">Disponibles maintenant.<br><span>Garantis 6 mois.</span></h2>
+<h2 class="ap-h2">Disponibles maintenant<br><span>Garantis 6 mois</span></h2>
 <div class="cars-grid cars-grid-4" id="latest-cars" aria-live="polite"></div>
 <p class="ap-center"><a class="ap-link" href="vehicules.html">Voir tous les véhicules ›</a></p>
 </div>
@@ -163,13 +163,13 @@ f"""<section class="cover">
 
 <section class="ap-section ap-grey">
 <div class="ap-wrap">
-<h2 class="ap-h2">Acheter chez CANACARS.<br><span>En toute confiance.</span></h2>
+<h2 class="ap-h2">Acheter chez CANACARS<br><span>En toute confiance</span></h2>
 <div class="ap-bento">
-<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Garantie</p><p class="ap-tile-big">6 mois.</p><p class="ap-tile-text">Sur nos véhicules de moins de 20 ans. Extension possible jusqu'à 5 ans.</p><a class="ap-link ap-link-white" href="garantie.html">Découvrir nos garanties ›</a></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Historique</p><p class="ap-tile-mid">Transparent.</p><p class="ap-tile-text">Entretien, contrôle technique et kilométrage communiqués.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Carte grise</p><p class="ap-tile-mid">Faite pour vous.</p><p class="ap-tile-text">Nous réalisons l'immatriculation à votre nom.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Reprise</p><p class="ap-tile-mid">Votre ancienne voiture.</p><p class="ap-tile-text">Estimée gratuitement et déduite de votre achat.</p></div>
-<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Livraison</p><p class="ap-tile-mid">Possible chez vous.</p><p class="ap-tile-text">Sur demande, tarif selon votre adresse.</p></div>
+<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Garantie</p><p class="ap-tile-big">6 mois</p><p class="ap-tile-text">Sur nos véhicules de moins de 20 ans. Extension possible jusqu'à 5 ans.</p><a class="ap-link ap-link-white" href="garantie.html">Découvrir nos garanties ›</a></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Historique</p><p class="ap-tile-mid">Transparent</p><p class="ap-tile-text">Entretien, contrôle technique et kilométrage communiqués.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Carte grise</p><p class="ap-tile-mid">Faite pour vous</p><p class="ap-tile-text">Nous réalisons l'immatriculation à votre nom.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Reprise</p><p class="ap-tile-mid">Votre ancienne voiture</p><p class="ap-tile-text">Estimée gratuitement et déduite de votre achat.</p></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Livraison</p><p class="ap-tile-mid">Possible chez vous</p><p class="ap-tile-text">Sur demande, tarif selon votre adresse.</p></div>
 </div>
 </div>
 </section>
@@ -177,7 +177,7 @@ f"""<section class="cover">
 <section class="ap-section" id="avis">
 <div class="ap-wrap ap-narrow ap-center">
 <p class="ap-rating"><span class="stars" aria-hidden="true">★★★★★</span></p>
-<h2 class="ap-h2" style="margin-bottom:20px">4,9 sur 5.<br><span>96 avis Google.</span></h2>
+<h2 class="ap-h2" style="margin-bottom:20px">4,9 sur 5<br><span>96 avis Google</span></h2>
 <p class="ap-lead" style="margin:0 auto 28px">Nos clients saluent un accueil disponible, des explications claires et un historique complet de chaque véhicule.</p>
 </div>
 <div class="ap-wrap ap-wide">
@@ -193,17 +193,17 @@ f"""<section class="cover">
 
 <section class="ap-section">
 <div class="ap-wrap">
-<h2 class="ap-h2">Vendre votre voiture.<br><span>Deux solutions.</span></h2>
+<h2 class="ap-h2">Vendre votre voiture<br><span>Deux solutions</span></h2>
 <div class="ap-compare">
 <div class="ap-card ap-card-dark">
 <p class="ap-tile-kicker">Dépôt-vente</p>
-<p class="ap-card-title">Le meilleur prix.</p>
+<p class="ap-card-title">Le meilleur prix</p>
 <dl><dt>Principe</dt><dd>Nous vendons votre véhicule pour vous, au prix du marché</dd><dt>Annonces, appels, visites</dt><dd>Gérés par CANACARS</dd><dt>Rémunération</dt><dd>{COMMISSION}, uniquement si vendu. Frais de diffusion : {DIFFUSION}</dd></dl>
 <a class="ap-btn" href="vendre.html">Découvrir le dépôt-vente</a>
 </div>
 <div class="ap-card">
 <p class="ap-tile-kicker">Reprise immédiate</p>
-<p class="ap-card-title">Le plus rapide.</p>
+<p class="ap-card-title">Le plus rapide</p>
 <dl><dt>Principe</dt><dd>Nous rachetons votre véhicule, avec ou sans achat chez nous</dd><dt>Paiement</dt><dd>Par virement instantané, le jour de la vente</dd><dt>Annonces et visites</dt><dd>Aucune</dd></dl>
 <a class="ap-btn ap-btn-line" href="{TEL}">Nous appeler</a>
 </div>
@@ -213,7 +213,7 @@ f"""<section class="cover">
 
 <section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow">
-<h2 class="ap-h2">Confiez-nous votre véhicule.<br><span>Estimation gratuite.</span></h2>
+<h2 class="ap-h2">Confiez-nous votre véhicule<br><span>Estimation gratuite</span></h2>
 <form class="ap-form ap-form-inline" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande de dépôt-vente rapide">
 <input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
 <input type="hidden" name="origine" value="Page d'accueil">
@@ -232,8 +232,8 @@ f"""<section class="cover">
 
 <section class="ap-section">
 <div class="ap-wrap ap-narrow ap-center">
-<p class="ap-tile-big ap-red">25 ans.</p>
-<h2 class="ap-h2" style="margin-bottom:24px">D'expérience dans l'automobile.</h2>
+<p class="ap-tile-big ap-red">25 ans</p>
+<h2 class="ap-h2" style="margin-bottom:24px">D'expérience dans l'automobile</h2>
 <p class="ap-lead" style="margin:0 auto 28px">CANACARS est une entreprise familiale fondée par Frédéric Canario. Chaque véhicule est choisi, contrôlé et présenté avec son historique, pour que vous achetiez ou vendiez en confiance.</p>
 <a class="ap-link" href="contact.html">Prendre rendez-vous ›</a>
 </div>
@@ -241,7 +241,7 @@ f"""<section class="cover">
 
 <section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow ap-faq">
-<h2 class="ap-h2">Questions fréquentes.</h2>
+<h2 class="ap-h2">Questions fréquentes</h2>
 <details><summary>Que couvre la garantie 6 mois ?</summary><p>Elle concerne nos véhicules de moins de 20 ans. C'est une garantie assurée par notre organisme partenaire, qui s'ajoute à la garantie légale de conformité pour les véhicules de notre stock. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé. Pièces couvertes, plafonds et conditions sont détaillés sur la page <a href="garantie.html">Garantie</a>.</p></details>
 <details><summary>Dépôt-vente ou reprise : que choisir ?</summary><p>Le dépôt-vente vous rapporte généralement plus, la reprise est immédiate. Nous vous présentons les deux options lors de l'estimation.</p></details>
 <details><summary>Combien de temps dure le mandat de dépôt-vente ?</summary><p>2 mois, renouvelable si le véhicule n'est pas vendu. Vous pouvez reprendre votre véhicule à tout moment : seuls les frais de diffusion (49 €) restent dus.</p></details>
@@ -253,7 +253,7 @@ f"""<section class="cover">
 pages["vehicules.html"] = ("Nos véhicules d'occasion – CANACARS Villejuif",
 "Tous les véhicules d'occasion disponibles chez CANACARS à Villejuif : citadines, compactes, SUV et familiales, garantis 6 mois.",
 """<section class="ap-page-head">
-<h1>Nos véhicules.</h1>
+<h1>Nos véhicules</h1>
 <p><span data-count>…</span> véhicules disponibles à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
 </section>
 <div class="container stock-layout">
@@ -399,27 +399,27 @@ f"""<div>
 
 <section class="ap-hero">
 <p class="ap-eyebrow">Dépôt-vente</p>
-<h1>Vendez votre voiture.<br><span>Sans vous en occuper.</span></h1>
+<h1>Vendez votre voiture<br><span>Sans vous en occuper</span></h1>
 <p class="ap-lead">Nous estimons, préparons, diffusons et vendons votre véhicule au juste prix. Vous n'avez plus qu'à recevoir le paiement.</p>
 <div class="ap-ctas"><a class="ap-btn" href="#estimation">Demander une estimation</a><a class="ap-link" href="#etapes">Comment ça marche ›</a></div>
 </section>
 
 <section class="ap-section ap-grey">
 <div class="ap-wrap">
-<h2 class="ap-h2">Tout est pris en charge.<br><span>Vraiment tout.</span></h2>
+<h2 class="ap-h2">Tout est pris en charge<br><span>Vraiment tout</span></h2>
 <div class="ap-bento">
-<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Estimation</p><p class="ap-tile-big">Gratuite.</p><p class="ap-tile-text">Prix fixé ensemble, selon le marché actuel, l'historique et l'état du véhicule. Sans engagement.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Diffusion</p><p class="ap-tile-mid">La Centrale et notre site.</p><p class="ap-tile-text">Photos soignées, annonce rédigée par nos soins.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Acheteurs</p><p class="ap-tile-mid">Appels, visites, essais.</p><p class="ap-tile-text">Nous gérons tout, sur notre parc de Villejuif.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Démarches</p><p class="ap-tile-mid">Carte grise et cession.</p><p class="ap-tile-text">Les papiers sont faits pour vous.</p></div>
-<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Rémunération</p><p class="ap-tile-mid">Uniquement si vendu.</p><p class="ap-tile-text">Commission de {COMMISSION}. Pas de vente, pas de commission. Frais de diffusion : {DIFFUSION}.</p></div>
+<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Estimation</p><p class="ap-tile-big">Gratuite</p><p class="ap-tile-text">Prix fixé ensemble, selon le marché actuel, l'historique et l'état du véhicule. Sans engagement.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Diffusion</p><p class="ap-tile-mid">La Centrale et notre site</p><p class="ap-tile-text">Photos soignées, annonce rédigée par nos soins.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Acheteurs</p><p class="ap-tile-mid">Appels, visites, essais</p><p class="ap-tile-text">Nous gérons tout, sur notre parc de Villejuif.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Démarches</p><p class="ap-tile-mid">Carte grise et cession</p><p class="ap-tile-text">Les papiers sont faits pour vous.</p></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Rémunération</p><p class="ap-tile-mid">Uniquement si vendu</p><p class="ap-tile-text">Commission de {COMMISSION}. Pas de vente, pas de commission. Frais de diffusion : {DIFFUSION}.</p></div>
 </div>
 </div>
 </section>
 
 <section class="ap-section" id="etapes">
 <div class="ap-wrap">
-<h2 class="ap-h2">Quatre étapes.<br><span>Un seul interlocuteur.</span></h2>
+<h2 class="ap-h2">Quatre étapes<br><span>Un seul interlocuteur</span></h2>
 <ol class="ap-steps">
 <li><span>1</span><h3>Estimation</h3><p>Vous nous décrivez votre véhicule. Nous vous proposons un prix de vente réaliste.</p></li>
 <li><span>2</span><h3>Mandat</h3><p>Signature du mandat, préparation, photos et dépôt sur notre parc.</p></li>
@@ -431,17 +431,17 @@ f"""<div>
 
 <section class="ap-section ap-grey" id="comparatif">
 <div class="ap-wrap">
-<h2 class="ap-h2" id="reprise">Dépôt-vente ou reprise ?<br><span>À vous de choisir.</span></h2>
+<h2 class="ap-h2" id="reprise">Dépôt-vente ou reprise ?<br><span>À vous de choisir</span></h2>
 <div class="ap-compare">
 <div class="ap-card ap-card-dark">
 <p class="ap-tile-kicker">Dépôt-vente</p>
-<p class="ap-card-title">Le meilleur prix.</p>
+<p class="ap-card-title">Le meilleur prix</p>
 <dl><dt>Prix obtenu</dt><dd>Proche du prix du marché</dd><dt>Délai</dt><dd>Le temps de trouver un acheteur</dd><dt>Annonces et visites</dt><dd>Gérées par CANACARS</dd><dt>Idéal si</dt><dd>Vous n'êtes pas pressé</dd></dl>
 <a class="ap-btn" href="#estimation">Demander une estimation</a>
 </div>
 <div class="ap-card">
 <p class="ap-tile-kicker">Reprise immédiate</p>
-<p class="ap-card-title">Le plus rapide.</p>
+<p class="ap-card-title">Le plus rapide</p>
 <dl><dt>Prix obtenu</dt><dd>Plus bas, mais immédiat</dd><dt>Délai</dt><dd>Virement instantané le jour de la vente</dd><dt>Annonces et visites</dt><dd>Aucune</dd><dt>Idéal si</dt><dd>Vous voulez vendre vite</dd></dl>
 <a class="ap-btn ap-btn-line" href="{TEL}">Nous appeler</a>
 </div>
@@ -451,7 +451,7 @@ f"""<div>
 
 <section class="ap-section" id="estimation">
 <div class="ap-wrap ap-narrow">
-<h2 class="ap-h2">Demande d'estimation.<br><span>Réponse sous {DELAI_REPONSE}.</span></h2>
+<h2 class="ap-h2">Demande d'estimation<br><span>Réponse sous {DELAI_REPONSE}</span></h2>
 <form class="ap-form" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande de dépôt-vente">
 <input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
 <input type="hidden" name="origine" value="Page Vendre">
@@ -491,7 +491,7 @@ f"""<div>
 
 <section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow ap-faq">
-<h2 class="ap-h2">Questions fréquentes.</h2>
+<h2 class="ap-h2">Questions fréquentes</h2>
 <details><summary>Combien coûte le dépôt-vente ?</summary><p>Notre commission est de 990 € pour un prix de vente inférieur à 25 000 €, et de 1 500 € au-delà. Elle n'est due qu'en cas de vente. Les frais de diffusion de l'annonce s'élèvent à {DIFFUSION}.</p></details>
 <details><summary>Combien de temps dure le mandat ?</summary><p>Le mandat est signé pour 2 mois, renouvelable si le véhicule n'est pas vendu.</p></details>
 <details><summary>Qui assure le véhicule pendant le dépôt ?</summary><p>Vous conservez votre assurance jusqu'à la vente. Le véhicule est stationné sur notre parc de Villejuif pendant toute la durée du dépôt.</p></details>
@@ -508,15 +508,15 @@ f"""<div>
 pages["contact.html"] = ("Contact – CANACARS Villejuif",
 "Contactez CANACARS : show-room à Villejuif, téléphone et e-mail. Essai, reprise, dépôt-vente.",
 f"""<section class="ap-page-head">
-<h1>Contact.</h1>
+<h1>Contact</h1>
 <p>Une question, un essai, une estimation : nous vous répondons rapidement.</p>
 </section>
 <section class="ap-section ap-section-top0">
 <div class="ap-wrap">
 <div class="ap-bento ap-bento-3">
-<div class="ap-tile"><p class="ap-tile-kicker">Acheter</p><p class="ap-tile-mid">Un véhicule vous intéresse.</p><p class="ap-tile-text">Essai, disponibilité, reprise : appelez-nous.</p><a class="ap-link" href="{TEL}">Appeler le {PHONE} ›</a></div>
-<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Vendre</p><p class="ap-tile-mid">Confier votre véhicule.</p><p class="ap-tile-text">Dépôt-vente : estimation gratuite en quelques minutes.</p><a class="ap-link ap-link-white" href="vendre.html#estimation">Demander une estimation ›</a></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Autre</p><p class="ap-tile-mid">Une autre question.</p><p class="ap-tile-text">Écrivez-nous, nous répondons rapidement.</p><a class="ap-link" href="mailto:{EMAIL}">Envoyer un e-mail ›</a></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Acheter</p><p class="ap-tile-mid">Un véhicule vous intéresse</p><p class="ap-tile-text">Essai, disponibilité, reprise : appelez-nous.</p><a class="ap-link" href="{TEL}">Appeler le {PHONE} ›</a></div>
+<div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Vendre</p><p class="ap-tile-mid">Confier votre véhicule</p><p class="ap-tile-text">Dépôt-vente : estimation gratuite en quelques minutes.</p><a class="ap-link ap-link-white" href="vendre.html#estimation">Demander une estimation ›</a></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Autre</p><p class="ap-tile-mid">Une autre question</p><p class="ap-tile-text">Écrivez-nous, nous répondons rapidement.</p><a class="ap-link" href="mailto:{EMAIL}">Envoyer un e-mail ›</a></div>
 </div>
 <div class="ap-card ap-card-dark ap-contact" id="coordonnees">
 <div><p class="ap-tile-kicker">Téléphone</p><p class="ap-card-title"><a href="{TEL}" style="color:inherit;text-decoration:none">{PHONE}</a></p></div>
@@ -559,7 +559,7 @@ f"""<div class="legal">
 pages["404.html"] = ("Page introuvable – CANACARS", "Page introuvable.",
 """<section class="ap-hero" style="padding:160px 24px">
 <p class="ap-eyebrow">Erreur 404</p>
-<h1>Page introuvable.<br><span>Le véhicule a peut-être été vendu.</span></h1>
+<h1>Page introuvable<br><span>Le véhicule a peut-être été vendu</span></h1>
 <div class="ap-ctas"><a class="ap-btn" href="vehicules.html">Voir nos véhicules</a><a class="ap-link" href="index.html">Retour à l'accueil ›</a></div>
 </section>
 """)
@@ -605,14 +605,14 @@ pages["garantie.html"] = ("Garantie voiture d'occasion 6 mois et extensions jusq
 "Garantie 6 mois incluse et trois extensions au choix, jusqu'à 5 ans et 10 000 € par dommage. Comparez les pièces couvertes, les plafonds et les conditions.",
 f"""<section class="ap-hero">
 <p class="ap-eyebrow">Garantie</p>
-<h1>6 mois inclus.<br><span>Jusqu'à 5 ans en option.</span></h1>
+<h1>6 mois inclus<br><span>Jusqu'à 5 ans en option</span></h1>
 <p class="ap-lead">Chaque véhicule éligible part avec une garantie panne mécanique. Trois extensions permettent d'aller plus loin, selon votre voiture et votre usage.</p>
 <div class="ap-ctas"><a class="ap-btn" href="#formules">Comparer les formules</a><a class="ap-link" href="#devis">Demander un tarif ›</a></div>
 </section>
 
 <section class="ap-section ap-grey" id="formules">
 <div class="ap-wrap ap-wide">
-<h2 class="ap-h2">Quatre niveaux.<br><span>Une garantie adaptée à votre voiture.</span></h2>
+<h2 class="ap-h2">Quatre niveaux<br><span>Une garantie adaptée à votre voiture</span></h2>
 <div class="gar-grid">
 {FORMULES}
 </div>
@@ -622,20 +622,20 @@ f"""<section class="ap-hero">
 
 <section class="ap-section">
 <div class="ap-wrap">
-<h2 class="ap-h2">Avec chaque extension.<br><span>Plus que la réparation.</span></h2>
+<h2 class="ap-h2">Avec chaque extension<br><span>Plus que la réparation</span></h2>
 <div class="ap-bento gar-bento">
-<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Assistance routière</p><p class="ap-tile-big">24h/24, 7j/7.</p><p class="ap-tile-text">Dès 0 km de chez vous : dépannage, remorquage, poursuite du trajet ou hébergement. Jusqu'à 250 € TTC par intervention. Poursuite du trajet ou hébergement : jusqu'à 76 € TTC par personne.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Remboursement</p><p class="ap-tile-mid">Aucun frais à avancer.</p><p class="ap-tile-text">Pour les réparations prises en charge, le garage est réglé directement.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Franchise et vétusté</p><p class="ap-tile-mid">Zéro.</p><p class="ap-tile-text">Pièces et main-d'œuvre couvertes dans la limite du plafond.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Réparation</p><p class="ap-tile-mid">Le garage de votre choix.</p><p class="ap-tile-text">Chez tout professionnel de l'Union européenne, hors DOM-TOM.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Revente</p><p class="ap-tile-mid">Garantie transmissible.</p><p class="ap-tile-text">Le contrat se cède sans frais, de particulier à particulier.</p></div>
+<div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Assistance routière</p><p class="ap-tile-big">24h/24, 7j/7</p><p class="ap-tile-text">Dès 0 km de chez vous : dépannage, remorquage, poursuite du trajet ou hébergement. Jusqu'à 250 € TTC par intervention. Poursuite du trajet ou hébergement : jusqu'à 76 € TTC par personne.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Remboursement</p><p class="ap-tile-mid">Aucun frais à avancer</p><p class="ap-tile-text">Pour les réparations prises en charge, le garage est réglé directement.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Franchise et vétusté</p><p class="ap-tile-mid">Zéro</p><p class="ap-tile-text">Pièces et main-d'œuvre couvertes dans la limite du plafond.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Réparation</p><p class="ap-tile-mid">Le garage de votre choix</p><p class="ap-tile-text">Chez tout professionnel de l'Union européenne, hors DOM-TOM.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Revente</p><p class="ap-tile-mid">Garantie transmissible</p><p class="ap-tile-text">Le contrat se cède sans frais, de particulier à particulier.</p></div>
 </div>
 </div>
 </section>
 
 <section class="ap-section ap-grey" id="conditions">
 <div class="ap-wrap ap-wide">
-<h2 class="ap-h2">Les conditions.<br><span>En clair.</span></h2>
+<h2 class="ap-h2">Les conditions<br><span>En clair</span></h2>
 <div class="gar-table-wrap" tabindex="0" role="region" aria-label="Tableau comparatif des garanties">
 <table class="gar-table">
 <thead><tr><td></td><th scope="col">Basic</th><th scope="col">Orange</th><th scope="col">Turquoise</th><th scope="col">Bleue</th></tr></thead>
@@ -653,7 +653,7 @@ f"""<section class="ap-hero">
 </div>
 <div class="ap-compare gar-rules">
 <div class="ap-card">
-<p class="ap-card-title">Non couverts.</p>
+<p class="ap-card-title">Non couverts</p>
 <ul>
 <li>Entretien normal du véhicule et pièces d'usure : pneus, plaquettes, disques de frein, disque d'embrayage, batterie de démarrage, ampoules</li>
 <li>Carrosserie, vitrages, phares et feux</li>
@@ -664,7 +664,7 @@ f"""<section class="ap-hero">
 </ul>
 </div>
 <div class="ap-card">
-<p class="ap-card-title">À respecter.</p>
+<p class="ap-card-title">À respecter</p>
 <ul>
 <li>Extensions : délai de carence de 30 jours, sauf panne électrique ou électronique</li>
 <li>Extensions : engagement de 12 mois minimum, sauf contrat de 6 mois</li>
@@ -679,7 +679,7 @@ f"""<section class="ap-hero">
 
 <section class="ap-section">
 <div class="ap-wrap">
-<h2 class="ap-h2">En cas de panne.<br><span>Avec une extension.</span></h2>
+<h2 class="ap-h2">En cas de panne<br><span>Avec une extension</span></h2>
 <ol class="ap-steps">
 <li><span>1</span><h3>Assistance</h3><p>Véhicule immobilisé : appelez l'assistance, jour et nuit, au <a href="tel:+33360037056">03 60 03 70 56</a>.</p></li>
 <li><span>2</span><h3>Diagnostic</h3><p>Confiez le véhicule au garage professionnel de votre choix.</p></li>
@@ -691,7 +691,7 @@ f"""<section class="ap-hero">
 
 <section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow ap-faq">
-<h2 class="ap-h2">Questions fréquentes.</h2>
+<h2 class="ap-h2">Questions fréquentes</h2>
 <details><summary>Quelle extension choisir ?</summary><p>La Bleue couvre le plus de pièces, avec le plafond le plus élevé. La Turquoise garde les mêmes organes couverts quel que soit le kilométrage, jusqu'à 200 000 km. La couverture Orange est large sur une voiture peu kilométrée, puis se réduit au fil des kilomètres. Nous vous conseillons selon votre véhicule et vos trajets.</p></details>
 <details><summary>Combien coûte une extension ?</summary><p>Le tarif dépend du véhicule, de la formule et de la durée. Nous vous le communiquons par écrit avant toute souscription.</p></details>
 <details><summary>Quand souscrire ?</summary><p>Au moment de l'achat de votre véhicule. L'extension est facultative.</p></details>
@@ -702,7 +702,7 @@ f"""<section class="ap-hero">
 
 <section class="ap-section" id="devis">
 <div class="ap-wrap ap-narrow ap-center">
-<h2 class="ap-h2 gar-end">Un tarif pour votre voiture.<br><span>Sans engagement.</span></h2>
+<h2 class="ap-h2 gar-end">Un tarif pour votre voiture<br><span>Sans engagement</span></h2>
 <p class="ap-lead gar-lead">Indiquez-nous le véhicule qui vous intéresse, la formule et la durée souhaitées.</p>
 <div class="ap-ctas"><a class="ap-btn" href="{TEL}">{PHONE}</a><a class="ap-link" href="mailto:{EMAIL}?subject=Extension%20de%20garantie">{EMAIL}</a></div>
 </div>
@@ -724,14 +724,14 @@ def page_locale(slug, lieu, dans, intro, blocs, faq):
 f"Vendre sa voiture {dans} sans s'en occuper : estimation gratuite, annonces, visites et papiers gérés par CANACARS. Commission uniquement si vendu.",
 f"""<section class="ap-hero">
 <p class="ap-eyebrow">Dépôt-vente automobile</p>
-<h1>Vendre sa voiture<br><span>{dans}.</span></h1>
+<h1>Vendre sa voiture<br><span>{dans}</span></h1>
 <p class="ap-lead">{intro}</p>
 <div class="ap-ctas"><a class="ap-btn" href="#estimation">Demander une estimation</a><a class="ap-link" href="{TEL}">{PHONE}</a></div>
 </section>
 
 <section class="ap-section ap-grey">
 <div class="ap-wrap">
-<h2 class="ap-h2">Ce que nous faisons.<br><span>Du premier appel au virement.</span></h2>
+<h2 class="ap-h2">Ce que nous faisons<br><span>Du premier appel au virement</span></h2>
 <div class="ap-bento">
 {tuiles}
 </div>
@@ -740,7 +740,7 @@ f"""<section class="ap-hero">
 
 <section class="ap-section">
 <div class="ap-wrap ap-narrow ap-center">
-<h2 class="ap-h2" style="margin-bottom:24px">Des conditions claires.</h2>
+<h2 class="ap-h2" style="margin-bottom:24px">Des conditions claires</h2>
 <p class="ap-lead" style="margin:0 auto 28px">Commission de {COMMISSION}, due uniquement si le véhicule est vendu. Frais de diffusion de l'annonce : {DIFFUSION}. Mandat de 2 mois, renouvelable.</p>
 <a class="ap-link" href="vendre.html">Comparer dépôt-vente et reprise immédiate ›</a>
 </div>
@@ -748,7 +748,7 @@ f"""<section class="ap-hero">
 
 <section class="ap-section ap-grey" id="estimation">
 <div class="ap-wrap ap-narrow">
-<h2 class="ap-h2">Votre estimation.<br><span>Gratuite et sans engagement.</span></h2>
+<h2 class="ap-h2">Votre estimation<br><span>Gratuite et sans engagement</span></h2>
 <form class="ap-form ap-form-inline" data-form="estimation" data-subject="Nouvelle demande de dépôt-vente" aria-label="Demande d'estimation">
 <input type="hidden" name="_subject" value="Nouvelle demande de dépôt-vente">
 <input type="hidden" name="origine" value="Page dépôt-vente {lieu}">
@@ -767,7 +767,7 @@ f"""<section class="ap-hero">
 
 <section class="ap-section">
 <div class="ap-wrap ap-narrow ap-faq">
-<h2 class="ap-h2">Questions fréquentes.</h2>
+<h2 class="ap-h2">Questions fréquentes</h2>
 {questions}
 </div>
 </section>
@@ -776,30 +776,30 @@ f"""<section class="ap-hero">
 
 page_locale("depot-vente-voiture-paris.html", "Paris", "à Paris",
 "Pas de place pour recevoir des acheteurs, pas de temps pour les appels ? Votre voiture quitte la rue ou le parking : nous la présentons et la vendons depuis notre parc de Villejuif, aux portes de Paris.",
-[("Visites", "Plus d'inconnus en bas de chez vous.", "Les acheteurs sont reçus sur notre parc, sur rendez-vous. Vous n'avez ni visite ni essai à organiser."),
- ("Stationnement", "Une place libérée.", "Votre véhicule reste sur notre parc pendant toute la durée du mandat."),
- ("Annonce", "La Centrale et notre site.", "Photos, rédaction et réponses aux appels sont assurées par nos soins."),
- ("Paiement", "Virement instantané.", "Vous recevez le prix convenu le jour de la vente. Nous préparons les papiers de cession.")],
+[("Visites", "Plus d'inconnus en bas de chez vous", "Les acheteurs sont reçus sur notre parc, sur rendez-vous. Vous n'avez ni visite ni essai à organiser."),
+ ("Stationnement", "Une place libérée", "Votre véhicule reste sur notre parc pendant toute la durée du mandat."),
+ ("Annonce", "La Centrale et notre site", "Photos, rédaction et réponses aux appels sont assurées par nos soins."),
+ ("Paiement", "Virement instantané", "Vous recevez le prix convenu le jour de la vente. Nous préparons les papiers de cession.")],
 [("Où déposer ma voiture depuis Paris ?", "Sur notre parc de Villejuif (94), sur rendez-vous. La ville est au sud de Paris et desservie par les lignes 7 et 14 du métro, pratiques pour rentrer après le dépôt."),
  ("Dois-je garder mon assurance ?", "Oui, vous conservez votre assurance jusqu'à la vente."),
  ("Et si je veux vendre tout de suite ?", "Nous pouvons aussi racheter votre véhicule : le prix est plus bas qu'en dépôt-vente, mais la vente est immédiate.")])
 
 page_locale("depot-vente-voiture-val-de-marne.html", "Val-de-Marne (94)", "dans le Val-de-Marne",
 "CANACARS est implanté à Villejuif. Que vous habitiez Vitry, Créteil, Ivry, L'Haÿ-les-Roses ou Thiais, vous déposez votre voiture près de chez vous et nous nous chargeons de la vendre.",
-[("Proximité", "Un parc à Villejuif.", "Vous rencontrez directement la personne qui s'occupe de votre véhicule, sur rendez-vous."),
- ("Prix", "Fixé ensemble.", "Nous partons des annonces comparables, de l'historique et de l'état réel de votre voiture."),
- ("Acheteurs", "Appels, visites, essais.", "Nous répondons, filtrons les demandes et accompagnons chaque essai."),
- ("Démarches", "Cession et carte grise.", "Nous préparons les documents. Vous êtes payé par virement instantané le jour de la vente.")],
+[("Proximité", "Un parc à Villejuif", "Vous rencontrez directement la personne qui s'occupe de votre véhicule, sur rendez-vous."),
+ ("Prix", "Fixé ensemble", "Nous partons des annonces comparables, de l'historique et de l'état réel de votre voiture."),
+ ("Acheteurs", "Appels, visites, essais", "Nous répondons, filtrons les demandes et accompagnons chaque essai."),
+ ("Démarches", "Cession et carte grise", "Nous préparons les documents. Vous êtes payé par virement instantané le jour de la vente.")],
 [("Quels documents prévoir pour le dépôt ?", "La carte grise, un contrôle technique de moins de 6 mois, le carnet d'entretien et les factures, une pièce d'identité et le double des clés."),
  ("Puis-je reprendre ma voiture avant la vente ?", "Oui, à tout moment. Seuls les frais de diffusion de l'annonce restent à votre charge."),
  ("Acceptez-vous tous les véhicules ?", "Nous étudions chaque demande selon le modèle, le kilométrage et l'état. Envoyez-nous ces informations : nous vous répondons sous 24 h ouvrées.")])
 
 page_locale("depot-vente-voiture-essonne.html", "Essonne (91)", "en Essonne",
 "Depuis Athis-Mons, Massy, Savigny-sur-Orge, Évry ou Corbeil, confiez-nous votre voiture : un seul déplacement pour le dépôt, puis nous gérons la vente jusqu'au paiement.",
-[("Avant de venir", "Une estimation à distance.", "Décrivez votre véhicule en ligne et joignez vos photos : vous connaissez notre prix conseillé avant de vous déplacer."),
- ("Dépôt", "Un seul rendez-vous.", "Mandat, photos et dépôt du véhicule sont regroupés sur notre parc de Villejuif."),
- ("Vente", "Nous gérons tout.", "Annonces, appels, visites et essais : vous n'avez pas à revenir pour chaque acheteur."),
- ("Paiement", "Le jour de la vente.", "Vous recevez le prix convenu par virement instantané.")],
+[("Avant de venir", "Une estimation à distance", "Décrivez votre véhicule en ligne et joignez vos photos : vous connaissez notre prix conseillé avant de vous déplacer."),
+ ("Dépôt", "Un seul rendez-vous", "Mandat, photos et dépôt du véhicule sont regroupés sur notre parc de Villejuif."),
+ ("Vente", "Nous gérons tout", "Annonces, appels, visites et essais : vous n'avez pas à revenir pour chaque acheteur."),
+ ("Paiement", "Le jour de la vente", "Vous recevez le prix convenu par virement instantané.")],
 [("Comment obtenir une estimation sans me déplacer ?", 'Remplissez notre <a href="vendre.html#estimation">formulaire détaillé</a> avec le modèle, la finition, le kilométrage et quelques photos. Nous vous répondons sous 24 h ouvrées.'),
  ("Combien de temps dure le mandat ?", "2 mois, renouvelable si le véhicule n'est pas vendu."),
  ("Dépôt-vente ou reprise ?", "Le dépôt-vente vous rapporte généralement plus. La reprise est immédiate, à un prix plus bas.")])

@@ -401,7 +401,7 @@
     var p = $('#preview'); p.innerHTML = '';
     var ph = el('span', { class: 'car-photo' }, [
       photos[0] ? el('img', { src: photos[0], alt: '' }) : el('img', { src: '../images/placeholder-voiture.svg', alt: '', class: 'placeholder-car' }),
-      el('span', { class: 'badge' + (d.type === 'depot-vente' || d.nouveaute ? ' badge-red' : ''), text: d.type === 'depot-vente' ? 'Dépôt-vente' : (d.nouveaute ? 'Nouveauté' : 'Garantie 6 mois') })
+      el('span', { class: 'badge', text: 'Garantie 6 mois' })
     ]);
     p.appendChild(ph);
     p.appendChild(el('span', { class: 'car-info' }, [

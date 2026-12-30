@@ -97,8 +97,6 @@
   }
   function badgeFor(v) {
     if (isSold(v)) return el('span', { class: 'badge badge-sold', text: 'Vendu' });
-    if (v.type === 'depot-vente') return el('span', { class: 'badge badge-red', text: 'Dépôt-vente' });
-    if (v.nouveaute) return el('span', { class: 'badge badge-red', text: 'Nouveauté' });
     return v.garantie ? el('span', { class: 'badge', text: 'Garantie 6 mois' }) : null;
   }
   function photoOrPlaceholder(v, i) {

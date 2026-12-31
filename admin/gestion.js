@@ -615,7 +615,7 @@
   new Image().src = '../images/logo-canacars-noir-hd.png'; // préchargé pour l'impression
   function docHead(title, sub) {
     return '<header class="mv-head"><div class="mv-brand">' + LOGO +
-      '<div class="mv-addr">CANACARS Automobiles · Siège : 15 rue des Halles, 75001 Paris<br>Sur rendez-vous à Athis-Mons (91) · ' + esc(SOCIETE.email) + ' · canacars-automobiles.fr</div></div>' +
+      '<div class="mv-addr">CANACARS Automobiles · Sur rendez-vous à Athis-Mons (91)<br>' + esc(SOCIETE.email) + ' · canacars-automobiles.fr</div></div>' +
       '<div class="mv-title"><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></header>';
   }
   function docFoot(n, total) { return '<footer class="mv-foot"><span>CANACARS SASU – Siège : 15 rue des Halles, 75001 Paris – SIREN 898 738 570 – RCS Paris – TVA FR36898738570</span><span>' + n + ' / ' + (total || 2) + '</span></footer>'; }

@@ -778,6 +778,8 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
 }
 @media (max-width: 860px) { .cover-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+@media (max-width: 480px) { .apple .cover h1 { font-size: clamp(26px, 8.5vw, 38px); } }
+
 /* Badges : dans le texte, plus sur la photo (ils masquaient le logo) */
 .car-info .badge, .status-row .badge { position: static; align-self: flex-start; }
 .car-info .badge { font-size: 12px; }

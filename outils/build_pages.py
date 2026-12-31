@@ -77,7 +77,7 @@ def header(active):
     cur = ' aria-current="page"'
     links = "\n".join(
         '<a href="%s"%s>%s</a>' % (h, cur if (h == active) else "", t) for h, t in NAV)
-    cta = '<a class="btn btn-red" href="vendre.html#estimation">Estimer mon véhicule</a>' if active != "index.html" else '<a class="btn btn-red" href="vehicules.html">Voir le stock</a>'
+    cta = '<a class="btn btn-red" href="estimation-voiture.html">Estimer mon véhicule</a>' if active != "index.html" else '<a class="btn btn-red" href="vehicules.html">Voir le stock</a>'
     return f"""<header class="site-header">
 <div class="container header-inner">
 <a class="logo" href="index.html" aria-label="CANACARS, accueil"><img class="logo-img" src="images/logo-canacars-noir.png?v=2" alt="CANACARS" width="436" height="39"></a>
@@ -114,6 +114,7 @@ FOOTER = f"""</main>
 <a href="vendre.html">Dépôt-vente et reprise</a>
 <a href="garantie.html">Garantie et extensions</a>
 <a href="contact.html">Contact</a>
+<a href="estimation-voiture.html">Estimation gratuite</a>
 <a href="rachat-voiture.html">Rachat de voiture</a>
 <a href="depot-vente-voiture-paris.html">Dépôt-vente Paris</a>
 <a href="depot-vente-voiture-val-de-marne.html">Dépôt-vente Val-de-Marne</a>
@@ -124,7 +125,7 @@ FOOTER = f"""</main>
 </div>
 <div class="container footer-bottom">CANACARS SASU · SIREN 898 738 570 · Siège : 15 rue des Halles, 75001 Paris</div>
 </footer>
-<div class="call-bar"><a class="call-bar-tel" href="{TEL}">Appeler</a><a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a></div>
+<div class="call-bar"><a class="call-bar-tel" href="{TEL}">Appeler</a><a class="call-bar-main" href="estimation-voiture.html">Estimer mon véhicule</a></div>
 <script src="config.js?v={V_CONFIG}"></script>
 <script src="main.js?v={V_MAIN}"></script>
 <script src="forms.js?v={V_FORMS}"></script>
@@ -970,9 +971,9 @@ f"""<section class="ap-hero" style="padding-bottom:0">
 for name, (title, desc, body) in pages.items():
     html = head(name, title, desc) + header(name) + body + FOOTER
     if name in ("rachat-voiture.html", "estimation-voiture.html"):
-        html = html.replace('href="vendre.html#estimation"', 'href="#estimation"').replace(" ?", "\u00a0?")
+        html = html.replace('estimation-voiture.html">Estimer mon véhicule<', '#estimation">Estimer mon véhicule<').replace(" ?", "\u00a0?")
     if name == "vehicule.html":
-        html = html.replace('<a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a>', f'<a class="call-bar-wa" data-whatsapp href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a><a class="call-bar-main" href="#demande">Essai</a>')
+        html = html.replace('<a class="call-bar-main" href="estimation-voiture.html">Estimer mon véhicule</a>', f'<a class="call-bar-wa" data-whatsapp href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a><a class="call-bar-main" href="#demande">Essai</a>')
     if name == "404.html":
         # GitHub Pages sert 404.html depuis n'importe quel chemin : chemins absolus
         html = re.sub(r'(href|src)="(?!https?:|/|#|tel:|mailto:)', r'\1="/', html).replace("<body", "<body data-404", 1)

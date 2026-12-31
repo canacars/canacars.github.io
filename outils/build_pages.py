@@ -854,7 +854,7 @@ f"""<section class="ap-hero">
 <div class="ap-card">
 <p class="ap-tile-kicker">Dépôt-vente</p>
 <p class="ap-card-title">Le meilleur prix</p>
-<dl><dt>Prix obtenu</dt><dd>Proche du prix du marché</dd><dt>Délai</dt><dd>Le temps de trouver un acheteur</dd><dt>Commission</dt><dd>{COMMISSION}, uniquement si vendu</dd><dt>Idéal si</dt><dd>Vous n'êtes pas pressé</dd></dl>
+<dl><dt>Prix obtenu</dt><dd>Proche du prix du marché</dd><dt>Délai</dt><dd>Le temps de trouver un acheteur</dd><dt>Commission</dt><dd>{COMMISSION}, uniquement si vendu. Diffusion de l'annonce : {DIFFUSION}</dd><dt>Idéal si</dt><dd>Vous n'êtes pas pressé</dd></dl>
 <a class="ap-btn ap-btn-line" href="vendre.html">Découvrir le dépôt-vente</a>
 </div>
 </div>
@@ -942,7 +942,7 @@ f"""<section class="ap-hero" style="padding-bottom:0">
 <div class="ap-card ap-card-dark">
 <p class="ap-tile-kicker">Dépôt-vente</p>
 <p class="ap-card-title">Le meilleur prix</p>
-<dl><dt>Prix obtenu</dt><dd>Proche du prix du marché</dd><dt>Délai</dt><dd>Le temps de trouver un acheteur</dd><dt>Commission</dt><dd>{COMMISSION}, uniquement si vendu</dd></dl>
+<dl><dt>Prix obtenu</dt><dd>Proche du prix du marché</dd><dt>Délai</dt><dd>Le temps de trouver un acheteur</dd><dt>Commission</dt><dd>{COMMISSION}, uniquement si vendu. Diffusion de l'annonce : {DIFFUSION}</dd></dl>
 <a class="ap-btn" href="vendre.html">Découvrir le dépôt-vente</a>
 </div>
 <div class="ap-card">

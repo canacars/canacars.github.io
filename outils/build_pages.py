@@ -831,12 +831,13 @@ f"""<section class="ap-hero">
 
 <section class="ap-section">
 <div class="ap-wrap">
-<h2 class="ap-h2">Le rachat en trois étapes<br><span>Un seul interlocuteur</span></h2>
-<div class="ap-bento">
-<div class="ap-tile"><p class="ap-tile-kicker">1</p><h3 class="ap-tile-mid">Vous décrivez</h3><p class="ap-tile-text">Modèle, année, kilométrage et état. Plus vous êtes précis, plus l'estimation est juste.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">2</p><h3 class="ap-tile-mid">Nous estimons</h3><p class="ap-tile-text">Nous partons des annonces comparables, de l'historique et de l'état. Le prix est confirmé après examen du véhicule.</p></div>
-<div class="ap-tile ap-tile-wide"><p class="ap-tile-kicker">3</p><h3 class="ap-tile-mid">Vous êtes payé</h3><p class="ap-tile-text">Rendez-vous à Athis-Mons (91), signature des papiers et virement instantané.</p></div>
-</div>
+<h2 class="ap-h2">Le rachat en quatre étapes<br><span>Un seul interlocuteur</span></h2>
+<ol class="ap-steps">
+<li><span>1</span><h3>Vous décrivez</h3><p>Modèle, année, kilométrage et état. Plus vous êtes précis, plus l'estimation est juste.</p></li>
+<li><span>2</span><h3>Nous estimons</h3><p>Nous partons des annonces comparables, de l'historique et de l'état.</p></li>
+<li><span>3</span><h3>Nous examinons</h3><p>Rendez-vous à Athis-Mons (91). Le prix est confirmé après examen du véhicule.</p></li>
+<li><span>4</span><h3>Vous êtes payé</h3><p>Signature des papiers et virement instantané, le jour de la vente.</p></li>
+</ol>
 </div>
 </section>
 

@@ -896,9 +896,80 @@ f"""<section class="ap-hero">
 </section>
 """)
 
+# ---------------------------------------------------------------- ESTIMATION GRATUITE
+pages["estimation-voiture.html"] = ("Estimation gratuite de votre voiture, Paris, 94, 91 – CANACARS",
+"Faites estimer votre voiture gratuitement par un professionnel. Réponse sous 24 h ouvrées, sans engagement, pour un dépôt-vente ou un rachat immédiat.",
+f"""<section class="ap-hero" style="padding-bottom:0">
+<p class="ap-eyebrow">Réponse sous {DELAI_REPONSE}</p>
+<h1>Estimation gratuite<br><span>de votre voiture</span></h1>
+<p class="ap-lead">Décrivez votre véhicule. Un professionnel l'étudie et vous donne son prix en dépôt-vente et en rachat immédiat, sans engagement.</p>
+</section>
+
+<section class="ap-section" id="estimation" style="padding-top:48px">
+<div class="ap-wrap ap-narrow">
+<form class="ap-form" data-form="estimation" data-subject="Nouvelle demande d'estimation" aria-label="Demande d'estimation">
+<input type="hidden" name="_subject" value="Nouvelle demande d'estimation">
+<input type="hidden" name="origine" value="Page Estimation gratuite">
+{HONEYPOT}
+<div class="ap-grid">
+<label class="ap-field"><span>Marque et modèle</span><input type="text" name="modele" required autocomplete="off" placeholder="Peugeot 208"></label>
+<label class="ap-field"><span>Finition (facultatif)</span><input type="text" name="finition" autocomplete="off" placeholder="Allure, GT Line…"></label>
+<label class="ap-field"><span>Année</span><input type="text" name="annee" inputmode="numeric" required></label>
+<label class="ap-field"><span>Kilométrage</span><input type="text" name="kilometrage" inputmode="numeric" required></label>
+<label class="ap-field"><span>Nom et prénom</span><input type="text" name="nom" required autocomplete="name"></label>
+<label class="ap-field"><span>Téléphone</span><input type="tel" name="telephone" required autocomplete="tel"></label>
+</div>
+<div class="ap-field">
+<span>Photos du véhicule (facultatif)</span>
+<label class="ap-drop" data-photo-drop>
+<input type="file" accept="image/*" multiple hidden>
+<span class="ap-drop-ico" aria-hidden="true">+</span>
+<span class="ap-drop-txt"><strong>Ajoutez vos photos</strong> pour une estimation plus précise : extérieur, intérieur, compteur, défauts éventuels.</span>
+</label>
+<div class="ap-drop-list" data-photo-list></div>
+</div>
+<button class="ap-btn ap-btn-block" type="submit">Recevoir mon estimation gratuite</button>
+<p class="form-status"></p>
+<p class="ap-note">Sans engagement. Vos données servent uniquement à traiter votre demande (<a href="confidentialite.html">confidentialité</a>). Vous préférez en parler ? <a href="{TEL}">{PHONE}</a></p>
+</form>
+</div>
+</section>
+
+<section class="ap-section ap-grey">
+<div class="ap-wrap">
+<h2 class="ap-h2">Une estimation, deux solutions<br><span>À vous de choisir</span></h2>
+<div class="ap-compare">
+<div class="ap-card ap-card-dark">
+<p class="ap-tile-kicker">Dépôt-vente</p>
+<p class="ap-card-title">Le meilleur prix</p>
+<dl><dt>Prix obtenu</dt><dd>Proche du prix du marché</dd><dt>Délai</dt><dd>Le temps de trouver un acheteur</dd><dt>Commission</dt><dd>{COMMISSION}, uniquement si vendu</dd></dl>
+<a class="ap-btn" href="vendre.html">Découvrir le dépôt-vente</a>
+</div>
+<div class="ap-card">
+<p class="ap-tile-kicker">Rachat immédiat</p>
+<p class="ap-card-title">Le plus rapide</p>
+<dl><dt>Prix obtenu</dt><dd>Plus bas qu'en dépôt-vente, mais payé tout de suite</dd><dt>Délai</dt><dd>Virement instantané, le jour de la vente</dd><dt>Commission</dt><dd>Aucune</dd></dl>
+<a class="ap-btn ap-btn-line" href="rachat-voiture.html">Découvrir le rachat</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ap-section">
+<div class="ap-wrap ap-narrow ap-faq">
+<h2 class="ap-h2">Questions fréquentes</h2>
+<details><summary>Comment le prix est-il calculé ?</summary><p>Nous partons des annonces comparables actuellement en vente, puis nous tenons compte du kilométrage, de la finition, de l'entretien et de l'état de votre voiture.</p></details>
+<details><summary>L'estimation est-elle vraiment gratuite ?</summary><p>Oui. Elle est gratuite et ne vous engage à rien, que vous vendiez ou non.</p></details>
+<details><summary>En combien de temps ai-je une réponse ?</summary><p>Sous {DELAI_REPONSE}. Nous vous rappelons au numéro indiqué.</p></details>
+<details><summary>Le prix est-il définitif ?</summary><p>L'estimation est donnée à partir de vos informations et de vos photos. Elle est confirmée lors du rendez-vous à Athis-Mons (91), après examen du véhicule.</p></details>
+<details><summary>Quelles informations préparer ?</summary><p>La carte grise pour la version exacte, le kilométrage, la date du dernier entretien et la liste des défauts éventuels.</p></details>
+</div>
+</section>
+""")
+
 for name, (title, desc, body) in pages.items():
     html = head(name, title, desc) + header(name) + body + FOOTER
-    if name == "rachat-voiture.html":
+    if name in ("rachat-voiture.html", "estimation-voiture.html"):
         html = html.replace('href="vendre.html#estimation"', 'href="#estimation"').replace(" ?", "\u00a0?")
     if name == "vehicule.html":
         html = html.replace('<a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a>', f'<a class="call-bar-wa" data-whatsapp href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a><a class="call-bar-main" href="#demande">Essai</a>')

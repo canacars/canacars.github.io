@@ -19,6 +19,8 @@
   /* ---------- utilitaires ---------- */
   function eur(n) { return n == null || n === '' ? '–' : fmtNum(n) + ' €'; }
   function frDate(d) { return d ? d.split('-').reverse().join('/') : '–'; }
+  // Lieu de signature : Villejuif jusqu'au 31/12/2026, Athis-Mons ensuite (les anciens documents réimprimés gardent leur lieu)
+  function lieuSignature(d) { return d && d < '2027-01-01' ? 'Villejuif' : 'Athis-Mons'; }
   function today() { return new Date().toISOString().slice(0, 10); }
   function addMonths(d, n) { var x = new Date(d + 'T12:00:00'); x.setMonth(x.getMonth() + (+n || 0)); return x.toISOString().slice(0, 10); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -613,7 +615,7 @@
   new Image().src = '../images/logo-canacars-noir-hd.png'; // préchargé pour l'impression
   function docHead(title, sub) {
     return '<header class="mv-head"><div class="mv-brand">' + LOGO +
-      '<div class="mv-addr">CANACARS Automobiles · Parc et show-room : 94800 Villejuif<br>' + esc(SOCIETE.email) + ' · canacars-automobiles.fr</div></div>' +
+      '<div class="mv-addr">CANACARS Automobiles · Siège : 15 rue des Halles, 75001 Paris<br>Sur rendez-vous à Athis-Mons (91) · ' + esc(SOCIETE.email) + ' · canacars-automobiles.fr</div></div>' +
       '<div class="mv-title"><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></header>';
   }
   function docFoot(n, total) { return '<footer class="mv-foot"><span>CANACARS SASU – Siège : 15 rue des Halles, 75001 Paris – SIREN 898 738 570 – RCS Paris – TVA FR36898738570</span><span>' + n + ' / ' + (total || 2) + '</span></footer>'; }
@@ -663,7 +665,7 @@
         '</div>' +
       '</div>' +
       '<p class="mv-note">Le mandant reconnaît avoir pris connaissance des conditions générales du mandat figurant au verso et en accepter les termes.</p>' +
-      '<p class="mv-place">Fait à <strong>Villejuif</strong>, le <strong>' + frDate(m.date_debut) + '</strong>, en deux exemplaires.</p>' +
+      '<p class="mv-place">Fait à <strong>' + lieuSignature(m.date_debut) + '</strong>, le <strong>' + frDate(m.date_debut) + '</strong>, en deux exemplaires.</p>' +
       '<div class="mv-signs"><div><p class="mv-label">Le mandant</p><small>Mention « Bon pour mandat » et signature</small></div><div><p class="mv-label">Le mandataire</p><small>Nom, qualité, cachet et signature</small></div></div>' +
       docFoot(1) + '</section>';
     var p2 = '<section class="mv-page">' + docHead('Conditions générales du mandat', 'Mandat de vente · dépôt-vente') +
@@ -711,7 +713,7 @@
       '</div>' +
       '<div class="mv-block"><p class="mv-label">Conditions</p><p class="rc-cond">Offre ferme, valable jusqu’à la date indiquée, sous réserve que l’état et le kilométrage du véhicule soient identiques à ceux constatés lors de son dépôt, et que le véhicule ne soit ni gagé ni frappé d’opposition. ' + (o.conditions ? esc(o.conditions) + ' ' : '') + 'Documents à remettre le jour de la cession :</p>' +
         '<div class="mv-checks">' + ['Certificat d’immatriculation barré et signé', 'Certificat de cession (cerfa 15776) signé', 'Certificat de non-gage de moins de 15 jours', 'Double des clés', 'Carnet et factures d’entretien', 'Pièce d’identité du titulaire'].map(box).join('') + '</div></div>' +
-      '<p class="mv-place">Fait à <strong>Villejuif</strong>, le <strong>' + frDate(o.date) + '</strong>.</p>' +
+      '<p class="mv-place">Fait à <strong>' + lieuSignature(o.date) + '</strong>, le <strong>' + frDate(o.date) + '</strong>.</p>' +
       '<div class="mv-signs"><div><p class="mv-label">Le vendeur</p><small>Mention « Bon pour accord », date et signature</small></div><div><p class="mv-label">CANACARS</p><small>' + esc(SOCIETE.representant) + '</small></div></div>' +
       docFoot(1, 1) + '</section></article>';
   }
@@ -985,7 +987,7 @@
     left.appendChild(resRow); left.appendChild(resOut);
     var iReg = el('select', { class: 'g-sel' }, CP_REGL.map(function (r) { return el('option', { value: r, text: r }); })); iReg.value = 'CashSentinel';
     left.appendChild(fld('Mode de règlement', iReg, false, false, 'Repris sur le compromis, article « Prix et modalités de paiement »'));
-    var iLieu = el('input', { autocomplete: 'off', value: 'Villejuif' });
+    var iLieu = el('input', { autocomplete: 'off', value: lieuSignature(todayIso()) });
     left.appendChild(fld('Fait à', iLieu));
     right.appendChild(el('h3', { text: 'Conditions' }));
     function tog(text) {
@@ -1063,7 +1065,7 @@
     return '<article class="mv"><section class="mv-page cp-page pc-page">' + docHead('Proposition commerciale', 'Établie le ' + frDate(o.date) + ' · valable jusqu’au ' + frDate(o.validite)) +
       '<div class="mv-parties">' +
         '<div class="mv-panel"><p class="mv-label">Proposition pour</p><p class="mv-name">' + esc(nomA || '—') + '</p><p>' + esc(ach.adresse || '') + (ach.adresse ? '<br>' : '') + esc([ach.code_postal, ach.ville].filter(Boolean).join(' ')) + (ach.adresse || ach.ville ? '<br>' : '') + esc([ach.telephone, ach.email].filter(Boolean).join(' · ')) + '</p></div>' +
-        '<div class="mv-panel"><p class="mv-label">Votre interlocuteur</p><p class="mv-name">CANACARS</p><p>' + esc(o.conseiller || '') + (o.conseiller ? '<br>' : '') + esc(SOCIETE.tel) + ' · ' + esc(SOCIETE.email) + '<br>Parc de Villejuif (94800)</p></div>' +
+        '<div class="mv-panel"><p class="mv-label">Votre interlocuteur</p><p class="mv-name">CANACARS</p><p>' + esc(o.conseiller || '') + (o.conseiller ? '<br>' : '') + esc(SOCIETE.tel) + ' · ' + esc(SOCIETE.email) + '<br>Sur rendez-vous à Athis-Mons (91)</p></div>' +
       '</div>' +
       '<div class="mv-block pc-car">' + (photo ? '<div class="pc-photo" style="background-image:url(&quot;' + esc(photo) + '&quot;)"></div>' : '') +
         '<div class="pc-car-info"><div class="mv-block-head"><p class="mv-label">Le véhicule</p><p class="mv-car">' + esc([m.marque || a.marque, m.modele || a.modele].filter(Boolean).join(' ')) + ' <span>' + esc(m.version || a.version || '') + '</span></p></div>' +

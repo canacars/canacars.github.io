@@ -950,3 +950,8 @@ body.apple h1, body.apple h2, body.apple h3 { font-weight: 600; letter-spacing: 
   .ph-split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .ph-wide { aspect-ratio: 1.9 / 1; margin-top: 28px; border-radius: 16px; }
 }
+
+/* Textes des pages locales */
+.ap-prose h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 36px 0 10px; color: #1D1D1F; }
+.ap-prose h3:first-child { margin-top: 0; }
+.ap-prose p { font-size: 17px; line-height: 1.6; color: #515154; margin: 0; }

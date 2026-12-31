@@ -720,7 +720,16 @@ _b = re.sub(r" (?=[?:;›])", "\u00a0", _b)
 pages["garantie.html"] = (_t, _d, _b)
 
 # ---------------------------------------------------------------- PAGES LOCALES (dépôt-vente)
-def page_locale(slug, lieu, dans, intro, blocs, faq):
+AVIS = '''<div class="ap-reviews">
+<figure class="ap-review"><p class="stars" aria-label="5 sur 5">★★★★★</p><blockquote>« Qualité du véhicule vendu, de l'accueil, du suivi du dossier. Tout a été transparent et professionnel. Je ne peux donc que recommander ce vendeur. »</blockquote><figcaption><strong>Bernard L.</strong><span>Avis Google · Novembre 2026</span></figcaption></figure>
+<figure class="ap-review"><p class="stars" aria-label="5 sur 5">★★★★★</p><blockquote>« Service client au top et expertise très efficace avec tous les éléments nécessaires sur un véhicule et de son contrôle qualité et technique »</blockquote><figcaption><strong>Kénaël</strong><span>Avis Google · Novembre 2026</span></figcaption></figure>
+<figure class="ap-review"><p class="stars" aria-label="5 sur 5">★★★★★</p><blockquote>« Super expérience, je recommande ! »</blockquote><figcaption><strong>Shaimaa S.</strong><span>Avis Google · Novembre 2026</span></figcaption></figure>
+<figure class="ap-review"><p class="stars" aria-label="5 sur 5">★★★★★</p><blockquote>« Service au top, rapide et efficace, je recommande »</blockquote><figcaption><strong>Lorenzo</strong><span>Avis Google · Novembre 2026</span></figcaption></figure>
+</div>
+'''
+
+def page_locale(slug, lieu, dans, intro, blocs, faq, textes):
+    prose = "\n".join(f"<h3>{h}</h3>\n<p>{x}</p>" for h, x in textes)
     tuiles = "\n".join(f'<div class="ap-tile"><p class="ap-tile-kicker">{k}</p><h3 class="ap-tile-mid">{t}</h3><p class="ap-tile-text">{x}</p></div>' for k, t, x in blocs)
     questions = "\n".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
     pages[slug] = (f"Dépôt-vente voiture {lieu} – CANACARS",
@@ -742,10 +751,26 @@ f"""<section class="ap-hero">
 </section>
 
 <section class="ap-section">
+<div class="ap-wrap ap-narrow">
+<h2 class="ap-h2">Bien vendre<br><span>{dans[0].upper() + dans[1:]}</span></h2>
+<div class="ap-prose">
+{prose}
+</div>
+</div>
+</section>
+
+<section class="ap-section ap-grey">
 <div class="ap-wrap ap-narrow ap-center">
 <h2 class="ap-h2" style="margin-bottom:24px">Des conditions claires</h2>
 <p class="ap-lead" style="margin:0 auto 28px">Commission de {COMMISSION}, due uniquement si le véhicule est vendu. Frais de diffusion de l'annonce : {DIFFUSION}. Mandat de 2 mois, renouvelable.</p>
 <a class="ap-link" href="vendre.html">Comparer dépôt-vente et reprise immédiate ›</a>
+</div>
+</section>
+
+<section class="ap-section">
+<div class="ap-wrap ap-wide">
+<h2 class="ap-h2">4,9 sur 5<br><span>96 avis Google</span></h2>
+{AVIS}<div class="ap-ctas" style="margin-top:40px"><a class="ap-btn ap-btn-line" href="https://www.google.com/maps/place/?q=place_id:ChIJTcWQQ6Vv5kcRaFaNtY6rihQ" target="_blank" rel="noopener">Lire les avis sur Google</a></div>
 </div>
 </section>
 
@@ -786,7 +811,13 @@ page_locale("depot-vente-voiture-paris.html", "Paris", "à Paris",
  ("Paiement", "Virement instantané", "Vous recevez le prix convenu le jour de la vente. Nous préparons les papiers de cession.")],
 [("Où déposer ma voiture depuis Paris ?", "À Athis-Mons (91), au sud de Paris, sur rendez-vous. Nous vous communiquons l'adresse exacte à la confirmation."),
  ("Dois-je garder mon assurance ?", "Oui, vous conservez votre assurance jusqu'à la vente."),
- ("Et si je veux vendre tout de suite ?", "Nous pouvons aussi racheter votre véhicule : le prix est plus bas qu'en dépôt-vente, mais la vente est immédiate.")])
+ ("Et si je veux vendre tout de suite ?", 'Nous pouvons aussi racheter votre véhicule : le prix est plus bas qu\'en dépôt-vente, mais la vente est immédiate. Voir notre page <a href="rachat-voiture.html">Rachat de voiture</a>.'),
+ ("Comment rentrer à Paris après le dépôt ?", "Athis-Mons est desservie par le RER C et par le tramway T7, qui rejoint le métro ligne 7 à Villejuif."),
+ ("Combien de temps faut-il pour vendre ?", "Cela dépend du modèle, du prix et de la saison. Le mandat dure 2 mois et peut être renouvelé."),
+ ("Que se passe-t-il si la voiture n'est pas vendue ?", "Vous la récupérez et vous ne payez aucune commission. Seuls les frais de diffusion restent dus.")],
+[("Vendre une voiture à Paris sans y passer vos soirées", "À Paris, vendre entre particuliers se complique vite : trouver une place pour garer la voiture, recevoir des inconnus près de chez soi, organiser des essais dans la circulation, relancer des acheteurs qui ne viennent pas. En dépôt-vente, vous nous confiez le véhicule une fois. Nous faisons les photos, rédigeons l'annonce, répondons aux appels et accompagnons les essais."),
+ ("Un prix fixé avec vous", "Nous partons des annonces comparables, du kilométrage, de la finition et de l'entretien, puis nous fixons ensemble le prix de vente. Une voiture affichée trop cher reste en ligne sans appels ; trop bas, vous perdez de l'argent. Si le marché bouge pendant le mandat, nous vous proposons un ajustement et vous décidez."),
+ ("Une vente encadrée", "Vous restez propriétaire jusqu'à la vente. Le jour venu, nous préparons les papiers de cession et vous recevez le prix convenu par virement instantané. Vous n'avez ni chèque à vérifier, ni rendez-vous à négocier avec un inconnu.")])
 
 page_locale("depot-vente-voiture-val-de-marne.html", "Val-de-Marne (94)", "dans le Val-de-Marne",
 "Que vous habitiez Villejuif, Vitry, Créteil, Ivry, L'Haÿ-les-Roses ou Thiais, confiez-nous votre voiture : nous nous chargeons de la vendre.",
@@ -796,7 +827,13 @@ page_locale("depot-vente-voiture-val-de-marne.html", "Val-de-Marne (94)", "dans 
  ("Démarches", "Cession et carte grise", "Nous préparons les documents. Vous êtes payé par virement instantané le jour de la vente.")],
 [("Quels documents prévoir pour le dépôt ?", "La carte grise, un contrôle technique de moins de 6 mois, le carnet d'entretien et les factures, une pièce d'identité et le double des clés."),
  ("Puis-je reprendre ma voiture avant la vente ?", "Oui, à tout moment. Seuls les frais de diffusion de l'annonce restent à votre charge."),
- ("Acceptez-vous tous les véhicules ?", "Nous étudions chaque demande selon le modèle, le kilométrage et l'état. Envoyez-nous ces informations : nous vous répondons sous 24 h ouvrées.")])
+ ("Acceptez-vous tous les véhicules ?", "Nous étudions chaque demande selon le modèle, le kilométrage et l'état. Envoyez-nous ces informations : nous vous répondons sous 24 h ouvrées."),
+ ("Combien coûte le dépôt-vente ?", f"{COMMISSION}, uniquement si votre voiture est vendue. S'y ajoutent les frais de diffusion : {DIFFUSION}."),
+ ("Pouvez-vous racheter ma voiture directement ?", 'Oui. Le prix est plus bas qu\'en dépôt-vente, mais vous êtes payé le jour même. Voir notre page <a href="rachat-voiture.html">Rachat de voiture</a>.'),
+ ("Où se passe le dépôt ?", "À Athis-Mons (91), à la limite du Val-de-Marne et proche d'Orly, sur rendez-vous.")],
+[("À quelques minutes du 94", "Nous recevons à Athis-Mons, à la limite sud du Val-de-Marne, près d'Orly. Depuis Thiais, Choisy-le-Roi, Villeneuve-le-Roi ou Orly, le trajet est court. Depuis Villejuif et Vitry-sur-Seine, le tramway T7 et la nationale 7 y mènent directement. Un seul déplacement suffit pour signer le mandat, faire les photos et déposer la voiture."),
+ ("Citadine, familiale ou SUV", "Une citadine peu kilométrée et un SUV familial ne se vendent ni au même rythme, ni au même public. Nous adaptons le prix, les photos et l'annonce au véhicule, puis nous répondons aux questions des acheteurs sur l'entretien, l'historique et le contrôle technique."),
+ ("Des acheteurs filtrés", "Les demandes peu sérieuses ne vous parviennent pas. Nous vérifions l'intérêt de chaque acheteur avant de fixer un rendez-vous et nous l'accompagnons pendant l'essai. Vous êtes informé de l'avancement et vous validez toute baisse de prix.")])
 
 page_locale("depot-vente-voiture-essonne.html", "Essonne (91)", "en Essonne",
 "Depuis Athis-Mons, Massy, Savigny-sur-Orge, Évry ou Corbeil, confiez-nous votre voiture : un seul déplacement pour le dépôt, puis nous gérons la vente jusqu'au paiement.",
@@ -806,7 +843,13 @@ page_locale("depot-vente-voiture-essonne.html", "Essonne (91)", "en Essonne",
  ("Paiement", "Le jour de la vente", "Vous recevez le prix convenu par virement instantané.")],
 [("Comment obtenir une estimation sans me déplacer ?", 'Remplissez notre <a href="vendre.html#estimation">formulaire détaillé</a> avec le modèle, la finition, le kilométrage et quelques photos. Nous vous répondons sous 24 h ouvrées.'),
  ("Combien de temps dure le mandat ?", "2 mois, renouvelable si le véhicule n'est pas vendu."),
- ("Dépôt-vente ou reprise ?", "Le dépôt-vente vous rapporte généralement plus. La reprise est immédiate, à un prix plus bas.")])
+ ("Dépôt-vente ou reprise ?", "Le dépôt-vente vous rapporte généralement plus. La reprise est immédiate, à un prix plus bas."),
+ ("Où se trouve le lieu de rendez-vous ?", "À Athis-Mons, sur rendez-vous. Nous vous communiquons l'adresse exacte à la confirmation."),
+ ("Quels documents apporter ?", "La carte grise, un contrôle technique de moins de 6 mois, le carnet d'entretien et les factures, une pièce d'identité et le double des clés."),
+ ("Puis-je reprendre ma voiture en cours de mandat ?", f"Oui, à tout moment. Seuls les frais de diffusion, {DIFFUSION}, restent à votre charge.")],
+[("Un interlocuteur en Essonne", "Nous recevons à Athis-Mons, dans le nord du département. Depuis Juvisy, Savigny-sur-Orge, Viry-Châtillon ou Morangis, vous êtes à côté. Depuis Massy, Évry-Courcouronnes ou Corbeil-Essonnes, un seul aller suffit : l'estimation se fait à distance avant de vous déplacer."),
+ ("Des acheteurs de toute l'Île-de-France", "Votre annonce est diffusée sur La Centrale et sur notre site. Elle touche des acheteurs bien au-delà de votre commune, à Paris comme en petite couronne. C'est utile quand le modèle est peu recherché près de chez vous."),
+ ("Une voiture bien présentée", "Des photos nettes, un historique clair et des factures classées rassurent un acheteur et limitent la négociation. Nous préparons cette présentation avec vous dès le dépôt et nous vous disons franchement si un petit défaut mérite d'être réparé avant la vente.")])
 
 # ---------------------------------------------------------------- RACHAT DE VOITURE (vente immédiate)
 pages["rachat-voiture.html"] = ("Rachat de voiture à Paris, 94 et 91 – CANACARS",

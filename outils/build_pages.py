@@ -22,7 +22,7 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' 
        "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://formspree.io https://*.supabase.co; "
        "form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'")
 
-NAV = [("vehicules.html", "Nos véhicules"), ("vendre.html", "Dépôt-vente"), ("vendre.html#reprise", "Reprise"), ("garantie.html", "Garantie"), ("contact.html", "Contact")]
+NAV = [("vehicules.html", "Nos véhicules"), ("vendre.html", "Dépôt-vente"), ("rachat-voiture.html", "Reprise"), ("garantie.html", "Garantie"), ("contact.html", "Contact")]
 
 
 ORGANISATION = {
@@ -114,6 +114,7 @@ FOOTER = f"""</main>
 <a href="vendre.html">Dépôt-vente et reprise</a>
 <a href="garantie.html">Garantie et extensions</a>
 <a href="contact.html">Contact</a>
+<a href="rachat-voiture.html">Rachat de voiture</a>
 <a href="depot-vente-voiture-paris.html">Dépôt-vente Paris</a>
 <a href="depot-vente-voiture-val-de-marne.html">Dépôt-vente Val-de-Marne</a>
 <a href="depot-vente-voiture-essonne.html">Dépôt-vente Essonne</a>
@@ -806,8 +807,98 @@ page_locale("depot-vente-voiture-essonne.html", "Essonne (91)", "en Essonne",
  ("Combien de temps dure le mandat ?", "2 mois, renouvelable si le véhicule n'est pas vendu."),
  ("Dépôt-vente ou reprise ?", "Le dépôt-vente vous rapporte généralement plus. La reprise est immédiate, à un prix plus bas.")])
 
+# ---------------------------------------------------------------- RACHAT DE VOITURE (vente immédiate)
+pages["rachat-voiture.html"] = ("Rachat de voiture à Paris, 94 et 91 – CANACARS",
+"Vendez votre voiture à un professionnel : estimation gratuite sous 24 h ouvrées, rachat avec ou sans achat, virement instantané le jour de la vente.",
+f"""<section class="ap-hero">
+<p class="ap-eyebrow">Rachat de voiture</p>
+<h1>Nous rachetons<br><span>votre voiture</span></h1>
+<p class="ap-lead">À Paris, dans le Val-de-Marne et en Essonne. Une estimation gratuite, un rendez-vous, et vous êtes payé par virement instantané le jour de la vente.</p>
+<div class="ap-ctas"><a class="ap-btn" href="#estimation">Estimer ma voiture</a><a class="ap-link" href="{TEL}">{PHONE}</a></div>
+</section>
+
+<section class="ap-section ap-grey">
+<div class="ap-wrap">
+<h2 class="ap-h2">Vendre sa voiture vite<br><span>Sans annonce ni visites</span></h2>
+<div class="ap-bento">
+<div class="ap-tile"><p class="ap-tile-kicker">Estimation</p><h3 class="ap-tile-mid">Gratuite</h3><p class="ap-tile-text">Réponse sous {DELAI_REPONSE}, sans engagement de votre part.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Liberté</p><h3 class="ap-tile-mid">Avec ou sans achat</h3><p class="ap-tile-text">Nous rachetons votre voiture même si vous n'en achetez pas une chez nous.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Paiement</p><h3 class="ap-tile-mid">Virement instantané</h3><p class="ap-tile-text">Vous êtes payé le jour où vous nous vendez votre voiture.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Tranquillité</p><h3 class="ap-tile-mid">L'acheteur, c'est nous</h3><p class="ap-tile-text">Pas d'annonce à rédiger, pas d'appels, pas d'inconnus à recevoir.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ap-section">
+<div class="ap-wrap">
+<h2 class="ap-h2">Le rachat en trois étapes<br><span>Un seul interlocuteur</span></h2>
+<div class="ap-bento">
+<div class="ap-tile"><p class="ap-tile-kicker">1</p><h3 class="ap-tile-mid">Vous décrivez</h3><p class="ap-tile-text">Modèle, année, kilométrage et état. Plus vous êtes précis, plus l'estimation est juste.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">2</p><h3 class="ap-tile-mid">Nous estimons</h3><p class="ap-tile-text">Nous partons des annonces comparables, de l'historique et de l'état. Le prix est confirmé après examen du véhicule.</p></div>
+<div class="ap-tile ap-tile-wide"><p class="ap-tile-kicker">3</p><h3 class="ap-tile-mid">Vous êtes payé</h3><p class="ap-tile-text">Rendez-vous à Athis-Mons (91), signature des papiers et virement instantané.</p></div>
+</div>
+</div>
+</section>
+
+<section class="ap-section ap-grey">
+<div class="ap-wrap">
+<h2 class="ap-h2">Rachat ou dépôt-vente ?<br><span>Selon votre priorité</span></h2>
+<div class="ap-compare">
+<div class="ap-card ap-card-dark">
+<p class="ap-tile-kicker">Rachat immédiat</p>
+<p class="ap-card-title">Le plus rapide</p>
+<dl><dt>Prix obtenu</dt><dd>Plus bas qu'en dépôt-vente, mais payé tout de suite</dd><dt>Délai</dt><dd>Virement instantané, le jour de la vente</dd><dt>Commission</dt><dd>Aucune</dd><dt>Idéal si</dt><dd>Vous voulez vendre vite</dd></dl>
+<a class="ap-btn" href="#estimation">Estimer ma voiture</a>
+</div>
+<div class="ap-card">
+<p class="ap-tile-kicker">Dépôt-vente</p>
+<p class="ap-card-title">Le meilleur prix</p>
+<dl><dt>Prix obtenu</dt><dd>Proche du prix du marché</dd><dt>Délai</dt><dd>Le temps de trouver un acheteur</dd><dt>Commission</dt><dd>{COMMISSION}, uniquement si vendu</dd><dt>Idéal si</dt><dd>Vous n'êtes pas pressé</dd></dl>
+<a class="ap-btn ap-btn-line" href="vendre.html">Découvrir le dépôt-vente</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="ap-section" id="estimation">
+<div class="ap-wrap ap-narrow">
+<h2 class="ap-h2">Estimer ma voiture<br><span>Gratuit et sans engagement</span></h2>
+<form class="ap-form ap-form-inline" data-form="estimation" data-subject="Nouvelle demande de rachat" aria-label="Demande de rachat">
+<input type="hidden" name="_subject" value="Nouvelle demande de rachat">
+<input type="hidden" name="origine" value="Page Rachat de voiture">
+{HONEYPOT}
+<div class="ap-grid">
+<label class="ap-field"><span>Marque et modèle</span><input type="text" name="modele" required autocomplete="off"></label>
+<label class="ap-field"><span>Année</span><input type="text" name="annee" inputmode="numeric" required></label>
+<label class="ap-field"><span>Kilométrage</span><input type="text" name="kilometrage" inputmode="numeric" required></label>
+<label class="ap-field"><span>Ville</span><input type="text" name="ville" autocomplete="address-level2"></label>
+<label class="ap-field"><span>Nom et prénom</span><input type="text" name="nom" required autocomplete="name"></label>
+<label class="ap-field"><span>Téléphone</span><input type="tel" name="telephone" required autocomplete="tel"></label>
+</div>
+<button class="ap-btn ap-btn-block" type="submit">Recevoir mon estimation</button>
+<p class="form-status"></p>
+<p class="ap-note">Réponse sous {DELAI_REPONSE}, sans engagement. Vos données servent uniquement à traiter votre demande (<a href="confidentialite.html">confidentialité</a>).</p>
+</form>
+</div>
+</section>
+
+<section class="ap-section ap-grey">
+<div class="ap-wrap ap-narrow ap-faq">
+<h2 class="ap-h2">Questions fréquentes</h2>
+<details><summary>Dois-je acheter une voiture chez vous pour vendre la mienne ?</summary><p>Non. Nous rachetons votre véhicule avec ou sans achat chez CANACARS. Si vous achetez chez nous, le montant est déduit de votre achat.</p></details>
+<details><summary>Comment le prix de rachat est-il calculé ?</summary><p>Nous partons des annonces comparables, du kilométrage, de l'entretien et de l'état du véhicule. L'estimation donnée à distance est confirmée lors du rendez-vous.</p></details>
+<details><summary>Faut-il un contrôle technique ?</summary><p>Il n'est pas obligatoire pour vendre à un professionnel. S'il est récent, apportez-le : il aide à établir un prix juste.</p></details>
+<details><summary>Rachetez-vous tous les véhicules ?</summary><p>Nous étudions chaque demande selon le modèle, le kilométrage et l'état, toutes marques confondues.</p></details>
+<details><summary>Quels documents dois-je apporter ?</summary><p>La carte grise, une pièce d'identité, le carnet d'entretien et les factures, le double des clés et un RIB pour le virement.</p></details>
+<details><summary>Où se passe le rendez-vous ?</summary><p>À Athis-Mons (91), au sud de Paris. Nous vous communiquons l'adresse exacte à la confirmation. Nous recevons des vendeurs de Paris, du Val-de-Marne (Vitry, Créteil, Ivry, Villejuif) et de l'Essonne (Savigny-sur-Orge, Massy, Évry).</p></details>
+</div>
+</section>
+""")
+
 for name, (title, desc, body) in pages.items():
     html = head(name, title, desc) + header(name) + body + FOOTER
+    if name == "rachat-voiture.html":
+        html = html.replace('href="vendre.html#estimation"', 'href="#estimation"').replace(" ?", "\u00a0?")
     if name == "vehicule.html":
         html = html.replace('<a class="call-bar-main" href="vendre.html#estimation">Estimer mon véhicule</a>', f'<a class="call-bar-wa" data-whatsapp href="{WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a><a class="call-bar-main" href="#demande">Essai</a>')
     if name == "404.html":

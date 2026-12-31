@@ -84,7 +84,8 @@ def carte(v):
     ph = (v.get("photos") or ["/images/placeholder-voiture.svg"])[0]
     prix = "Vendu" if vendu(v) else nombre(v["prix"]) + " €" if v.get("prix") else "Prix sur demande"
     km = nombre(v["km"]) + " km" if v.get("km") is not None else ""
-    return (f'<a class="car-card{" is-sold" if vendu(v) else ""}" href="/{page(v)}"><span class="car-photo"><img src="{esc(ph)}" alt="{esc(titre(v))}" loading="lazy"></span>'
+    pastille = '<span class="badge badge-sold">Vendu</span>' if vendu(v) else ""
+    return (f'<a class="car-card{" is-sold" if vendu(v) else ""}" href="/{page(v)}"><span class="car-photo"><img src="{esc(ph)}" alt="{esc(titre(v))}" loading="lazy">{pastille}</span>'
             f'<span class="car-info"><span class="car-name">{esc(titre(v))}</span><span class="car-version">{esc(version(v))}</span>'
             f'<span class="car-line"><span>{km}</span><span>{esc(v.get("annee") or "")}</span></span><span class="car-price">{prix}</span></span></a>')
 
@@ -161,8 +162,11 @@ def main():
             if f.stem not in noms: f.unlink()
     fman.write_text(json.dumps({k: x for k, x in sorted(manifeste.items()) if k[:-4] in noms}, indent=1) + "\n")
     # liste du stock lisible sans JavaScript
+    cartes = [carte(v) for v in liste]
+    if vendus := sum(map(vendu, liste)):
+        cartes.insert(len(liste) - vendus, '<h2 class="sold-title">Véhicules vendus</h2>')
     p = ROOT / "vehicules.html"
-    s, n = re.subn(r'(<div[^>]*id="stock-grid"[^>]*>).*?(</div><!--/stock-->|</div>)', lambda m: m.group(1) + "\n" + "\n".join(map(carte, liste)) + "\n</div><!--/stock-->", p.read_text(encoding="utf-8"), count=1, flags=re.S)
+    s, n = re.subn(r'(<div[^>]*id="stock-grid"[^>]*>).*?(</div><!--/stock-->|</div>)', lambda m: m.group(1) + "\n" + "\n".join(cartes) + "\n</div><!--/stock-->", p.read_text(encoding="utf-8"), count=1, flags=re.S)
     assert n == 1
     p.write_text(s, encoding="utf-8")
     p = ROOT / "sitemap.xml"

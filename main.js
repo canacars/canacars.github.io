@@ -72,7 +72,7 @@
     return !v.annee || v.annee >= limit.getFullYear();
   }
 
-  /* Véhicules vendus : restent visibles, grisés, toujours en bas de liste */
+  /* Véhicules vendus : restent visibles, avec une pastille « Vendu », toujours en bas de liste */
   function isSold(v) { return !!(v.historique && v.historique.vendu); }
   function soldLast(list) { return list.filter(function (v) { return !isSold(v); }).concat(list.filter(isSold)); }
 
@@ -117,9 +117,9 @@
   }
   function card(v) {
     return el('a', { class: 'car-card' + (isSold(v) ? ' is-sold' : ''), href: pageUrl(v) }, [
-      el('span', { class: 'car-photo' }, [photoOrPlaceholder(v, 0)]),
+      el('span', { class: 'car-photo' }, [photoOrPlaceholder(v, 0), isSold(v) ? badgeFor(v) : null]),
       el('span', { class: 'car-info' }, [
-        badgeFor(v),
+        isSold(v) ? null : badgeFor(v),
         el('span', { class: 'car-name' }, [document.createTextNode(v.marque + ' '), el('span', { class: 'car-model', text: v.modele })]),
         el('span', { class: 'car-version', text: versionText(v) || [v.energie, v.boite].filter(Boolean).join(' · ') }),
         el('span', { class: 'car-line' }, [el('span', { text: fmtKm(v) || '' }), el('span', { text: v.annee ? String(v.annee) : '' })]),
@@ -251,6 +251,9 @@
       list = soldLast(list);
       countEls.forEach(function (c) { c.textContent = list.filter(function (x) { return !isSold(x); }).length; });
       renderGrid(stock, list);
+      // Séparation entre les véhicules disponibles et les véhicules vendus
+      var firstSold = stock.querySelector('.car-card.is-sold');
+      if (firstSold) stock.insertBefore(el('h2', { class: 'sold-title', text: 'Véhicules vendus' }), firstSold);
     }
   }
 

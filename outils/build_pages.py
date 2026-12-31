@@ -138,12 +138,12 @@ HONEYPOT = '<input class="hp" type="text" name="_gotcha" tabindex="-1" autocompl
 pages = {}
 
 # ---------------------------------------------------------------- ACCUEIL
-pages["index.html"] = ("Voitures d'occasion et dépôt-vente à Villejuif (94) – CANACARS",
+pages["index.html"] = ("Voitures d'occasion et dépôt-vente, Paris, 94 et 91 – CANACARS",
 "Véhicules d'occasion garantis 6 mois et dépôt-vente automobile à Villejuif (94). Estimation gratuite, reprise, carte grise et livraison.",
 f"""<section class="cover">
 <div class="cover-inner">
 <a class="cover-rating" href="#avis"><span class="stars" aria-hidden="true">★★★★★</span> 4,9/5 · 96 avis Google</a>
-<h1>Votre voiture d'occasion<br><span>À Villejuif</span></h1>
+<h1>Achetez ou vendez <span>votre voiture d'occasion</span></h1>
 <p class="cover-lead">Des occasions sélectionnées et garanties 6 mois. Un dépôt-vente pour vendre la vôtre au juste prix.</p>
 <div class="cover-actions">
 <a class="btn-cover btn-cover-fill" href="vehicules.html">Acheter <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

@@ -56,6 +56,8 @@
       // Seuls les véhicules électriques ou hydrogène ont le niveau 0 ; essence depuis 2011 : niveau 1
       v.critair = /Essence|Hybride/.test(v.energie || '') && v.annee > 2010 ? 'Crit\u2019Air 1' : null;
     }
+    // Anciennes annonces : le parc de Villejuif n'est plus utilisé
+    if (v.description) v.description = v.description.replace(/ (?:dans|sur) notre parc de Villejuif/g, '');
     // Garantie 6 mois : non applicable au-delà de 20 ans, y compris dans le texte de l'annonce
     v.garantie = underTwenty(v);
     if (!v.garantie && v.description) {
@@ -373,7 +375,7 @@
     var url = 'https://canacars-automobiles.fr' + pageUrl(v);
     var name = [title(v), versionText(v), v.annee].filter(Boolean).join(' ');
     var desc = name + ' d\u2019occasion' + (v.km != null ? ', ' + fmtKm(v) : '') + (v.energie ? ', ' + v.energie.toLowerCase() : '') +
-      (v.prix && !isSold(v) ? ', ' + fmtPrice(v) : '') + '.' + (v.garantie ? ' Garantie 6 mois, essai' : ' Essai') + ' à Villejuif (94) sur rendez-vous.';
+      (v.prix && !isSold(v) ? ', ' + fmtPrice(v) : '') + '.' + (v.garantie ? ' Garantie 6 mois, essai' : ' Essai') + ' sur rendez-vous à Athis-Mons (91).';
     var m = document.querySelector('meta[name="description"]');
     if (m) m.setAttribute('content', desc);
     // Page déjà complète (voitures/…) : on ne double pas les balises
@@ -403,7 +405,7 @@
     // Contenu pré-rempli pour Google : remplacé par les données du moment
     ['specs', 'history', 'equip'].forEach(function (k) { document.querySelector('[data-p="' + k + '"]').innerHTML = ''; });
     document.querySelector('[data-p="highlights"] ul').innerHTML = '';
-    document.title = title(v) + ' ' + (v.annee || '') + ' d\u2019occasion à Villejuif – CANACARS';
+    document.title = title(v) + ' ' + (v.annee || '') + ' d\u2019occasion – CANACARS';
     seoVehicle(v);
     setText('[data-p="brand"]', v.marque);
     if (isSold(v)) {

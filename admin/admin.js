@@ -303,7 +303,7 @@
   window.addEventListener('beforeunload', function (e) { if (dirty || pending) { e.preventDefault(); e.returnValue = ''; } });
 
   // Texte type pré-rempli pour chaque nouvelle annonce
-  var DESCRIPTION_TYPE = "Le véhicule est visible sur rendez-vous dans notre parc de Villejuif. Nous restons à votre disposition pour toute question ou demande d'informations complémentaires (historique, factures d'entretien, photos supplémentaires).\n\nNos services :\n\n– Garantie 6 mois incluse\n– Extension de garantie possible jusqu'à 5 ans (en option, selon éligibilité du véhicule)\n– Contrôle technique de moins de 6 mois fourni\n– Reprise de votre véhicule possible\n– Démarches de carte grise prises en charge\n– Livraison possible, nous consulter\n\nHors frais de mise à la route";
+  var DESCRIPTION_TYPE = "Le véhicule est visible sur rendez-vous. Nous restons à votre disposition pour toute question ou demande d'informations complémentaires (historique, factures d'entretien, photos supplémentaires).\n\nNos services :\n\n– Garantie 6 mois incluse\n– Extension de garantie possible jusqu'à 5 ans (en option, selon éligibilité du véhicule)\n– Contrôle technique de moins de 6 mois fourni\n– Reprise de votre véhicule possible\n– Démarches de carte grise prises en charge\n– Livraison possible, nous consulter\n\nHors frais de mise à la route";
 
   function openEditor(id) {
     form.reset(); lastAutoEquip = ''; lastAutoCV = ''; lastAutoCrit = ''; if ($('#critair-hint')) $('#critair-hint').textContent = ''; if ($('#cv-hint')) $('#cv-hint').textContent = ''; if ($('#equip-hint')) $('#equip-hint').textContent = '';

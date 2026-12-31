@@ -1,6 +1,6 @@
 # CANACARS · Site internet
 
-Site de CANACARS (négociant VO, Villejuif) : stock de véhicules d'occasion, dépôt-vente et reprise.
+Site de CANACARS (négociant VO) : stock de véhicules d'occasion, dépôt-vente et reprise.
 
 Aucune dépendance, aucun build : HTML/CSS/JS pur, comme le site Dragée Paris. Se sert en local avec `python3 -m http.server`.
 

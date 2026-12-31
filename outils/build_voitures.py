@@ -42,6 +42,8 @@ def normaliser(v):
         v["garantie"] = (int(m[3]), int(m[2]), int(m[1])) >= (limite.year, limite.month, limite.day)
     else:
         v["garantie"] = not v.get("annee") or int(v["annee"]) >= limite.year
+    if v.get("description"):  # anciennes annonces : le parc de Villejuif n'est plus utilisé
+        v["description"] = re.sub(r" (?:dans|sur) notre parc de Villejuif", "", v["description"])
     if not v["garantie"] and v.get("description"):
         v["description"] = "\n".join(l for l in v["description"].split("\n") if "garantie" not in l.lower())
     return v
@@ -93,8 +95,8 @@ def fiche(modele, v, image):
     prix = nombre(v["prix"]) + " €" if v.get("prix") else None
     km = nombre(v["km"]) + " km" if v.get("km") is not None else None
     desc = f"{nom} d’occasion" + (f", {km}" if km else "") + (f", {v['energie'].lower()}" if v.get("energie") else "") + \
-           (f", {prix}" if prix and not vendu(v) else "") + "." + (" Garantie 6 mois, essai" if v["garantie"] else " Essai") + " à Villejuif (94) sur rendez-vous."
-    entete = f"{titre(v)} {v.get('annee') or ''}".strip() + " d’occasion à Villejuif – CANACARS"
+           (f", {prix}" if prix and not vendu(v) else "") + "." + (" Garantie 6 mois, essai" if v["garantie"] else " Essai") + " sur rendez-vous à Athis-Mons (91)."
+    entete = f"{titre(v)} {v.get('annee') or ''}".strip() + " d’occasion – CANACARS"
     partage = nom + (" – Vendu" if vendu(v) else f" – {prix}" if prix else "")
     ld = {"@context": "https://schema.org", "@type": "Car", "name": nom, "url": url, "description": desc, "image": [image] + (v.get("photos") or [])[:4],
           "brand": {"@type": "Brand", "name": v["marque"]}, "model": v["modele"], "itemCondition": "https://schema.org/UsedCondition"}

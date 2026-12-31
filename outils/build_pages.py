@@ -10,10 +10,10 @@ EMAIL = "canacars.contact@gmail.com"
 ADDRESS = "15 rue des Halles, 75001 Paris"
 HOURS_WEEK = "10h – 12h et 14h – 18h"   # identiques à la fiche Google
 SITE = "https://canacars-automobiles.fr/"
-PARC = "Villejuif (94), sur rendez-vous"
+PARC = "Sur rendez-vous à Athis-Mons (91)"
 DIFFUSION = "49 € pour 2 mois"
 MAJ_LEGALE = "23 décembre 2026"
-V_CSS, V_CONFIG, V_MAIN, V_FORMS = 36, 9, 37, 9   # à augmenter à chaque modification du fichier
+V_CSS, V_CONFIG, V_MAIN, V_FORMS = 36, 9, 38, 9   # à augmenter à chaque modification du fichier
 COMMISSION = "990 € sous 25 000 €, 1 500 € au-delà"
 DELAI_PAIEMENT = "virement instantané le jour de la vente"
 DELAI_REPONSE = "24 h ouvrées"
@@ -100,11 +100,11 @@ FOOTER = f"""</main>
 <div class="container footer-top">
 <div class="footer-col">
 <a class="logo" href="index.html"><img class="logo-img" src="images/logo-canacars-noir.png?v=2" alt="CANACARS" width="436" height="39"></a>
-<p>Véhicules d'occasion, dépôt-vente et reprise à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
+<p>Véhicules d'occasion, dépôt-vente et reprise. Garantie 6 mois, carte grise et livraison.</p>
 </div>
 <div class="footer-col">
 <span class="title">Contact</span>
-<span>Parc : {PARC}</span>
+<span>{PARC}</span>
 <a href="{TEL}">{PHONE}</a>
 <a href="mailto:{EMAIL}">{EMAIL}</a>
 </div>
@@ -139,7 +139,7 @@ pages = {}
 
 # ---------------------------------------------------------------- ACCUEIL
 pages["index.html"] = ("Voitures d'occasion et dépôt-vente, Paris, 94 et 91 – CANACARS",
-"Véhicules d'occasion garantis 6 mois et dépôt-vente automobile à Villejuif (94). Estimation gratuite, reprise, carte grise et livraison.",
+"Véhicules d'occasion garantis 6 mois et dépôt-vente automobile, Paris, Val-de-Marne et Essonne. Estimation gratuite, reprise, carte grise et livraison.",
 f"""<section class="cover">
 <div class="cover-inner">
 <a class="cover-rating" href="#avis"><span class="stars" aria-hidden="true">★★★★★</span> 4,9/5 · 96 avis Google</a>
@@ -251,11 +251,11 @@ f"""<section class="cover">
 </section>
 """)
 # ---------------------------------------------------------------- STOCK
-pages["vehicules.html"] = ("Nos véhicules d'occasion – CANACARS Villejuif",
-"Tous les véhicules d'occasion disponibles chez CANACARS à Villejuif : citadines, compactes, SUV et familiales, garantis 6 mois.",
+pages["vehicules.html"] = ("Nos véhicules d'occasion, Paris, 94 et 91 – CANACARS",
+"Tous les véhicules d'occasion disponibles chez CANACARS : citadines, compactes, SUV et familiales, garantis 6 mois.",
 """<section class="ap-page-head">
 <h1>Nos véhicules</h1>
-<p><span data-count>…</span> véhicules disponibles à Villejuif. Garantie 6 mois, carte grise et livraison.</p>
+<p><span data-count>…</span> véhicules disponibles, visibles sur rendez-vous. Garantie 6 mois, carte grise et livraison.</p>
 </section>
 <div class="container stock-layout">
 <button class="filters-toggle" type="button" aria-expanded="false" aria-controls="filters">Filtrer les véhicules</button>
@@ -300,7 +300,7 @@ pages["vehicules.html"] = ("Nos véhicules d'occasion – CANACARS Villejuif",
 
 # ---------------------------------------------------------------- FICHE
 pages["vehicule.html"] = ("Véhicule d'occasion – CANACARS",
-"Fiche détaillée du véhicule : caractéristiques, historique, équipements. Garantie 6 mois, essai à Villejuif.",
+"Fiche détaillée du véhicule : caractéristiques, historique, équipements. Garantie 6 mois, essai sur rendez-vous à Athis-Mons (91).",
 f"""<div class="container" id="product">
 <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> / <a href="vehicules.html">Nos véhicules</a> / <span data-p="crumb">…</span></nav>
 <div class="f-top">
@@ -322,7 +322,7 @@ f"""<div class="container" id="product">
 <a class="fin-link" href="#financement" hidden>Financement possible · <u>simuler ma mensualité</u></a>
 <div class="status-row"><span class="status-pill">Disponible</span><span class="critair-badge" data-p="critair" hidden><span class="critair-dot" aria-hidden="true"></span><span class="critair-txt"></span></span></div>
 <div class="f-specs" data-p="specs"></div>
-<p class="f-line">Carte grise : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R39696" target="_blank" rel="noopener">simuler le prix</a><span class="f-place">Visible à Villejuif (94), sur rendez-vous</span></p>
+<p class="f-line">Carte grise : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R39696" target="_blank" rel="noopener">simuler le prix</a><span class="f-place">Visible sur rendez-vous à Athis-Mons (91)</span></p>
 <div class="highlights" data-p="highlights" hidden><span class="label-caps">Points forts</span><ul></ul></div>
 <div class="f-accs">
 <section><details class="f-acc"><summary><svg class="f-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8zM8 8h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Équipements</span></summary><div class="f-body"><ul class="f-equip" data-p="equip"></ul></div></details></section>
@@ -379,7 +379,7 @@ f"""<div class="container" id="product">
 <section class="section"><div class="container faq">
 <h2 class="light-title">Questions fréquentes</h2>
 <details><summary data-p="faq-dispo">Ce véhicule est-il toujours disponible ?</summary><p>Oui, tant que l'annonce est en ligne : elle est retirée dès la vente. Appelez-nous au {PHONE} ou demandez un essai ci-dessus pour le réserver.</p></details>
-<details><summary>Puis-je l'essayer avant d'acheter ?</summary><p>Oui, sur rendez-vous à Villejuif (94). Prévoyez votre permis de conduire.</p></details>
+<details><summary>Puis-je l'essayer avant d'acheter ?</summary><p>Oui, sur rendez-vous à Athis-Mons (91). Prévoyez votre permis de conduire.</p></details>
 <details><summary>Quelle garantie est proposée ?</summary><p>Nos véhicules de moins de 20 ans bénéficient d'une garantie de 6 mois. Une extension jusqu'à 5 ans est possible en option : davantage de pièces couvertes et un plafond de prise en charge plus élevé. <a href="garantie.html">Comparer les garanties</a></p></details>
 <details><summary>Reprenez-vous mon véhicule actuel ?</summary><p>Oui. Nous l'estimons gratuitement et déduisons la reprise du prix d'achat. Vous pouvez aussi nous le confier en dépôt-vente.</p></details>
 <details><summary>Vous occupez-vous de la carte grise et de la livraison ?</summary><p>Oui, nous réalisons la carte grise à votre nom. La livraison est possible sur demande, tarif selon votre adresse.</p></details>
@@ -394,8 +394,8 @@ f"""<div class="container" id="product">
 """)
 
 # ---------------------------------------------------------------- VENDRE
-pages["vendre.html"] = ("Dépôt-vente voiture à Villejuif (94) et reprise – CANACARS",
-"Vendez votre voiture au juste prix : dépôt-vente ou reprise immédiate à Villejuif. Estimation gratuite et sans engagement.",
+pages["vendre.html"] = ("Dépôt-vente voiture et reprise, Paris, 94 et 91 – CANACARS",
+"Vendez votre voiture au juste prix : dépôt-vente ou reprise immédiate, Paris, Val-de-Marne et Essonne. Estimation gratuite et sans engagement.",
 f"""<div>
 
 <section class="ap-hero">
@@ -411,7 +411,7 @@ f"""<div>
 <div class="ap-bento">
 <div class="ap-tile ap-tile-dark ap-tile-wide"><p class="ap-tile-kicker">Estimation</p><p class="ap-tile-big">Gratuite</p><p class="ap-tile-text">Prix fixé ensemble, selon le marché actuel, l'historique et l'état du véhicule. Sans engagement.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Diffusion</p><p class="ap-tile-mid">La Centrale et notre site</p><p class="ap-tile-text">Photos soignées, annonce rédigée par nos soins.</p></div>
-<div class="ap-tile"><p class="ap-tile-kicker">Acheteurs</p><p class="ap-tile-mid">Appels, visites, essais</p><p class="ap-tile-text">Nous gérons tout, sur notre parc de Villejuif.</p></div>
+<div class="ap-tile"><p class="ap-tile-kicker">Acheteurs</p><p class="ap-tile-mid">Appels, visites, essais</p><p class="ap-tile-text">Nous gérons tout, sur rendez-vous.</p></div>
 <div class="ap-tile"><p class="ap-tile-kicker">Démarches</p><p class="ap-tile-mid">Carte grise et cession</p><p class="ap-tile-text">Les papiers sont faits pour vous.</p></div>
 <div class="ap-tile ap-tile-red"><p class="ap-tile-kicker">Rémunération</p><p class="ap-tile-mid">Uniquement si vendu</p><p class="ap-tile-text">Commission de {COMMISSION}. Pas de vente, pas de commission. Frais de diffusion : {DIFFUSION}.</p></div>
 </div>
@@ -423,7 +423,7 @@ f"""<div>
 <h2 class="ap-h2">Quatre étapes<br><span>Un seul interlocuteur</span></h2>
 <ol class="ap-steps">
 <li><span>1</span><h3>Estimation</h3><p>Vous nous décrivez votre véhicule. Nous vous proposons un prix de vente réaliste.</p></li>
-<li><span>2</span><h3>Mandat</h3><p>Signature du mandat, préparation, photos et dépôt sur notre parc.</p></li>
+<li><span>2</span><h3>Mandat</h3><p>Signature du mandat, préparation, photos et dépôt du véhicule.</p></li>
 <li><span>3</span><h3>Vente</h3><p>Annonces, appels, visites et essais : nous nous occupons de tout.</p></li>
 <li><span>4</span><h3>Paiement</h3><p>Le jour de la vente, vous recevez le prix convenu par virement instantané.</p></li>
 </ol>
@@ -495,7 +495,7 @@ f"""<div>
 <h2 class="ap-h2">Questions fréquentes</h2>
 <details><summary>Combien coûte le dépôt-vente ?</summary><p>Notre commission est de 990 € pour un prix de vente inférieur à 25 000 €, et de 1 500 € au-delà. Elle n'est due qu'en cas de vente. Les frais de diffusion de l'annonce s'élèvent à {DIFFUSION}.</p></details>
 <details><summary>Combien de temps dure le mandat ?</summary><p>Le mandat est signé pour 2 mois, renouvelable si le véhicule n'est pas vendu.</p></details>
-<details><summary>Qui assure le véhicule pendant le dépôt ?</summary><p>Vous conservez votre assurance jusqu'à la vente. Le véhicule est stationné sur notre parc de Villejuif pendant toute la durée du dépôt.</p></details>
+<details><summary>Qui assure le véhicule pendant le dépôt ?</summary><p>Vous conservez votre assurance jusqu'à la vente. Nous gardons le véhicule pendant toute la durée du dépôt.</p></details>
 <details><summary>Puis-je reprendre mon véhicule en cours de mandat ?</summary><p>Oui, à tout moment. Seuls les frais de diffusion de l'annonce, 49 € pour 2 mois, restent à votre charge.</p></details>
 <details><summary>Quand suis-je payé ?</summary><p>Le jour même de la vente, par virement instantané.</p></details>
 <details><summary>La reprise est-elle possible sans acheter chez vous ?</summary><p>Oui, nous rachetons votre véhicule avec ou sans achat chez CANACARS.</p></details>
@@ -506,8 +506,8 @@ f"""<div>
 """)
 
 # ---------------------------------------------------------------- CONTACT
-pages["contact.html"] = ("Contact – CANACARS Villejuif",
-"Contactez CANACARS : show-room à Villejuif, téléphone et e-mail. Essai, reprise, dépôt-vente.",
+pages["contact.html"] = ("Contact – CANACARS",
+"Contactez CANACARS par téléphone ou par e-mail. Accueil sur rendez-vous à Athis-Mons (91). Essai, reprise, dépôt-vente.",
 f"""<section class="ap-page-head">
 <h1>Contact</h1>
 <p>Une question, un essai, une estimation : nous vous répondons rapidement.</p>
@@ -523,7 +523,7 @@ f"""<section class="ap-page-head">
 <div><p class="ap-tile-kicker">Téléphone</p><p class="ap-card-title"><a href="{TEL}" style="color:inherit;text-decoration:none">{PHONE}</a></p></div>
 <div class="ap-contact-grid">
 <div><p class="ap-tile-kicker">E-mail</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
-<div><p class="ap-tile-kicker">Où voir les véhicules</p><p>Parc de {PARC}<br><span class="ap-dim">Siège social : {ADDRESS} (pas de véhicules sur place)</span></p></div>
+<div><p class="ap-tile-kicker">Où voir les véhicules</p><p>{PARC}<br>L'adresse exacte vous est communiquée à la confirmation.<br><span class="ap-dim">Siège social : {ADDRESS} (pas de véhicules sur place)</span></p></div>
 <div><p class="ap-tile-kicker">Horaires</p><p>Lundi – samedi : {HOURS_WEEK}<br><span class="ap-dim">Dimanche : Fermé</span></p></div>
 </div>
 </div>
@@ -534,7 +534,7 @@ f"""<section class="ap-page-head">
 pages["mentions-legales.html"] = ("Mentions légales – CANACARS", "Mentions légales du site CANACARS.",
 f"""<div class="legal">
 <div><h1>Mentions légales</h1><p class="muted" style="margin-top:8px">Dernière mise à jour : {MAJ_LEGALE}</p></div>
-<section><h2>Éditeur du site</h2><p>CANACARS, société par actions simplifiée unipersonnelle (SASU) au capital de 5 000 €<br>Siège social : 15 rue des Halles, 75001 Paris<br>SIREN 898 738 570 – RCS Paris<br>N° TVA intracommunautaire : FR36898738570<br>Parc automobile : {PARC}<br>Téléphone : {PHONE} – E-mail : {EMAIL}</p></section>
+<section><h2>Éditeur du site</h2><p>CANACARS, société par actions simplifiée unipersonnelle (SASU) au capital de 5 000 €<br>Siège social : 15 rue des Halles, 75001 Paris<br>SIREN 898 738 570 – RCS Paris<br>N° TVA intracommunautaire : FR36898738570<br>Téléphone : {PHONE} – E-mail : {EMAIL}</p></section>
 <section><h2>Directeur de la publication</h2><p>Frédéric Canario, en qualité de représentant légal de CANACARS.</p></section>
 <section><h2>Hébergement</h2><p>Site hébergé par GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.<br>Formulaires traités par Formspree, Inc. (formspree.io), États-Unis.</p></section>
 <section><h2>Annonces et prix</h2><p>Les annonces sont publiées à titre informatif et sous réserve de disponibilité. Les prix sont indiqués toutes taxes comprises, hors frais de mise à la route et hors coût de la carte grise, sauf mention contraire. Seul le bon de commande signé fait foi. Les photos sont non contractuelles.</p></section>
@@ -777,18 +777,18 @@ f"""<section class="ap-hero">
 
 
 page_locale("depot-vente-voiture-paris.html", "Paris", "à Paris",
-"Pas de place pour recevoir des acheteurs, pas de temps pour les appels ? Votre voiture quitte la rue ou le parking : nous la présentons et la vendons depuis notre parc de Villejuif, aux portes de Paris.",
-[("Visites", "Plus d'inconnus en bas de chez vous", "Les acheteurs sont reçus sur notre parc, sur rendez-vous. Vous n'avez ni visite ni essai à organiser."),
- ("Stationnement", "Une place libérée", "Votre véhicule reste sur notre parc pendant toute la durée du mandat."),
+"Pas de place pour recevoir des acheteurs, pas de temps pour les appels ? Votre voiture quitte la rue ou le parking : nous la gardons, la présentons et la vendons pour vous.",
+[("Visites", "Plus d'inconnus en bas de chez vous", "Nous recevons les acheteurs, sur rendez-vous. Vous n'avez ni visite ni essai à organiser."),
+ ("Stationnement", "Une place libérée", "Nous gardons votre véhicule pendant toute la durée du mandat."),
  ("Annonce", "La Centrale et notre site", "Photos, rédaction et réponses aux appels sont assurées par nos soins."),
  ("Paiement", "Virement instantané", "Vous recevez le prix convenu le jour de la vente. Nous préparons les papiers de cession.")],
-[("Où déposer ma voiture depuis Paris ?", "Sur notre parc de Villejuif (94), sur rendez-vous. La ville est au sud de Paris et desservie par les lignes 7 et 14 du métro, pratiques pour rentrer après le dépôt."),
+[("Où déposer ma voiture depuis Paris ?", "À Athis-Mons (91), au sud de Paris, sur rendez-vous. Nous vous communiquons l'adresse exacte à la confirmation."),
  ("Dois-je garder mon assurance ?", "Oui, vous conservez votre assurance jusqu'à la vente."),
  ("Et si je veux vendre tout de suite ?", "Nous pouvons aussi racheter votre véhicule : le prix est plus bas qu'en dépôt-vente, mais la vente est immédiate.")])
 
 page_locale("depot-vente-voiture-val-de-marne.html", "Val-de-Marne (94)", "dans le Val-de-Marne",
-"CANACARS est implanté à Villejuif. Que vous habitiez Vitry, Créteil, Ivry, L'Haÿ-les-Roses ou Thiais, vous déposez votre voiture près de chez vous et nous nous chargeons de la vendre.",
-[("Proximité", "Un parc à Villejuif", "Vous rencontrez directement la personne qui s'occupe de votre véhicule, sur rendez-vous."),
+"Que vous habitiez Villejuif, Vitry, Créteil, Ivry, L'Haÿ-les-Roses ou Thiais, confiez-nous votre voiture : nous nous chargeons de la vendre.",
+[("Suivi", "Un seul interlocuteur", "Vous rencontrez directement la personne qui s'occupe de votre véhicule, sur rendez-vous."),
  ("Prix", "Fixé ensemble", "Nous partons des annonces comparables, de l'historique et de l'état réel de votre voiture."),
  ("Acheteurs", "Appels, visites, essais", "Nous répondons, filtrons les demandes et accompagnons chaque essai."),
  ("Démarches", "Cession et carte grise", "Nous préparons les documents. Vous êtes payé par virement instantané le jour de la vente.")],
@@ -799,7 +799,7 @@ page_locale("depot-vente-voiture-val-de-marne.html", "Val-de-Marne (94)", "dans 
 page_locale("depot-vente-voiture-essonne.html", "Essonne (91)", "en Essonne",
 "Depuis Athis-Mons, Massy, Savigny-sur-Orge, Évry ou Corbeil, confiez-nous votre voiture : un seul déplacement pour le dépôt, puis nous gérons la vente jusqu'au paiement.",
 [("Avant de venir", "Une estimation à distance", "Décrivez votre véhicule en ligne et joignez vos photos : vous connaissez notre prix conseillé avant de vous déplacer."),
- ("Dépôt", "Un seul rendez-vous", "Mandat, photos et dépôt du véhicule sont regroupés sur notre parc de Villejuif."),
+ ("Dépôt", "Un seul rendez-vous", "Mandat, photos et dépôt du véhicule sont regroupés à Athis-Mons, en une seule fois."),
  ("Vente", "Nous gérons tout", "Annonces, appels, visites et essais : vous n'avez pas à revenir pour chaque acheteur."),
  ("Paiement", "Le jour de la vente", "Vous recevez le prix convenu par virement instantané.")],
 [("Comment obtenir une estimation sans me déplacer ?", 'Remplissez notre <a href="vendre.html#estimation">formulaire détaillé</a> avec le modèle, la finition, le kilométrage et quelques photos. Nous vous répondons sous 24 h ouvrées.'),
